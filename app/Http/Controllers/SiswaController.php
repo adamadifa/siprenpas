@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Pendaftaran;
 use App\Models\Province;
 use App\Models\Siswa;
+use App\Models\Tahunajaranppdb;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
@@ -36,7 +37,8 @@ class SiswaController extends Controller
         $siswa->appends(request()->all());
 
         // Statistics
-        $tahun_ppdb = config('global.tahun_ppdb');
+        $tahun_ajaran_aktif = Tahunajaranppdb::where('status', 1)->first();
+        $tahun_ppdb = $tahun_ajaran_aktif ? explode("/", $tahun_ajaran_aktif->tahun_ajaran)[0] : (config('global.tahun_ppdb') ?? date('Y'));
         $stats['total_siswa'] = Siswa::count();
         $stats['laki_laki'] = Siswa::where('jenis_kelamin', 'L')->count();
         $stats['perempuan'] = Siswa::where('jenis_kelamin', 'P')->count();
@@ -46,6 +48,7 @@ class SiswaController extends Controller
 
         $data['siswa'] = $siswa;
         $data['stats'] = $stats;
+        $data['tahun_ppdb'] = $tahun_ppdb;
         $data['list_tahun_masuk'] = $tahun_masuk;
         $data['jenis_kelamin'] = config('global.jenis_kelamin');
         return view('datamaster.siswa.index', $data);
@@ -86,13 +89,17 @@ class SiswaController extends Controller
             'no_hp_orang_tua' => 'required'
         ]);
 
-        $tahun_masuk = config('global.tahun_ppdb');
+        $tahun_ajaran_aktif = Tahunajaranppdb::where('status', 1)->first();
+        $tahun_masuk = $tahun_ajaran_aktif ? explode("/", $tahun_ajaran_aktif->tahun_ajaran)[0] : (config('global.tahun_ppdb') ?? date('Y'));
         try {
             //Buat ID Siswa
 
             $last_siswa = Siswa::orderby('id_siswa', 'desc')->where('tahun_masuk', $tahun_masuk)->first();
             $last_id_siswa = $last_siswa != NULL ? $last_siswa->id_siswa : "";
             $id_siswa = buatkode($last_id_siswa, $tahun_masuk, 3);
+            while (Siswa::where('id_siswa', $id_siswa)->exists()) {
+                $id_siswa = buatkode($id_siswa, $tahun_masuk, 3);
+            }
 
             Siswa::create([
                 'id_siswa' => $id_siswa,
@@ -182,11 +189,10 @@ class SiswaController extends Controller
             'no_hp_orang_tua' => 'required'
         ]);
 
-        $tahun_masuk = config('global.tahun_ppdb');
         try {
             DB::beginTransaction();
 
-            Siswa::where('id_siswa', $id_siswa)->update([
+            $updateData = [
                 'nisn' => $request->nisn,
                 'nama_lengkap' => $request->nama_lengkap,
                 'jenis_kelamin' => $request->jenis_kelamin,
@@ -210,8 +216,13 @@ class SiswaController extends Controller
                 'pendidikan_ibu' => $request->pendidikan_ibu,
                 'pekerjaan_ibu' => $request->pekerjaan_ibu,
                 'no_hp_orang_tua' => $request->no_hp_orang_tua,
-                'tahun_masuk' => $tahun_masuk,
-            ]);
+            ];
+
+            if ($request->filled('tahun_masuk')) {
+                $updateData['tahun_masuk'] = $request->tahun_masuk;
+            }
+
+            Siswa::where('id_siswa', $id_siswa)->update($updateData);
 
             // Handle Foto Santri pada Tabel Pendaftaran
             $pendaftaran = Pendaftaran::where('id_siswa', $id_siswa)->latest()->first();

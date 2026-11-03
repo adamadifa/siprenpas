@@ -165,7 +165,7 @@
                         <span>Tahun Masuk</span>
                     </span>
                     <span class="font-black text-white text-[10px] bg-white/15 px-2 py-0.5 rounded-md">
-                        {{ config('global.tahun_ppdb') ?? date('Y') }}
+                        {{ $tahun_ppdb ?? (config('global.tahun_ppdb') ?? date('Y')) }}
                     </span>
                 </div>
             </div>

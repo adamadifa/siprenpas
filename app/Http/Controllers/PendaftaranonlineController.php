@@ -264,10 +264,14 @@ class PendaftaranonlineController extends Controller
                     return Redirect::back()->with(messageError('Biaya Belum ditetapkan'));
                 }
 
-                $tahun_masuk = config('global.tahun_ppdb');
+                $ta_ppdb = explode("/", $tahun_ajaran->tahun_ajaran);
+                $tahun_masuk = $ta_ppdb[0];
                 $last_siswa = Siswa::orderby('id_siswa', 'desc')->where('tahun_masuk', $tahun_masuk)->first();
                 $last_id_siswa = $last_siswa != NULL ? $last_siswa->id_siswa : "";
                 $id_siswa = buatkode($last_id_siswa, $tahun_masuk, 3);
+                while (Siswa::where('id_siswa', $id_siswa)->exists()) {
+                    $id_siswa = buatkode($id_siswa, $tahun_masuk, 3);
+                }
 
                 Siswa::create([
                     'id_siswa' => $id_siswa,
