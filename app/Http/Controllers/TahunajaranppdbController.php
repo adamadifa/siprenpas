@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Tahunajaran;
 use App\Models\Tahunajaranppdb;
-use App\Models\Tahunajaranppdbppdb;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Redirect;
@@ -58,6 +58,15 @@ class TahunajaranppdbController extends Controller
                 'tahun_ajaran' => $request->tahun_ajaran,
                 'status' => $request->status
             ]);
+
+            // Sinkronkan ke konfigurasi_tahun_ajaran agar foreign key tidak error
+            Tahunajaran::firstOrCreate(
+                ['kode_ta' => $kode_ta],
+                [
+                    'tahun_ajaran' => $request->tahun_ajaran,
+                    'status' => '0'
+                ]
+            );
 
             return Redirect::back()->with(messageSuccess('Data Berhasil Disimpan'));
         } catch (\Exception $e) {

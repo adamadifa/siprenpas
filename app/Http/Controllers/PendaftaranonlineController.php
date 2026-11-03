@@ -301,6 +301,15 @@ class PendaftaranonlineController extends Controller
                     'tahun_masuk' => $tahun_masuk,
                 ]);
 
+                // Pastikan kode_ta ada di konfigurasi_tahun_ajaran untuk memenuhi foreign key
+                Tahunajaran::firstOrCreate(
+                    ['kode_ta' => $tahun_ajaran->kode_ta],
+                    [
+                        'tahun_ajaran' => $tahun_ajaran->tahun_ajaran,
+                        'status' => '0'
+                    ]
+                );
+
                 Pendaftaran::create([
                     'no_pendaftaran' => $no_pendaftaran,
                     'tanggal_pendaftaran' => $pendaftaran->tanggal_register,

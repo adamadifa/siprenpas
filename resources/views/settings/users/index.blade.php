@@ -257,28 +257,24 @@
                                     </a>
 
                                     <!-- Edit -->
-                                    @can('users.edit')
-                                        <button type="button" 
-                                                class="w-7 h-7 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 flex items-center justify-center transition active:scale-95 editUser cursor-pointer border border-emerald-200/60" 
-                                                id="{{ Crypt::encrypt($d->id) }}"
-                                                title="Edit User">
-                                            <i class="ti ti-pencil text-sm"></i>
-                                        </button>
-                                    @endcan
+                                    <button type="button" 
+                                            class="w-7 h-7 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 flex items-center justify-center transition active:scale-95 editUser cursor-pointer border border-emerald-200/60" 
+                                            id="{{ Crypt::encrypt($d->id) }}"
+                                            title="Edit User">
+                                        <i class="ti ti-pencil text-sm"></i>
+                                    </button>
 
                                     <!-- Delete -->
-                                    @can('users.delete')
-                                        <form method="POST" action="{{ route('users.delete', Crypt::encrypt($d->id)) }}" class="inline deleteform">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="button" 
-                                                    class="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 flex items-center justify-center transition active:scale-95 delete-confirm cursor-pointer border border-rose-200/60" 
-                                                    data-nama="{{ $d->name }}"
-                                                    title="Hapus User">
-                                                <i class="ti ti-trash text-sm"></i>
-                                            </button>
-                                        </form>
-                                    @endcan
+                                    <form method="POST" action="{{ route('users.delete', Crypt::encrypt($d->id)) }}" class="inline deleteform">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="button" 
+                                                class="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 flex items-center justify-center transition active:scale-95 delete-confirm cursor-pointer border border-rose-200/60" 
+                                                data-nama="{{ $d->name }}"
+                                                title="Hapus User">
+                                            <i class="ti ti-trash text-sm"></i>
+                                        </button>
+                                    </form>
                                 </div>
                             </td>
                         </tr>

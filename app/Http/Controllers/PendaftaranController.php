@@ -240,6 +240,15 @@ class PendaftaranController extends Controller
                 $id_siswa = $request->id_siswa;
             }
 
+            // Pastikan kode_ta ada di konfigurasi_tahun_ajaran untuk memenuhi foreign key
+            Tahunajaran::firstOrCreate(
+                ['kode_ta' => $tahun_ajaran->kode_ta],
+                [
+                    'tahun_ajaran' => $tahun_ajaran->tahun_ajaran,
+                    'status' => '0'
+                ]
+            );
+
             //Simpan Data Pendaftaran
             Pendaftaran::create([
                 'no_pendaftaran' => $no_pendaftaran,
