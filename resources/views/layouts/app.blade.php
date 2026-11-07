@@ -27,6 +27,9 @@
     <!-- Summernote Rich Text Editor CSS -->
     <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet">
 
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css" />
+
     <!-- ApexCharts -->
     <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 
@@ -1294,6 +1297,8 @@
     <script src="{{ asset('assets/vendor/js/jquery.maskMoney.js') }}"></script>
     <!-- Summernote Rich Text Editor JS -->
     <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
 
     <script>
         // Flatpickr jQuery Bridge & Global Initializer
@@ -1353,20 +1358,29 @@
 
             // Centralized multi-modal stacking & backdrop handler
             $(document).on('show.bs.modal', '.modal', function () {
-                const visibleModals = $('.modal.show').length;
-                const zIndex = 1055 + (20 * visibleModals);
-                $(this).css('z-index', zIndex);
+                const numOpen = $('.modal.show').not(this).length;
+                const modalZIndex = 1060 + (20 * numOpen);
+                $(this).css('z-index', modalZIndex);
             });
 
             $(document).on('shown.bs.modal', '.modal', function () {
                 $('.modal-backdrop').each(function (index) {
                     $(this).css('z-index', 1050 + (20 * index));
                 });
+                $('.modal.show').each(function (index) {
+                    $(this).css('z-index', 1060 + (20 * index));
+                });
             });
 
             $(document).on('hidden.bs.modal', '.modal', function () {
                 if ($('.modal.show').length > 0) {
                     $('body').addClass('modal-open');
+                    $('.modal-backdrop').each(function (index) {
+                        $(this).css('z-index', 1050 + (20 * index));
+                    });
+                    $('.modal.show').each(function (index) {
+                        $(this).css('z-index', 1060 + (20 * index));
+                    });
                 }
             });
         });

@@ -24,6 +24,18 @@ class PembiayaanController extends Controller
 {
     public function index(Request $request)
     {
+        if ($request->ajax() || $request->has('draw')) {
+            $anggota = Anggota::select('*');
+            return DataTables::of($anggota)
+                ->addIndexColumn()
+                ->addColumn('action', function ($row) {
+                    $btn = '<a href="javascript:void(0)" class="edit btn btn-primary btn-sm pilihAnggota" no_anggota="' . $row->no_anggota . '">Pilih</a>';
+                    return $btn;
+                })
+                ->rawColumns(['action'])
+                ->make(true);
+        }
+
         $user = User::where('id', auth()->user()->id)->first();
         if ($user->hasRole('karyawan')) {
             $userkaryawan = Userkaryawan::where('id_user', $user->id)->first();
@@ -60,18 +72,6 @@ class PembiayaanController extends Controller
                 $data['pembiayaan'] = $pembiayaan;
             }
             return view('koperasi.pembiayaan.index_karyawan', $data);
-        }
-
-        if ($request->ajax()) {
-            $anggota = Anggota::select('*');
-            return DataTables::of($anggota)
-                ->addIndexColumn()
-                ->addColumn('action', function ($row) {
-                    $btn = '<a href="javascript:void(0)" class="edit btn btn-primary btn-sm pilihAnggota" no_anggota="' . Crypt::encrypt($row->no_anggota) . '">Pilih</a>';
-                    return $btn;
-                })
-                ->rawColumns(['action'])
-                ->make();
         }
 
         $subqueryPembayaran = Historibayarpembiayaan::select('no_akad', DB::raw('SUM(jumlah) as total_bayar'))
@@ -539,21 +539,14 @@ class PembiayaanController extends Controller
         $userkaryawan = Userkaryawan::where('id_user', $user->id)->first();
         $status = $user->hasRole('karyawan') ? '0' : '1';
         $request->validate([
-
             'no_anggota' => 'required',
             'nik' => 'required',
             'nama_lengkap' => 'required',
             'tempat_lahir' => 'required',
             'tanggal_lahir' => 'required',
-            'alamat' => 'required',
             'jenis_kelamin' => 'required',
             'pendidikan_terakhir' => 'required',
             'status_pernikahan' => 'required',
-            'id_province' => 'required',
-            'id_regency' => 'required',
-            'id_district' => 'required',
-            'id_village' => 'required',
-            'status_tinggal' => 'required',
             'no_hp' => 'required',
             'alamat' => 'required',
             'id_province' => 'required',
@@ -566,14 +559,13 @@ class PembiayaanController extends Controller
             'persentase' => 'required',
             'jangka_waktu' => 'required',
             'jumlah' => 'required',
-            'jumlah_pengembalian' => 'required',
+            'jumlah_pengembalian' => 'nullable',
             'keperluan' => 'required',
             'jaminan' => 'required',
         ]);
 
         DB::beginTransaction();
         try {
-            //code...
             $dataanggota = [
                 'nik' => $request->nik,
                 'nama_lengkap' => $request->nama_lengkap,
@@ -582,11 +574,11 @@ class PembiayaanController extends Controller
                 'jenis_kelamin' => $request->jenis_kelamin,
                 'pendidikan_terakhir' => $request->pendidikan_terakhir,
                 'status_pernikahan' => $request->status_pernikahan,
-                'id_province' => $request->id_province,
-                'id_regency' => $request->id_regency,
-                'id_district' => $request->id_district,
-                'id_village' => $request->id_village,
-                'status_tinggal' => $request->status_tinggal,
+                'jml_tanggungan' => $request->jml_tanggungan ?? 0,
+                'nama_pasangan' => $request->nama_pasangan ?? '-',
+                'pekerjaan_pasangan' => $request->pekerjaan_pasangan ?? '-',
+                'nama_ibu' => $request->nama_ibu ?? '-',
+                'nama_saudara' => $request->nama_saudara ?? '-',
                 'no_hp' => $request->no_hp,
                 'alamat' => $request->alamat,
                 'id_province' => $request->id_province,
@@ -613,34 +605,15 @@ class PembiayaanController extends Controller
                 ->orderBy('no_akad', 'desc')
                 ->first();
 
-            //dd($ceksimpanan);
             $last_no_akad = $lastpembiayaan ? $lastpembiayaan->no_akad : '';
 
             $no_akad = buatkode($last_no_akad, $format . "-", 3);
 
-            $tagihan = str_replace(".", "", $request->jumlah) + (str_replace(".", "", $request->jumlah) * ($request->persentase / 100));
+            $jumlah_pokok = toNumber($request->jumlah);
+            $tagihan = $jumlah_pokok + ($jumlah_pokok * ($request->persentase / 100));
 
             $cicilanperbulan = ROUND($tagihan / $request->jangka_waktu);
             $cicilan_terakhir = $cicilanperbulan + ($tagihan - ($cicilanperbulan * $request->jangka_waktu));
-
-
-            // if ($this->is_decimal($cicilanperbulan)) {
-            //     $jmlangsuran = $cicilanperbulan;
-            //     $jmlangsuran = ceil($jmlangsuran);
-            //     //dd(substr($jmlangsuran, -3));
-            //     if (substr($jmlangsuran, -3) > 500) {
-            //         $jumlah_angsuran = round($jmlangsuran, -3);
-            //     } else {
-            //         $jumlah_angsuran = round($jmlangsuran, -3) + 1000;
-            //     }
-            // } else {
-            //     $jumlah_angsuran = $cicilanperbulan;
-            // }
-
-            // $angsuran = $request->jangka_waktu;
-
-            // $cicilan_terakhir =  ($tagihan - ($jumlah_angsuran * ($angsuran - 1)));
-
 
             Anggota::where('no_anggota', $request->no_anggota)->update($dataanggota);
             Pembiayaan::create([
@@ -648,7 +621,7 @@ class PembiayaanController extends Controller
                 'tanggal' => $request->tanggal ?? date('Y-m-d'),
                 'no_anggota' => $request->no_anggota,
                 'kode_pembiayaan' => $request->kode_pembiayaan,
-                'jumlah' => toNumber($request->jumlah),
+                'jumlah' => $jumlah_pokok,
                 'persentase' => $request->persentase,
                 'jangka_waktu' => $request->jangka_waktu,
                 'keperluan' => $request->keperluan,
@@ -683,38 +656,6 @@ class PembiayaanController extends Controller
 
                 $bulan_cicilan++;
             }
-            // for ($i = 1; $i <= $angsuran; $i++) {
-            //     if ($bln > 12) {
-            //         $blncicilan = $bln - 12;
-            //         $tahun = $tahun + 1;
-            //     } else {
-            //         $blncicilan = $bln;
-            //         $tahun = $tahun;
-            //     }
-
-
-            //     if ($i == $angsuran) {
-            //         $cicilan = $cicilan_terakhir;
-            //     } else {
-            //         $cicilan = $jumlah_angsuran;
-            //     }
-
-            //     Rencanapembiayaan::create([
-            //         'no_akad' => $no_akad,
-            //         'cicilan_ke' => $i,
-            //         'bulan' => $blncicilan,
-            //         'tahun' => $tahun,
-            //         'jumlah' => $cicilan,
-            //         'bayar' => 0
-            //     ]);
-
-            //     // echo "No Akad :" . $no_akad . "<br>";
-            //     // echo "Cicilan Ke :" . $i . "<br>";
-            //     // echo "Bulan :" . $blncicilan . "<br>";
-            //     // echo "Tahun :" . $tahun . "<br>";
-            //     // echo "Jumlah :" . $cicilan . "<br>";
-            //     $bln++;
-            // }
 
             DB::commit();
             if ($user->hasRole('karyawan')) {
@@ -723,8 +664,8 @@ class PembiayaanController extends Controller
             return Redirect::back()->with(messageSuccess('Berhasil Disimpan'));
         } catch (\Exception $e) {
             DB::rollBack();
-            dd($e);
-            return Redirect::back()->with(messageError('Gagal Disimpan'));
+            \Illuminate\Support\Facades\Log::error('Error store pembiayaan: ' . $e->getMessage());
+            return Redirect::back()->withInput()->with(messageError('Gagal Disimpan: ' . $e->getMessage()));
         }
     }
 

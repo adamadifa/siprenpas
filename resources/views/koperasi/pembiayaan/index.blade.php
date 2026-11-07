@@ -257,7 +257,7 @@
 </div>
 
 <!-- Modals -->
-<x-modal-form id="mdlPembiayaan" size="modal-lg" show="loadmodalPembiayaan" title="" />
+<x-modal-form id="mdlPembiayaan" size="modal-xl" show="loadmodalPembiayaan" title="" />
 
 <!-- Modal Cari Anggota (DataTables) -->
 <div class="modal fade" id="mdlAnggota" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
@@ -276,8 +276,8 @@
                 <button type="button" class="btn-close btn-close-white cursor-pointer" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body p-4 sm:p-5">
-                <div class="overflow-x-auto border border-slate-200 rounded-xl">
-                    <table class="w-full text-left text-xs sm:text-sm border-collapse" id="tabelanggota">
+                <div class="overflow-x-auto border border-slate-200 rounded-xl p-3 bg-white">
+                    <table class="w-full text-left text-xs sm:text-sm border-collapse display" id="tabelanggota" style="width: 100% !important;">
                         <thead class="bg-slate-100 text-slate-700 font-bold uppercase text-[11px] border-b border-slate-200">
                             <tr>
                                 <th class="py-2.5 px-3">No. Anggota</th>
@@ -313,20 +313,15 @@
             $("#loadmodalPembiayaan").load("{{ route('pembiayaan.create') }}");
         });
 
-        $(document).on('show.bs.modal', '.modal', function() {
-            const zIndex = 1090 + 10 * $('.modal:visible').length;
-            $(this).css('z-index', zIndex);
-            setTimeout(() => $('.modal-backdrop').not('.modal-stack').css('z-index', zIndex - 1).addClass('modal-stack'));
-        });
-
-        $(document).on('click', '#no_anggota_search', function() {
+        $(document).on('click', '#no_anggota_search', function(e) {
+            e.preventDefault();
             $('#mdlAnggota').modal("show");
         });
 
-        $('#tabelanggota').DataTable({
+        const tableAnggota = $('#tabelanggota').DataTable({
             processing: true,
             serverSide: true,
-            ajax: '{{ url()->current() }}',
+            ajax: "{{ route('pembiayaan.index') }}",
             columns: [
                 { data: 'no_anggota', name: 'no_anggota', className: 'font-mono font-bold text-slate-800' },
                 { data: 'nik', name: 'nik', className: 'font-mono text-slate-600' },
@@ -355,12 +350,82 @@
             }
         });
 
+        $('#mdlAnggota').on('shown.bs.modal', function() {
+            if ($.fn.DataTable.isDataTable('#tabelanggota')) {
+                tableAnggota.columns.adjust().draw();
+            }
+        });
+
+        function getRegency(id_province, id_regency = "", callback = null) {
+            const form = $(document).find("#formPembiayaan");
+            if (!id_province) {
+                form.find("#id_regency").html('<option value="">-- Pilih Kabupaten / Kota --</option>');
+                form.find("#id_district").html('<option value="">-- Pilih Kecamatan --</option>');
+                form.find("#id_village").html('<option value="">-- Pilih Desa / Kelurahan --</option>');
+                if (callback) callback();
+                return;
+            }
+            $.ajax({
+                type: 'POST',
+                url: '/regency/getregencybyprovince',
+                data: { _token: "{{ csrf_token() }}", id_province: id_province, id_regency: id_regency },
+                cache: false,
+                success: function(respond) {
+                    form.find("#id_regency").html(respond);
+                    if (callback) callback();
+                }
+            });
+        }
+
+        function getDistrict(id_regency, id_district = "", callback = null) {
+            const form = $(document).find("#formPembiayaan");
+            if (!id_regency) {
+                form.find("#id_district").html('<option value="">-- Pilih Kecamatan --</option>');
+                form.find("#id_village").html('<option value="">-- Pilih Desa / Kelurahan --</option>');
+                if (callback) callback();
+                return;
+            }
+            $.ajax({
+                type: 'POST',
+                url: '/district/getdistrictbyregency',
+                data: { _token: "{{ csrf_token() }}", id_regency: id_regency, id_district: id_district },
+                cache: false,
+                success: function(respond) {
+                    form.find("#id_district").html(respond);
+                    if (callback) callback();
+                }
+            });
+        }
+
+        function getVillage(id_district, id_village = "", callback = null) {
+            const form = $(document).find("#formPembiayaan");
+            if (!id_district) {
+                form.find("#id_village").html('<option value="">-- Pilih Desa / Kelurahan --</option>');
+                if (callback) callback();
+                return;
+            }
+            $.ajax({
+                type: 'POST',
+                url: '/village/getvillagebydistrict',
+                data: { _token: "{{ csrf_token() }}", id_district: id_district, id_village: id_village },
+                cache: false,
+                success: function(respond) {
+                    form.find("#id_village").html(respond);
+                    if (callback) callback();
+                }
+            });
+        }
+
         function getAnggota(no_anggota) {
             $.ajax({
                 url: `/anggota/${no_anggota}/getanggota`,
                 type: "GET",
                 cache: false,
                 success: function(response) {
+                    if (!response) {
+                        Swal.fire('Error', 'Data anggota tidak ditemukan', 'error');
+                        return;
+                    }
                     const form = $(document).find("#formPembiayaan");
                     form.find("#no_anggota").val(response.no_anggota);
                     form.find("#nik").val(response.nik);
@@ -371,94 +436,58 @@
                     form.find("#jenis_kelamin").val(response.jenis_kelamin);
                     form.find("#pendidikan_terakhir").val(response.pendidikan_terakhir);
                     form.find("#status_pernikahan").val(response.status_pernikahan);
-                    form.find("#jml_tanggungan").val(response.jml_tanggungan);
-                    form.find("#nama_pasangan").val(response.nama_pasangan);
-                    form.find("#pekerjaan_pasangan").val(response.pekerjaan_pasangan);
-                    form.find("#nama_ibu").val(response.nama_ibu);
-                    form.find("#nama_saudara").val(response.nama_saudara);
-                    form.find("#alamat").val(response.alamat);
-                    form.find("#id_province").val(response.id_province).trigger('change');
-                    getRegency(response.id_province, response.id_regency);
-                    getDistrict(response.id_regency, response.id_district);
-                    getVillage(response.id_district, response.id_village);
-                    form.find("#kode_pos").val(response.kode_pos);
-                    form.find("#status_tinggal").val(response.status_tinggal);
-                    enableFields();
+                    form.find("#jml_tanggungan").val(response.jml_tanggungan || 0);
+                    form.find("#nama_pasangan").val(response.nama_pasangan || '');
+                    form.find("#pekerjaan_pasangan").val(response.pekerjaan_pasangan || '');
+                    form.find("#nama_ibu").val(response.nama_ibu || '');
+                    form.find("#nama_saudara").val(response.nama_saudara || '');
+                    form.find("#alamat").val(response.alamat || '');
+                    form.find("#kode_pos").val(response.kode_pos || '');
+                    form.find("#status_tinggal").val(response.status_tinggal || '');
+
+                    // Set Provinsi and sequentially chain cascading wilayah
+                    form.find("#id_province").val(response.id_province);
+                    getRegency(response.id_province, response.id_regency, function() {
+                        getDistrict(response.id_regency, response.id_district, function() {
+                            getVillage(response.id_district, response.id_village);
+                        });
+                    });
+
                     $("#mdlAnggota").modal("hide");
+                },
+                error: function(xhr) {
+                    Swal.fire('Error', 'Gagal memuat data anggota: ' + (xhr.responseJSON?.message || xhr.statusText), 'error');
                 }
             });
         }
 
-        function getRegency(id_province, id_regency) {
-            $.ajax({
-                type: 'POST',
-                url: '/regency/getregencybyprovince',
-                data: { _token: "{{ csrf_token() }}", id_province: id_province, id_regency: id_regency },
-                cache: false,
-                success: function(respond) { $(document).find("#formPembiayaan").find("#id_regency").html(respond); }
+        $(document).on('change', '#formPembiayaan #id_province', function() {
+            const val = $(this).val();
+            getRegency(val, "", function() {
+                const form = $(document).find("#formPembiayaan");
+                form.find("#id_district").html('<option value="">-- Pilih Kecamatan --</option>');
+                form.find("#id_village").html('<option value="">-- Pilih Desa / Kelurahan --</option>');
             });
-        }
+        });
 
-        function getDistrict(id_regency, id_district) {
-            $.ajax({
-                type: 'POST',
-                url: '/district/getdistrictbyregency',
-                data: { _token: "{{ csrf_token() }}", id_regency: id_regency, id_district: id_district },
-                cache: false,
-                success: function(respond) { $(document).find("#formPembiayaan").find("#id_district").html(respond); }
+        $(document).on('change', '#formPembiayaan #id_regency', function() {
+            const val = $(this).val();
+            getDistrict(val, "", function() {
+                const form = $(document).find("#formPembiayaan");
+                form.find("#id_village").html('<option value="">-- Pilih Desa / Kelurahan --</option>');
             });
-        }
+        });
 
-        function getVillage(id_district, id_village) {
-            $.ajax({
-                type: 'POST',
-                url: '/village/getvillagebydistrict',
-                data: { _token: "{{ csrf_token() }}", id_district: id_district, id_village: id_village },
-                cache: false,
-                success: function(respond) { $(document).find("#formPembiayaan").find("#id_village").html(respond); }
-            });
-        }
-
-        $(document).on('change', '#id_province', function() { getRegency($(this).val(), ""); });
-        $(document).on('change', '#id_regency', function() { getDistrict($(this).val(), ""); });
-        $(document).on('change', '#id_district', function() { getVillage($(this).val(), ""); });
+        $(document).on('change', '#formPembiayaan #id_district', function() {
+            const val = $(this).val();
+            getVillage(val, "");
+        });
 
         $('#tabelanggota tbody').on('click', '.pilihAnggota', function(e) {
             e.preventDefault();
             let no_anggota = $(this).attr('no_anggota');
             getAnggota(no_anggota);
         });
-
-        $(document).on('change', '#kode_pembiayaan', function() {
-            let persentase = $('option:selected', this).attr('persentase') || 0;
-            const form = $(document).find("#formPembiayaan");
-            form.find("#persentase").val(persentase);
-            let jml = form.find("#jumlah").val() || "0";
-            let jumlah = jml.replace(/\./g, '');
-            var jumlah_pengembalian = parseInt(jumlah) + (parseInt(jumlah) * (parseInt(persentase) / 100));
-            form.find("#jumlah_pengembalian").val(convertToRupiah(jumlah_pengembalian || 0));
-        });
-
-        $(document).on('keyup keydown', '#jumlah', function() {
-            const form = $(document).find("#formPembiayaan");
-            let persentase = form.find("#persentase").val() || 0;
-            let jml = $(this).val() || "0";
-            let jumlah = jml.replace(/\./g, '');
-            var jumlah_pengembalian = parseInt(jumlah) + (parseInt(jumlah) * (parseInt(persentase) / 100));
-            form.find("#jumlah_pengembalian").val(convertToRupiah(jumlah_pengembalian || 0));
-        });
-
-        function convertToRupiah(number) {
-            if (number) {
-                var rupiah = "";
-                var numberrev = number.toString().split("").reverse().join("");
-                for (var i = 0; i < numberrev.length; i++)
-                    if (i % 3 == 0) rupiah += numberrev.substr(i, 3) + ".";
-                return rupiah.split("", rupiah.length - 1).reverse().join("");
-            } else {
-                return number;
-            }
-        }
 
         // Delete Confirm
         $(document).on('click', '.delete-confirm', function(e) {
@@ -477,11 +506,6 @@
                 if (result.isConfirmed) { form.submit(); }
             });
         });
-
-        function enableFields() {
-            const form = $(document).find("#formPembiayaan");
-            form.find('input, select, textarea').removeAttr('disabled');
-        }
     });
 </script>
 @endpush

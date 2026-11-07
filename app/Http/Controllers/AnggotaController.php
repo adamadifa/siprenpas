@@ -221,7 +221,11 @@ class AnggotaController extends Controller
 
     public function getanggota($no_anggota)
     {
-        $no_anggota = Crypt::decrypt($no_anggota);
+        try {
+            $no_anggota = Crypt::decrypt($no_anggota);
+        } catch (\Throwable $e) {
+            // raw no_anggota (not encrypted)
+        }
         $anggota = Anggota::where('no_anggota', $no_anggota)->first();
         return response()->json($anggota);
     }
