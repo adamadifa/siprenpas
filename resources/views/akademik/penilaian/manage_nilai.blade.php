@@ -73,7 +73,7 @@
     <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
         
         <!-- Seamless Solid Green Card Header & Live Search -->
-        <div class="px-5 pt-4 pb-3 bg-emerald-600 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white border-0">
+        <div class="px-5 pt-4 pb-3 bg-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white border-0">
             <div class="flex items-center gap-2.5">
                 <div class="w-7 h-7 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/20 shadow-2xs">
                     <i class="ti ti-notebook"></i>
@@ -97,10 +97,10 @@
         <form action="{{ route('penilaian.store-multi-nilai') }}" method="POST" id="formMatrixNilai" novalidate>
             @csrf
             
-            <div class="overflow-x-auto bg-emerald-600">
+            <div class="overflow-x-auto bg-emerald-900">
                 <table class="w-full text-left text-xs border-0 border-collapse" id="nilaiTable">
                     <!-- Matching Solid Green Table Header -->
-                    <thead class="bg-emerald-600 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-t-0 border-b border-emerald-700/80">
+                    <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-t-0 border-b border-emerald-950/80">
                         <tr class="border-0 border-t-0">
                             <th class="py-2.5 px-3.5 w-12 text-center text-emerald-100 border-0 border-t-0 whitespace-nowrap" rowspan="2">No</th>
                             <th class="py-2.5 px-3.5 w-28 text-center text-emerald-100 border-0 border-t-0 whitespace-nowrap" rowspan="2">NIS</th>
@@ -115,7 +115,7 @@
                             @endif
                         </tr>
                         @if($rencanaPenilaian->count() > 0)
-                            <tr class="border-0 border-t-0 bg-emerald-700/60">
+                            <tr class="border-0 border-t-0 bg-emerald-900/60">
                                 @foreach ($rencanaPenilaian as $colIndex => $rencana)
                                     <th class="py-2 px-3 text-center text-emerald-50 min-w-[110px] border-0 border-t-0">
                                         <div class="flex flex-col items-center justify-center">
@@ -229,7 +229,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content rounded-2xl border-0 shadow-2xl overflow-hidden bg-white">
             <!-- Modal Header -->
-            <div class="px-5 py-4 bg-emerald-600 text-white flex items-center justify-between">
+            <div class="px-5 py-4 bg-emerald-900 text-white flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
                     <div class="w-7 h-7 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/20 shadow-2xs">
                         <i class="ti ti-plus"></i>

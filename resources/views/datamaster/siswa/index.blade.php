@@ -214,7 +214,7 @@
     </form>
 
     <!-- ================= 4. DATA LIST FULL-WIDTH CARDS ================= -->
-    <div class="space-y-3">
+    <div class="space-y-2 sm:space-y-2.5">
         <!-- List Header Info -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1 text-xs">
             <div class="flex items-center gap-2 text-slate-500">
@@ -244,35 +244,34 @@
                     $fotoSiswa = $d->foto;
                 }
             @endphp
-            <div class="bg-white border border-slate-200/90 hover:border-slate-300/90 rounded-xl p-4 sm:p-5 shadow-xs hover:shadow-md transition-all duration-200 group">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="bg-white border border-slate-200/90 hover:border-emerald-300/90 rounded-xl px-3.5 py-3 sm:px-4 sm:py-3 shadow-2xs hover:shadow-xs transition-all duration-150 group">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                     
                     <!-- Left: Identity & Details -->
-                    <div class="flex items-start sm:items-center gap-3.5 sm:gap-4 flex-1 min-w-0">
+                    <div class="flex items-center gap-3 sm:gap-3.5 flex-1 min-w-0">
                         <!-- Row Index Badge -->
-                        <div class="hidden sm:flex w-7 h-7 rounded-lg bg-slate-100 text-slate-500 text-[11px] font-bold items-center justify-center shrink-0 border border-slate-200/80">
+                        <div class="hidden sm:flex w-6 h-6 rounded-md bg-slate-100 text-slate-400 text-[10px] font-bold items-center justify-center shrink-0 border border-slate-200/60">
                             {{ $loop->iteration + $siswa->firstItem() - 1 }}
                         </div>
 
                         <!-- Photo Thumbnail with Gender Indicator -->
                         <div class="relative shrink-0">
                             @if ($fotoSiswa && Storage::disk('public')->exists('photos/pendaftaran/' . $fotoSiswa))
-                                <img src="{{ asset('storage/photos/pendaftaran/' . $fotoSiswa) }}" alt="{{ $d->nama_lengkap }}" class="w-12 h-15 sm:w-13 sm:h-16 rounded-lg object-cover border border-slate-200 shadow-2xs">
+                                <img src="{{ asset('storage/photos/pendaftaran/' . $fotoSiswa) }}" alt="{{ $d->nama_lengkap }}" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl object-cover border border-slate-200/90 shadow-2xs">
                             @elseif ($fotoSiswa && Storage::disk('public')->exists('photos/siswa/' . $fotoSiswa))
-                                <img src="{{ asset('storage/photos/siswa/' . $fotoSiswa) }}" alt="{{ $d->nama_lengkap }}" class="w-12 h-15 sm:w-13 sm:h-16 rounded-lg object-cover border border-slate-200 shadow-2xs">
+                                <img src="{{ asset('storage/photos/siswa/' . $fotoSiswa) }}" alt="{{ $d->nama_lengkap }}" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl object-cover border border-slate-200/90 shadow-2xs">
                             @else
-                                <div class="w-12 h-15 sm:w-13 sm:h-16 rounded-lg {{ $d->jenis_kelamin == 'L' ? 'bg-emerald-50/70 border-emerald-200/80 text-emerald-700' : 'bg-rose-50/70 border-rose-200/80 text-rose-700' }} border flex flex-col items-center justify-center shadow-2xs">
-                                    <span class="text-base sm:text-lg font-black">{{ strtoupper(substr($d->nama_lengkap, 0, 1)) }}</span>
-                                    <span class="text-[9px] font-bold text-slate-400 mt-0.5">{{ $d->jenis_kelamin == 'L' ? 'L' : 'P' }}</span>
+                                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl {{ $d->jenis_kelamin == 'L' ? 'bg-blue-50/80 border-blue-200/80 text-blue-700' : 'bg-rose-50/80 border-rose-200/80 text-rose-700' }} border flex items-center justify-center font-extrabold text-sm sm:text-base shadow-2xs">
+                                    {{ strtoupper(substr($d->nama_lengkap, 0, 1)) }}
                                 </div>
                             @endif
 
                             @if($d->jenis_kelamin == 'L')
-                                <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px] ring-2 ring-white shadow-xs" title="Laki-laki">
+                                <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-blue-600 text-white flex items-center justify-center text-[8px] ring-2 ring-white shadow-2xs" title="Laki-laki">
                                     <i class="ti ti-gender-male"></i>
                                 </span>
                             @else
-                                <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[10px] ring-2 ring-white shadow-xs" title="Perempuan">
+                                <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[8px] ring-2 ring-white shadow-2xs" title="Perempuan">
                                     <i class="ti ti-gender-female"></i>
                                 </span>
                             @endif
@@ -280,11 +279,21 @@
 
                         <!-- Info Content -->
                         <div class="flex-1 min-w-0">
-                            <!-- Name & Status Badges -->
-                            <div class="flex flex-wrap items-center gap-2">
-                                <h4 class="text-sm sm:text-base font-bold capitalize text-slate-800 group-hover:text-emerald-700 transition truncate max-w-md" title="{{ $d->nama_lengkap }}">
+                            <!-- Top Row: Name & Primary Badges -->
+                            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                                <h4 class="text-sm font-bold text-slate-800 group-hover:text-emerald-800 transition truncate max-w-[200px] sm:max-w-xs md:max-w-sm" title="{{ $d->nama_lengkap }}">
                                     {{ ucwords(strtolower($d->nama_lengkap)) }}
                                 </h4>
+
+                                <!-- ID Siswa Badge -->
+                                <span class="px-1.5 py-0.5 rounded text-[10.5px] font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200/80" title="ID Siswa">
+                                    {{ $d->id_siswa }}
+                                </span>
+
+                                <!-- NISN Badge -->
+                                <span class="px-1.5 py-0.5 rounded text-[10.5px] font-semibold text-slate-600 bg-slate-50 border border-slate-200/60" title="Nomor Induk Siswa Nasional">
+                                    NISN: {{ $d->nisn ?? '-' }}
+                                </span>
 
                                 <!-- Gender Badge -->
                                 @if($d->jenis_kelamin == 'L')
@@ -299,58 +308,62 @@
 
                                 <!-- Tahun Masuk Badge -->
                                 @if(!empty($d->tahun_masuk))
-                                    <span class="px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200/80">
-                                        Masuk: {{ $d->tahun_masuk }}
+                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200/80">
+                                        Masuk {{ $d->tahun_masuk }}
                                     </span>
                                 @endif
                             </div>
 
-                            <!-- Meta Chips Grid/Flex -->
-                            <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-2 text-xs text-slate-500">
-                                <div class="flex items-center gap-1.5">
-                                    <span class="text-slate-400 font-medium">ID Siswa:</span>
-                                    <span class="font-bold text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200 text-[11px] font-mono">{{ $d->id_siswa }}</span>
-                                </div>
-
-                                <div class="flex items-center gap-1.5">
-                                    <span class="text-slate-400 font-medium">NISN:</span>
-                                    <span class="font-semibold text-slate-700 text-[11px]">{{ $d->nisn ?? '-' }}</span>
-                                </div>
-
-                                @if(!empty($d->tanggal_lahir))
-                                    <div class="flex items-center gap-1 text-[11px] text-slate-500">
+                            <!-- Bottom Row: Meta Info (Clean dot-separated) -->
+                            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-1 text-[11px] text-slate-500">
+                                <!-- Tempat & Tanggal Lahir -->
+                                @if(!empty($d->tempat_lahir) || !empty($d->tanggal_lahir))
+                                    <span class="inline-flex items-center gap-1 text-slate-600 font-medium">
                                         <i class="ti ti-calendar text-slate-400"></i>
-                                        <span>Lahir: {{ DateToIndo($d->tanggal_lahir) }}</span>
-                                    </div>
+                                        <span>{{ !empty($d->tempat_lahir) ? $d->tempat_lahir . ', ' : '' }}{{ !empty($d->tanggal_lahir) ? DateToIndo($d->tanggal_lahir) : '-' }}</span>
+                                    </span>
                                 @endif
 
-                                @if(!empty($d->tempat_lahir))
-                                    <div class="flex items-center gap-1 text-[11px] text-slate-500">
+                                <!-- No HP Orang Tua -->
+                                @if(!empty($d->no_hp_orang_tua))
+                                    <span class="inline-flex items-center gap-1 text-slate-500">
+                                        <span class="text-slate-300">•</span>
+                                        <i class="ti ti-phone text-slate-400"></i>
+                                        <span>Ortu: {{ $d->no_hp_orang_tua }}</span>
+                                    </span>
+                                @endif
+
+                                <!-- Alamat -->
+                                @if(!empty($d->alamat))
+                                    <span class="inline-flex items-center gap-1 text-slate-400 max-w-[200px] sm:max-w-xs truncate" title="{{ $d->alamat }}">
+                                        <span class="text-slate-300">•</span>
                                         <i class="ti ti-map-pin text-slate-400"></i>
-                                        <span>{{ $d->tempat_lahir }}</span>
-                                    </div>
+                                        <span class="truncate">{{ $d->alamat }}</span>
+                                    </span>
                                 @endif
                             </div>
                         </div>
                     </div>
 
                     <!-- Right: Action Buttons Toolbar -->
-                    <div class="flex flex-wrap items-center justify-end gap-1.5 shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-100">
-                        @can('siswa.edit')
-                            <button type="button" 
-                                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition active:scale-95 btnEdit cursor-pointer"
-                                    id_siswa="{{ Crypt::encrypt($d->id_siswa) }}">
-                                <i class="ti ti-edit text-sm"></i>
-                                <span>Edit</span>
-                            </button>
-                        @endcan
-
+                    <div class="flex flex-wrap items-center justify-end gap-1.5 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
                         @can('siswa.show')
                             <a href="{{ route('siswa.show', Crypt::encrypt($d->id_siswa)) }}" 
-                               class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold transition active:scale-95 cursor-pointer">
-                                <i class="ti ti-file-description text-sm"></i>
+                               class="h-8 px-2.5 rounded-lg bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-200 text-xs font-semibold transition active:scale-95 inline-flex items-center gap-1 shadow-2xs"
+                               title="Lihat Profil Siswa">
+                                <i class="ti ti-file-description text-sm text-blue-600"></i>
                                 <span>Detail</span>
                             </a>
+                        @endcan
+
+                        @can('siswa.edit')
+                            <button type="button" 
+                                    class="h-8 px-2.5 rounded-lg bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 hover:border-emerald-200 text-xs font-semibold transition active:scale-95 btnEdit inline-flex items-center gap-1 shadow-2xs cursor-pointer"
+                                    id_siswa="{{ Crypt::encrypt($d->id_siswa) }}"
+                                    title="Edit Data Siswa">
+                                <i class="ti ti-edit text-sm text-emerald-600"></i>
+                                <span>Edit</span>
+                            </button>
                         @endcan
 
                         @can('siswa.delete')
@@ -358,11 +371,9 @@
                                 @csrf
                                 @method('DELETE')
                                 <button type="button" 
-                                        class="w-8.5 h-8.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 flex items-center justify-center transition active:scale-95 btn-delete-siswa cursor-pointer" 
+                                        class="w-8 h-8 rounded-lg bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200 hover:border-rose-300 flex items-center justify-center transition active:scale-95 btn-delete-siswa shadow-2xs cursor-pointer" 
                                         data-name="{{ $d->nama_lengkap }}"
                                         data-id="{{ $d->id_siswa }}"
-                                        data-bs-toggle="tooltip" 
-                                        data-bs-placement="top"
                                         title="Hapus Data Siswa">
                                     <i class="ti ti-trash text-sm"></i>
                                 </button>

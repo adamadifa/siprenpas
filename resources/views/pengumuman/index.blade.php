@@ -91,7 +91,7 @@
     <!-- ================= 3. SOLID EMERALD TABLE CARD ================= -->
     <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
         <!-- Solid Emerald Header -->
-        <div class="bg-emerald-600 px-5 py-4 flex items-center justify-between text-white">
+        <div class="bg-emerald-900 px-5 py-4 flex items-center justify-between text-white">
             <div class="flex items-center gap-2.5">
                 <i class="ti ti-speakerphone text-xl"></i>
                 <h3 class="font-bold text-sm tracking-wide text-white">Daftar Pengumuman Resmi</h3>
@@ -105,7 +105,7 @@
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>
-                    <tr class="bg-emerald-600 text-white uppercase text-[11px] font-extrabold tracking-wider border-t border-emerald-500/50">
+                    <tr class="bg-emerald-900 text-white uppercase text-[11px] font-extrabold tracking-wider border-t border-emerald-950/60">
                         <th class="py-3.5 px-4 w-14 text-center">NO</th>
                         <th class="py-3.5 px-5 min-w-[260px]">JUDUL PENGUMUMAN</th>
                         <th class="py-3.5 px-5 w-48">KATEGORI</th>

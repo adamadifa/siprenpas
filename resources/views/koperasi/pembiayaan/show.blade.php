@@ -196,7 +196,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         
         <!-- Metric 1: Pokok Pembiayaan -->
-        <div class="bg-emerald-600 border border-emerald-500 rounded-2xl p-5 text-white shadow-xs flex flex-col justify-between relative overflow-hidden group">
+        <div class="bg-emerald-900 border border-emerald-950/60 rounded-2xl p-5 text-white shadow-xs flex flex-col justify-between relative overflow-hidden group">
             <!-- Subtle Clean Watermark & Ring Ornaments -->
             <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full border border-white/10 pointer-events-none"></div>
             <i class="ti ti-coin text-white/10 text-6xl absolute -right-2 -bottom-2 pointer-events-none"></i>
@@ -220,7 +220,7 @@
         </div>
 
         <!-- Metric 2: Total Tagihan (+Margin) -->
-        <div class="bg-emerald-600 border border-emerald-500 rounded-2xl p-5 text-white shadow-xs flex flex-col justify-between relative overflow-hidden group">
+        <div class="bg-emerald-900 border border-emerald-950/60 rounded-2xl p-5 text-white shadow-xs flex flex-col justify-between relative overflow-hidden group">
             <!-- Subtle Clean Watermark & Ring Ornaments -->
             <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full border border-white/10 pointer-events-none"></div>
             <i class="ti ti-receipt text-white/10 text-6xl absolute -right-2 -bottom-2 pointer-events-none"></i>
@@ -242,7 +242,7 @@
         </div>
 
         <!-- Metric 3: Total Terbayar -->
-        <div class="bg-emerald-600 border border-emerald-500 rounded-2xl p-5 text-white shadow-xs flex flex-col justify-between relative overflow-hidden group">
+        <div class="bg-emerald-900 border border-emerald-950/60 rounded-2xl p-5 text-white shadow-xs flex flex-col justify-between relative overflow-hidden group">
             <!-- Subtle Clean Watermark & Ring Ornaments -->
             <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full border border-white/10 pointer-events-none"></div>
             <i class="ti ti-wallet text-white/10 text-6xl absolute -right-2 -bottom-2 pointer-events-none"></i>
@@ -271,7 +271,7 @@
         </div>
 
         <!-- Metric 4: Sisa Tagihan -->
-        <div class="bg-emerald-600 border border-emerald-500 rounded-2xl p-5 text-white shadow-xs flex flex-col justify-between relative overflow-hidden group">
+        <div class="bg-emerald-900 border border-emerald-950/60 rounded-2xl p-5 text-white shadow-xs flex flex-col justify-between relative overflow-hidden group">
             <!-- Subtle Clean Watermark & Ring Ornaments -->
             <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full border border-white/10 pointer-events-none"></div>
             <i class="ti {{ $isLunas ? 'ti-check' : 'ti-hourglass-empty' }} text-white/10 text-6xl absolute -right-2 -bottom-2 pointer-events-none"></i>
@@ -301,7 +301,7 @@
         <div class="lg:col-span-7 space-y-3">
             <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
                 <!-- Card Header -->
-                <div class="px-5 py-3.5 bg-emerald-600 flex items-center justify-between text-white">
+                <div class="px-5 py-3.5 bg-emerald-900 flex items-center justify-between text-white">
                     <div class="flex items-center gap-2.5">
                         <div class="w-7 h-7 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/20 shadow-2xs">
                             <i class="ti ti-list-check"></i>
@@ -314,9 +314,9 @@
                 </div>
 
                 <!-- Responsive Table -->
-                <div class="overflow-x-auto bg-emerald-600">
+                <div class="overflow-x-auto bg-emerald-900">
                     <table class="w-full text-left text-xs sm:text-sm border-0 border-collapse whitespace-nowrap">
-                        <thead class="bg-emerald-600 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-t border-b border-emerald-700/80">
+                        <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-t border-b border-emerald-950/80">
                             <tr class="border-0">
                                 <th class="py-2.5 px-3.5 w-12 text-center text-emerald-100 whitespace-nowrap">Ke</th>
                                 <th class="py-2.5 px-3.5 text-emerald-100 whitespace-nowrap">Jatuh Tempo</th>
@@ -384,7 +384,7 @@
         <div class="lg:col-span-5 space-y-3">
             <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
                 <!-- Card Header -->
-                <div class="px-5 py-3.5 bg-emerald-600 flex items-center justify-between text-white">
+                <div class="px-5 py-3.5 bg-emerald-900 flex items-center justify-between text-white">
                     <div class="flex items-center gap-2.5">
                         <div class="w-7 h-7 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/20 shadow-2xs">
                             <i class="ti ti-history"></i>
@@ -397,9 +397,9 @@
                 </div>
 
                 <!-- Responsive Table -->
-                <div class="overflow-x-auto bg-emerald-600">
+                <div class="overflow-x-auto bg-emerald-900">
                     <table class="w-full text-left text-xs sm:text-sm border-0 border-collapse whitespace-nowrap">
-                        <thead class="bg-emerald-600 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-t border-b border-emerald-700/80">
+                        <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-t border-b border-emerald-950/80">
                             <tr class="border-0">
                                 <th class="py-2.5 px-3.5 text-emerald-100 whitespace-nowrap">Tanggal</th>
                                 <th class="py-2.5 px-3.5 text-right text-emerald-100 whitespace-nowrap">Jumlah (Rp)</th>

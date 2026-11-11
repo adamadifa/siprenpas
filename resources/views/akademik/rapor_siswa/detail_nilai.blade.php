@@ -86,7 +86,7 @@
     <!-- ================= 3. TABBED CONTENT CONTAINER ================= -->
     <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
         <!-- Seamless Green Tab Navigation Bar -->
-        <div class="bg-emerald-700 px-4 pt-3 flex border-b border-emerald-600/70 gap-2 overflow-x-auto text-white">
+        <div class="bg-emerald-900 px-4 pt-3 flex border-b border-emerald-600/70 gap-2 overflow-x-auto text-white">
             <button type="button" id="tabBtnRekap" class="tab-btn-detail px-5 py-3 text-xs sm:text-sm font-bold bg-emerald-600 text-white rounded-t-xl flex items-center gap-2 transition cursor-pointer shadow-xs border-t border-x border-emerald-500/50">
                 <i class="ti ti-chart-bar text-base"></i>
                 <span>Rekapitulasi Rapor</span>
@@ -104,7 +104,7 @@
         </div>
 
         <!-- Toolbar & Search -->
-        <div class="px-5 py-3 bg-emerald-600 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
+        <div class="px-5 py-3 bg-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
             <div class="flex items-center gap-2 text-xs font-semibold text-emerald-100">
                 <i class="ti ti-info-circle text-base"></i>
                 <span>Menampilkan nilai lengkap siswa untuk kelas dan semester aktif.</span>
@@ -118,9 +118,9 @@
 
         <!-- ================= PANEL 1: REKAPITULASI RAPOR ================= -->
         <div id="tabPanelRekap" class="tab-panel-detail block">
-            <div class="overflow-x-auto bg-emerald-600">
+            <div class="overflow-x-auto bg-emerald-900">
                 <table class="w-full text-left text-xs border-0 border-collapse" id="rekapTable">
-                    <thead class="bg-emerald-600 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-b border-emerald-700/80">
+                    <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-b border-emerald-950/80">
                         <tr>
                             <th class="py-2 px-3 text-center w-12 text-white">NO</th>
                             <th class="py-2 px-3 text-white w-28">NIS</th>
@@ -163,9 +163,9 @@
             @php
                 $rencanaSumatif = $rencanaPenilaian->where('kategori_penilaian', 'SUMATIF');
             @endphp
-            <div class="overflow-x-auto bg-emerald-600">
+            <div class="overflow-x-auto bg-emerald-900">
                 <table class="w-full text-left text-xs border-0 border-collapse" id="sumatifTable">
-                    <thead class="bg-emerald-600 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-b border-emerald-700/80">
+                    <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-b border-emerald-950/80">
                         <tr>
                             <th class="py-2 px-3 text-center w-12 text-white">NO</th>
                             <th class="py-2 px-3 text-white w-28">NIS</th>
@@ -216,9 +216,9 @@
             @php
                 $rencanaSas = $rencanaPenilaian->where('kategori_penilaian', 'SAS');
             @endphp
-            <div class="overflow-x-auto bg-emerald-600">
+            <div class="overflow-x-auto bg-emerald-900">
                 <table class="w-full text-left text-xs border-0 border-collapse" id="sasTable">
-                    <thead class="bg-emerald-600 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-b border-emerald-700/80">
+                    <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-b border-emerald-950/80">
                         <tr>
                             <th class="py-2 px-3 text-center w-12 text-white">NO</th>
                             <th class="py-2 px-3 text-white w-28">NIS</th>

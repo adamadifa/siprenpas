@@ -59,7 +59,8 @@ class PresensiController extends Controller
             'nama_dept',
             'presensi.id',
             'karyawan.pin',
-            'karyawan.status_karyawan'
+            'karyawan.status_karyawan',
+            'karyawan.foto'
         );
         $query->leftjoinSub($presensi, 'presensi', function ($join) {
             $join->on('karyawan.npp', '=', 'presensi.npp');
@@ -318,22 +319,27 @@ class PresensiController extends Controller
 
     public function show($id, $status)
     {
-        $presensi = Presensi::where('id', $id)
+        $presensi = Presensi::where('presensi.id', $id)
             ->join('karyawan', 'presensi.npp', '=', 'karyawan.npp')
-            ->join('unit', 'karyawan.kode_unit', '=', 'unit.kode_unit')
+            ->leftJoin('unit', 'karyawan.kode_unit', '=', 'unit.kode_unit')
+            ->leftJoin('jabatan', 'karyawan.kode_jabatan', '=', 'jabatan.kode_jabatan')
+            ->leftJoin('konfigurasi_jam_kerja', 'presensi.kode_jam_kerja', '=', 'konfigurasi_jam_kerja.kode_jam_kerja')
+            ->select(
+                'presensi.*',
+                'karyawan.nama_lengkap',
+                'karyawan.foto',
+                'karyawan.pin',
+                'unit.nama_unit',
+                'jabatan.nama_jabatan',
+                'konfigurasi_jam_kerja.nama_jam_kerja',
+                'konfigurasi_jam_kerja.jam_masuk',
+                'konfigurasi_jam_kerja.jam_pulang'
+            )
             ->first();
         $cabang = Cabang::where('kode_cabang', 'PST')->first();
-        $lokasi = explode(',', $cabang->lokasi_cabang);
-        $data['latitude'] = $lokasi[0];
-        $data['longitude'] = $lokasi[1];
-        // if (!empty($presensi->lokasi_cabang)) {
-        //     $lokasi = explode(',', $presensi->lokasi_cabang);
-        //     $data['latitude'] = $lokasi[0];
-        //     $data['longitude'] = $lokasi[1];
-        // } else {
-        //     $data['latitude'] = $cabang->latitude_cabang;
-        //     $data['longitude'] = $cabang->longitude_cabang;
-        // }
+        $lokasi = !empty($cabang->lokasi_cabang) ? explode(',', $cabang->lokasi_cabang) : [0, 0];
+        $data['latitude'] = $lokasi[0] ?? 0;
+        $data['longitude'] = $lokasi[1] ?? 0;
         $data['presensi'] = $presensi;
         $data['status'] = $status;
         $data['cabang'] = $cabang;

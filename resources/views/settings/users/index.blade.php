@@ -93,7 +93,7 @@
     <!-- ================= 3. SOLID EMERALD TABLE CARD ================= -->
     <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
         <!-- Solid Emerald Header with Filter Tabs -->
-        <div class="bg-emerald-600 px-5 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 text-white">
+        <div class="bg-emerald-900 px-5 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 text-white">
             <div class="flex items-center gap-2.5">
                 <i class="ti ti-users text-xl"></i>
                 <h3 class="font-bold text-sm tracking-wide text-white">Daftar Pengguna Sistem</h3>
@@ -105,7 +105,7 @@
             <!-- Filter Pills (Status & Category) -->
             <div class="flex items-center gap-3 flex-wrap text-xs">
                 <!-- Status Filter Pills -->
-                <div class="flex items-center gap-1 bg-emerald-700/80 p-1 rounded-xl border border-emerald-500/50">
+                <div class="flex items-center gap-1 bg-emerald-950/80 p-1 rounded-xl border border-emerald-800/50">
                     <span class="text-[10px] font-extrabold uppercase px-1.5 text-emerald-200">Status:</span>
                     <a href="{{ route('users.index', array_merge(request()->query(), ['status' => ''])) }}" 
                        class="px-2.5 py-1 rounded-lg font-bold text-[11px] transition {{ empty(request('status')) ? 'bg-white text-emerald-800 shadow-2xs' : 'text-emerald-100 hover:bg-emerald-600/60' }}">
@@ -122,7 +122,7 @@
                 </div>
 
                 <!-- Kategori Role Filter Pills -->
-                <div class="flex items-center gap-1 bg-emerald-700/80 p-1 rounded-xl border border-emerald-500/50">
+                <div class="flex items-center gap-1 bg-emerald-950/80 p-1 rounded-xl border border-emerald-800/50">
                     <span class="text-[10px] font-extrabold uppercase px-1.5 text-emerald-200">Kategori:</span>
                     <a href="{{ route('users.index', array_merge(request()->query(), ['role' => ''])) }}" 
                        class="px-2.5 py-1 rounded-lg font-bold text-[11px] transition {{ empty(request('role')) ? 'bg-white text-emerald-800 shadow-2xs' : 'text-emerald-100 hover:bg-emerald-600/60' }}">
@@ -148,7 +148,7 @@
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse whitespace-nowrap">
                 <thead>
-                    <tr class="bg-emerald-600 text-white uppercase text-[11px] font-extrabold tracking-wider border-t border-emerald-500/50">
+                    <tr class="bg-emerald-900 text-white uppercase text-[11px] font-extrabold tracking-wider border-t border-emerald-950/60">
                         <th class="py-2.5 px-3.5 w-12 text-center whitespace-nowrap">NO</th>
                         <th class="py-2.5 px-4 whitespace-nowrap">NAMA PENGGUNA</th>
                         <th class="py-2.5 px-4 whitespace-nowrap">USERNAME</th>

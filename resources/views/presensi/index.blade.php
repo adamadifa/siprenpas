@@ -236,239 +236,262 @@
         </div>
     </form>
 
-    <!-- ================= 4. DATA TABLE (SOLID GREEN HEADER) ================= -->
-    <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-        
-        <!-- Table Header Bar -->
-        <div class="px-5 py-3.5 bg-emerald-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white">
-            <div class="flex items-center gap-2.5">
-                <div class="w-7 h-7 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/20 shadow-2xs">
-                    <i class="ti ti-list"></i>
-                </div>
-                <h3 class="text-sm font-bold text-white tracking-tight">Daftar Kehadiran Karyawan</h3>
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/20 text-white border border-white/30">
-                    {{ $karyawan->total() }} total data
+    <!-- ================= 4. DATA LIST FULL-WIDTH CARDS ================= -->
+    <div class="space-y-2 sm:space-y-2.5">
+        <!-- List Header Info -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1 text-xs">
+            <div class="flex items-center gap-2 text-slate-500">
+                <span class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+                    <i class="ti ti-fingerprint text-emerald-600 text-base"></i>
+                    <span>Daftar Presensi Karyawan</span>
                 </span>
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                <span>Menampilkan <strong class="text-slate-800 font-bold">{{ $karyawan->firstItem() ?? 0 }}-{{ $karyawan->lastItem() ?? 0 }}</strong> dari <strong class="text-slate-800 font-bold">{{ $karyawan->total() }}</strong> karyawan</span>
             </div>
-
-            <div class="text-xs text-emerald-100 font-medium">
-                Tanggal: <span class="font-bold text-white">{{ DateToIndo($selectedTanggal) }}</span>
+            <div class="text-slate-400 font-medium">
+                Tanggal: <strong class="text-slate-800 font-bold">{{ DateToIndo($selectedTanggal) }}</strong> | Hadir: <strong class="text-emerald-700 font-bold">{{ $hadirCount }}</strong> | Telat: <strong class="text-rose-600 font-bold">{{ $terlambatCount }}</strong> | Izin: <strong class="text-amber-600 font-bold">{{ $izinCount }}</strong> | Sakit: <strong class="text-blue-600 font-bold">{{ $sakitCount }}</strong>
             </div>
         </div>
 
-        <!-- Responsive Table -->
-        <div class="overflow-x-auto bg-emerald-600">
-            <table class="w-full text-left text-xs sm:text-sm border-0 border-collapse whitespace-nowrap">
-                <thead class="bg-emerald-600 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-t border-b border-emerald-700/80">
-                    <tr class="border-0">
-                        <th class="py-3 px-3.5 w-12 text-center text-emerald-100 whitespace-nowrap">#</th>
-                        <th class="py-3 px-3.5 text-emerald-100 whitespace-nowrap">Karyawan</th>
-                        <th class="py-3 px-3.5 text-emerald-100 whitespace-nowrap">Jadwal Kerja</th>
-                        <th class="py-3 px-3.5 text-emerald-100 whitespace-nowrap">Scan Masuk (IN)</th>
-                        <th class="py-3 px-3.5 text-emerald-100 whitespace-nowrap">Scan Pulang (OUT)</th>
-                        <th class="py-3 px-3.5 text-center text-emerald-100 whitespace-nowrap">Status</th>
-                        <th class="py-3 px-3.5 text-center w-28 text-emerald-100 whitespace-nowrap">Aksi</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100 text-slate-700 font-medium bg-white text-xs">
-                    @forelse ($karyawan as $d)
-                        @php
-                            $tanggal_presensi = Request('tanggal', date('Y-m-d'));
-                            $jam_masuk_ref = $tanggal_presensi . ' ' . $d->jam_masuk;
-                            $terlambat = hitungjamterlambat($d->jam_in, $jam_masuk_ref);
-                            $st = strtolower($d->status ?? '');
-                        @endphp
-                        <tr class="hover:bg-slate-50/80 transition-colors">
-                            
-                            <!-- No -->
-                            <td class="py-3 px-3.5 text-center font-bold text-slate-500 whitespace-nowrap">
-                                {{ $loop->iteration + $karyawan->firstItem() - 1 }}
-                            </td>
+        <!-- Cards List -->
+        @forelse ($karyawan as $d)
+            @php
+                $jam_masuk_ref = $selectedTanggal . ' ' . $d->jam_masuk;
+                $terlambat = hitungjamterlambat($d->jam_in, $jam_masuk_ref);
+                $st = strtolower($d->status ?? '');
+            @endphp
+            <div class="bg-white border {{ $st === 'h' ? 'border-slate-200/90 hover:border-emerald-300/90' : ($st === 'i' || $st === 'c' ? 'border-amber-200/80 hover:border-amber-300' : ($st === 's' ? 'border-blue-200/80 hover:border-blue-300' : ($st === 'a' ? 'border-rose-200/80 hover:border-rose-300' : 'border-slate-200/90 hover:border-slate-300'))) }} rounded-xl px-3.5 py-3 sm:px-4 sm:py-3 shadow-2xs hover:shadow-xs transition-all duration-150 group">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    
+                    <!-- Left: Identity & Attendance Details -->
+                    <div class="flex items-center gap-3 sm:gap-3.5 flex-1 min-w-0">
+                        <!-- Row Index Badge -->
+                        <div class="hidden sm:flex w-6 h-6 rounded-md bg-slate-100 text-slate-400 text-[10px] font-bold items-center justify-center shrink-0 border border-slate-200/60">
+                            {{ $loop->iteration + $karyawan->firstItem() - 1 }}
+                        </div>
 
-                            <!-- Karyawan Info -->
-                            <td class="py-3 px-3.5 whitespace-nowrap">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/80 flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs">
-                                        {{ strtoupper(substr($d->nama_lengkap, 0, 1)) }}
-                                    </div>
-                                    <div class="min-w-0">
-                                        <div class="font-bold text-slate-900 text-xs sm:text-sm truncate" title="{{ $d->nama_lengkap }}">
-                                            {{ $d->nama_lengkap }}
-                                        </div>
-                                        <div class="flex items-center gap-2 text-[11px] text-slate-500 mt-0.5">
-                                            <span class="font-mono font-semibold text-slate-700">{{ $d->npp }}</span>
-                                            <span>•</span>
-                                            <span>{{ $d->nama_jabatan ?: ($d->nama_unit ?: '-') }}</span>
-                                        </div>
-                                    </div>
+                        <!-- Photo Thumbnail with Status Dot -->
+                        <div class="relative shrink-0">
+                            @if (!empty($d->foto) && Storage::disk('public')->exists('photos/karyawan/' . $d->foto))
+                                <img src="{{ getfotoKaryawan($d->foto) }}" alt="{{ $d->nama_lengkap }}" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl object-cover border border-slate-200/90 shadow-2xs">
+                            @else
+                                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-emerald-50 to-emerald-100 border border-emerald-200/80 flex items-center justify-center text-emerald-800 font-extrabold text-sm sm:text-base shadow-2xs">
+                                    {{ strtoupper(substr($d->nama_lengkap, 0, 1)) }}
                                 </div>
-                            </td>
+                            @endif
 
-                            <!-- Jadwal Kerja -->
-                            <td class="py-3 px-3.5 whitespace-nowrap">
-                                @if($d->nama_jam_kerja)
-                                    <div class="font-semibold text-slate-800 text-xs">
-                                        {{ $d->nama_jam_kerja }}
-                                    </div>
-                                    <div class="text-[11px] text-slate-400 font-mono mt-0.5">
-                                        {{ substr($d->jam_masuk, 0, 5) }} - {{ substr($d->jam_pulang, 0, 5) }}
-                                    </div>
-                                @else
-                                    <span class="text-slate-400 text-xs">-</span>
-                                @endif
-                            </td>
+                            @if($st === 'h')
+                                <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 ring-2 ring-white flex items-center justify-center text-white text-[8px]" title="Hadir">
+                                    <i class="ti ti-check"></i>
+                                </span>
+                            @elseif($st === 'i' || $st === 'c')
+                                <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-amber-500 ring-2 ring-white flex items-center justify-center text-white text-[8px]" title="Izin/Cuti">
+                                    <i class="ti ti-info-circle"></i>
+                                </span>
+                            @elseif($st === 's')
+                                <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-blue-500 ring-2 ring-white flex items-center justify-center text-white text-[8px]" title="Sakit">
+                                    <i class="ti ti-medical-cross"></i>
+                                </span>
+                            @elseif($st === 'a')
+                                <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-rose-500 ring-2 ring-white flex items-center justify-center text-white text-[8px]" title="Alpha">
+                                    <i class="ti ti-x"></i>
+                                </span>
+                            @else
+                                <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-slate-300 ring-2 ring-white flex items-center justify-center text-slate-600 text-[8px]" title="Belum Absen">
+                                    <i class="ti ti-minus"></i>
+                                </span>
+                            @endif
+                        </div>
 
-                            <!-- Scan Masuk (IN) -->
-                            <td class="py-3 px-3.5 whitespace-nowrap">
-                                @if($d->jam_in)
-                                    <div class="flex items-center gap-2">
-                                        <button type="button" 
-                                                class="btnShowpresensi_in inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/80 text-xs font-bold transition active:scale-95 cursor-pointer shadow-2xs"
-                                                id="{{ $d->id }}" 
-                                                status="in"
-                                                title="Lihat Foto & Lokasi Masuk">
-                                            <i class="ti ti-login-2 text-sm text-emerald-600"></i>
-                                            <span>{{ date('H:i', strtotime($d->jam_in)) }}</span>
-                                        </button>
-                                        
-                                        @if($terlambat && ($terlambat['menitterlambat'] ?? 0) > 0)
-                                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
-                                                Telat {{ $terlambat['menitterlambat'] }}m
-                                            </span>
-                                        @else
-                                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                                Tepat Waktu
-                                            </span>
-                                        @endif
-                                    </div>
-                                @else
-                                    <span class="inline-flex items-center gap-1 text-slate-400 text-xs font-mono">
-                                        <i class="ti ti-minus"></i>
-                                        <span>--:--</span>
-                                    </span>
-                                @endif
-                            </td>
+                        <!-- Info Content -->
+                        <div class="flex-1 min-w-0">
+                            <!-- Top Row: Name, NPP, Unit, Status Pill, PIN -->
+                            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                                <h4 class="text-sm font-bold text-slate-800 group-hover:text-emerald-800 transition truncate max-w-[200px] sm:max-w-xs md:max-w-sm" title="{{ $d->nama_lengkap }}">
+                                    {{ textCamelCase($d->nama_lengkap) }}
+                                </h4>
 
-                            <!-- Scan Pulang (OUT) -->
-                            <td class="py-3 px-3.5 whitespace-nowrap">
-                                @if($d->jam_out)
-                                    <button type="button" 
-                                            class="btnShowpresensi_in inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200/80 text-xs font-bold transition active:scale-95 cursor-pointer shadow-2xs"
-                                            id="{{ $d->id }}" 
-                                            status="out"
-                                            title="Lihat Foto & Lokasi Pulang">
-                                        <i class="ti ti-logout-2 text-sm text-blue-600"></i>
-                                        <span>{{ date('H:i', strtotime($d->jam_out)) }}</span>
-                                    </button>
-                                @else
-                                    <span class="inline-flex items-center gap-1 text-slate-400 text-xs font-mono">
-                                        <i class="ti ti-minus"></i>
-                                        <span>--:--</span>
-                                    </span>
-                                @endif
-                            </td>
+                                <!-- NPP Badge -->
+                                <span class="px-1.5 py-0.5 rounded text-[10.5px] font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200/80" title="NPP">
+                                    {{ $d->npp }}
+                                </span>
 
-                            <!-- Status Kehadiran -->
-                            <td class="py-3 px-3.5 text-center whitespace-nowrap">
+                                <!-- Unit Badge -->
+                                <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200/80">
+                                    {{ $d->nama_unit ?: '-' }}
+                                </span>
+
+                                <!-- Status Kehadiran Pill -->
                                 @if($st === 'h')
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200/80">
                                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                                         <span>Hadir</span>
                                     </span>
                                 @elseif($st === 'i')
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold inline-flex items-center gap-1 bg-amber-50 text-amber-700 border border-amber-200/80">
                                         <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
                                         <span>Izin</span>
                                     </span>
                                 @elseif($st === 's')
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold inline-flex items-center gap-1 bg-blue-50 text-blue-700 border border-blue-200/80">
                                         <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
                                         <span>Sakit</span>
                                     </span>
                                 @elseif($st === 'c')
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-cyan-50 text-cyan-700 border border-cyan-200">
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold inline-flex items-center gap-1 bg-cyan-50 text-cyan-700 border border-cyan-200/80">
                                         <span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>
                                         <span>Cuti</span>
                                     </span>
                                 @elseif($st === 'a')
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold inline-flex items-center gap-1 bg-rose-50 text-rose-700 border border-rose-200/80">
                                         <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
                                         <span>Alpha</span>
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200">
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-medium inline-flex items-center gap-1 bg-slate-100 text-slate-600 border border-slate-200/80">
                                         <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
                                         <span>Belum Absen</span>
                                     </span>
                                 @endif
-                            </td>
 
-                            <!-- Aksi -->
-                            <td class="py-3 px-3.5 text-center whitespace-nowrap">
-                                <div class="flex items-center justify-center gap-1.5">
-                                    
-                                    <!-- Koreksi Presensi -->
-                                    <button type="button" 
-                                            class="koreksiPresensi w-7 h-7 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/80 flex items-center justify-center transition active:scale-95 cursor-pointer shadow-2xs" 
-                                            npp="{{ Crypt::encrypt($d->npp) }}" 
-                                            tanggal="{{ $selectedTanggal }}" 
-                                            title="Koreksi Presensi">
-                                        <i class="ti ti-edit text-xs"></i>
-                                    </button>
+                                <!-- PIN Mesin Badge -->
+                                @if(!empty($d->pin))
+                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-slate-50 text-slate-500 border border-slate-200 inline-flex items-center gap-0.5" title="PIN Mesin Biometrik">
+                                        <i class="ti ti-device-desktop text-xs text-slate-400"></i>
+                                        <span>PIN: {{ $d->pin }}</span>
+                                    </span>
+                                @endif
+                            </div>
 
-                                    <!-- Data Mesin Fingerspot -->
-                                    <button type="button" 
-                                            class="btngetDatamesin w-7 h-7 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200/80 flex items-center justify-center transition active:scale-95 cursor-pointer shadow-2xs" 
-                                            pin="{{ $d->pin }}" 
-                                            tanggal="{{ $selectedTanggal }}" 
-                                            title="Cek Log Mesin Biometrik">
-                                        <i class="ti ti-device-desktop-analytics text-xs"></i>
-                                    </button>
-
-                                    <!-- Hapus Presensi -->
-                                    @if($d->id)
-                                        <form action="{{ route('presensi.delete', $d->id) }}" method="POST" class="formDeletePresensi m-0">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="button" 
-                                                    class="btnDeletePresensi w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80 flex items-center justify-center transition active:scale-95 cursor-pointer shadow-2xs" 
-                                                    title="Hapus Presensi Hari Ini">
-                                                <i class="ti ti-trash text-xs"></i>
-                                            </button>
-                                        </form>
+                            <!-- Bottom Row: Meta Chips Flex (Jadwal Kerja, Scan IN, Scan OUT) -->
+                            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-1 text-[11px] text-slate-500">
+                                <!-- Jabatan / Dept -->
+                                <span class="inline-flex items-center gap-1 font-semibold text-slate-700">
+                                    <i class="ti ti-briefcase text-slate-400"></i>
+                                    <span>{{ $d->nama_jabatan ?: 'Staff' }}</span>
+                                    @if(!empty($d->nama_dept))
+                                        <span class="text-slate-400 font-normal">({{ $d->nama_dept }})</span>
                                     @endif
+                                </span>
 
-                                </div>
-                            </td>
+                                <!-- Jadwal Kerja -->
+                                @if($d->nama_jam_kerja)
+                                    <span class="inline-flex items-center gap-1 text-slate-600 font-medium">
+                                        <span class="text-slate-300">•</span>
+                                        <i class="ti ti-clock text-slate-400"></i>
+                                        <span>{{ $d->nama_jam_kerja }} ({{ substr($d->jam_masuk, 0, 5) }} - {{ substr($d->jam_pulang, 0, 5) }})</span>
+                                    </span>
+                                @endif
 
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="7" class="py-12 text-center text-slate-400 text-xs">
-                                <div class="flex flex-col items-center justify-center gap-2">
-                                    <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-xl">
-                                        <i class="ti ti-fingerprint-off"></i>
-                                    </div>
-                                    <span class="font-bold text-slate-600">Tidak ada data karyawan / presensi ditemukan</span>
-                                    <span class="text-[11px] text-slate-400">Silakan sesuaikan tanggal atau kriteria pencarian Anda.</span>
-                                </div>
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
+                                <!-- Scan IN -->
+                                <span class="inline-flex items-center gap-1">
+                                    <span class="text-slate-300">•</span>
+                                    @if($d->jam_in)
+                                        <button type="button" 
+                                                class="btnShowpresensi_in inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/80 text-[10.5px] font-bold transition active:scale-95 cursor-pointer shadow-2xs"
+                                                id="{{ $d->id }}" 
+                                                status="in"
+                                                title="Klik untuk melihat foto & lokasi masuk">
+                                            <i class="ti ti-login-2 text-emerald-600"></i>
+                                            <span>IN: {{ date('H:i', strtotime($d->jam_in)) }}</span>
+                                        </button>
+                                        @if($terlambat && ($terlambat['menitterlambat'] ?? 0) > 0)
+                                            <span class="px-1 py-0.2 rounded text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
+                                                Telat {{ $terlambat['menitterlambat'] }}m
+                                            </span>
+                                        @else
+                                            <span class="px-1 py-0.2 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                                Tepat
+                                            </span>
+                                        @endif
+                                    @else
+                                        <span class="inline-flex items-center gap-1 text-slate-400 font-mono text-[10.5px]">
+                                            <i class="ti ti-login-2"></i>
+                                            <span>IN: --:--</span>
+                                        </span>
+                                    @endif
+                                </span>
 
-        <!-- Pagination & Footer -->
-        <div class="px-5 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500">
-            <div>
-                Menampilkan <strong class="text-slate-800">{{ $karyawan->firstItem() ?? 0 }}</strong> - <strong class="text-slate-800">{{ $karyawan->lastItem() ?? 0 }}</strong> dari <strong class="text-slate-800">{{ $karyawan->total() }}</strong> karyawan
+                                <!-- Scan OUT -->
+                                <span class="inline-flex items-center gap-1">
+                                    <span class="text-slate-300">•</span>
+                                    @if($d->jam_out)
+                                        <button type="button" 
+                                                class="btnShowpresensi_in inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200/80 text-[10.5px] font-bold transition active:scale-95 cursor-pointer shadow-2xs"
+                                                id="{{ $d->id }}" 
+                                                status="out"
+                                                title="Klik untuk melihat foto & lokasi pulang">
+                                            <i class="ti ti-logout-2 text-blue-600"></i>
+                                            <span>OUT: {{ date('H:i', strtotime($d->jam_out)) }}</span>
+                                        </button>
+                                    @else
+                                        <span class="inline-flex items-center gap-1 text-slate-400 font-mono text-[10.5px]">
+                                            <i class="ti ti-logout-2"></i>
+                                            <span>OUT: --:--</span>
+                                        </span>
+                                    @endif
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Compact Action Buttons Toolbar -->
+                    <div class="flex flex-wrap items-center justify-end gap-1.5 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
+                        <!-- Koreksi Presensi -->
+                        <button type="button" 
+                                class="koreksiPresensi h-8 px-2.5 rounded-lg bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 hover:border-emerald-200 text-xs font-semibold inline-flex items-center gap-1.5 transition active:scale-95 cursor-pointer shadow-2xs" 
+                                npp="{{ Crypt::encrypt($d->npp) }}" 
+                                tanggal="{{ $selectedTanggal }}" 
+                                title="Koreksi Presensi">
+                            <i class="ti ti-edit text-sm text-emerald-600"></i>
+                            <span class="hidden sm:inline">Koreksi</span>
+                        </button>
+
+                        <!-- Data Mesin Fingerspot -->
+                        <button type="button" 
+                                class="btngetDatamesin h-8 px-2.5 rounded-lg bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-200 text-xs font-semibold inline-flex items-center gap-1.5 transition active:scale-95 cursor-pointer shadow-2xs" 
+                                pin="{{ $d->pin }}" 
+                                tanggal="{{ $selectedTanggal }}" 
+                                title="Cek Log Mesin Biometrik">
+                            <i class="ti ti-device-desktop-analytics text-sm text-blue-600"></i>
+                            <span class="hidden sm:inline">Mesin</span>
+                        </button>
+
+                        <!-- Hapus Presensi -->
+                        @if($d->id)
+                            <form action="{{ route('presensi.delete', $d->id) }}" method="POST" class="formDeletePresensi m-0">
+                                @csrf
+                                @method('DELETE')
+                                <button type="button" 
+                                        class="btnDeletePresensi w-8 h-8 rounded-lg bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200 hover:border-rose-200 text-xs font-semibold inline-flex items-center justify-center transition active:scale-95 cursor-pointer shadow-2xs" 
+                                        title="Hapus Presensi Hari Ini">
+                                    <i class="ti ti-trash text-sm"></i>
+                                </button>
+                            </form>
+                        @endif
+                    </div>
+                </div>
             </div>
-            <div>
-                {{ $karyawan->links() }}
+        @empty
+            <div class="bg-white border border-slate-200/90 rounded-2xl p-12 text-center shadow-xs">
+                <div class="w-16 h-16 bg-slate-50 text-slate-400 rounded-2xl flex items-center justify-center mx-auto mb-3.5 text-2xl border border-slate-200/80">
+                    <i class="ti ti-fingerprint-off text-3xl"></i>
+                </div>
+                <h3 class="text-base font-bold text-slate-800 mb-1">Belum Ada Data Presensi</h3>
+                <p class="text-xs text-slate-500 max-w-sm mx-auto mb-4">
+                    Data karyawan atau rekam presensi tidak ditemukan untuk tanggal dan kriteria filter yang Anda pilih.
+                </p>
+                <a href="{{ route('presensi.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs shadow-xs transition active:scale-95 cursor-pointer">
+                    <i class="ti ti-refresh text-base"></i>
+                    <span>Reset Filter Tanggal Hari Ini</span>
+                </a>
             </div>
-        </div>
+        @endforelse
 
+        <!-- Pagination -->
+        <div class="pt-4">
+            {{ $karyawan->links('vendor.pagination.custom-tailwind') }}
+        </div>
     </div>
 
 </div>

@@ -92,7 +92,7 @@
     <!-- ================= 3. CARD TABLE LIST ================= -->
     <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
         <!-- Solid Emerald Card Header -->
-        <div class="bg-emerald-600 px-4 py-3 sm:px-5 sm:py-3.5 flex items-center justify-between flex-wrap gap-2.5">
+        <div class="bg-emerald-900 px-4 py-3 sm:px-5 sm:py-3.5 flex items-center justify-between flex-wrap gap-2.5">
             <div class="flex items-center gap-2 text-white">
                 <i class="ti ti-shield-lock text-lg"></i>
                 <h2 class="text-sm sm:text-base font-extrabold tracking-tight">
@@ -107,7 +107,7 @@
         <!-- Table Responsive -->
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs text-slate-700 border-collapse">
-                <thead class="bg-emerald-600 text-white uppercase text-[11px] font-extrabold tracking-wider border-t border-emerald-500/50">
+                <thead class="bg-emerald-900 text-white uppercase text-[11px] font-extrabold tracking-wider border-t border-emerald-950/80">
                     <tr>
                         <th class="py-2.5 px-3.5 text-center w-12">NO.</th>
                         <th class="py-2.5 px-3.5">PERMISSION NAME</th>

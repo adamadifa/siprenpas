@@ -70,6 +70,31 @@
             color: #1e293b;
         }
 
+        /* Sidebar Green Theme (#064e3b / emerald-900) for Table Headers & Card Headers */
+        table thead,
+        table thead tr,
+        table thead.bg-emerald-900,
+        table thead.bg-emerald-600,
+        table thead.bg-emerald-700,
+        table thead tr.bg-emerald-900,
+        table thead tr.bg-emerald-600,
+        table thead tr.bg-emerald-700 {
+            background-color: #064e3b !important;
+        }
+
+        table thead th,
+        table thead tr th,
+        .dataTables_wrapper table thead th {
+            background-color: #064e3b !important;
+            border-color: rgba(2, 44, 34, 0.7) !important;
+            color: #ecfdf5 !important;
+        }
+
+        div.overflow-x-auto.bg-emerald-900,
+        div.overflow-x-auto.bg-emerald-600 {
+            background-color: #064e3b !important;
+        }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 5px;

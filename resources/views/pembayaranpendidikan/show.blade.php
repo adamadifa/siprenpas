@@ -138,7 +138,7 @@
         <!-- ================= 1. DETAIL BIAYA TAB ================= -->
         <div class="tab-pane active" id="tab-detail-biaya" role="tabpanel">
             <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-                <div class="px-4 py-3 bg-emerald-600 flex items-center justify-between text-white">
+                <div class="px-4 py-3 bg-emerald-900 flex items-center justify-between text-white">
                     <div class="flex items-center gap-2">
                         <i class="ti ti-list text-base"></i>
                         <h6 class="text-xs sm:text-sm font-extrabold text-white tracking-tight m-0">Rincian Komponen Biaya Pendidikan</h6>
@@ -149,7 +149,7 @@
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs border-collapse">
-                        <thead class="bg-emerald-600 text-white font-bold uppercase tracking-wider text-[11px] border-b border-emerald-700/80">
+                        <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-b border-emerald-950/80">
                             <tr>
                                 <th class="py-2 px-3 text-emerald-100">Kode</th>
                                 <th class="py-2 px-3 text-emerald-100">Jenis Biaya</th>
@@ -170,7 +170,7 @@
         <!-- ================= 2. SPP TAB ================= -->
         <div class="tab-pane" id="tab-rencana-spp" role="tabpanel">
             <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-                <div class="px-4 py-3 bg-emerald-600 flex items-center justify-between text-white">
+                <div class="px-4 py-3 bg-emerald-900 flex items-center justify-between text-white">
                     <div class="flex items-center gap-2">
                         <i class="ti ti-calendar-stats text-base"></i>
                         <h6 class="text-xs sm:text-sm font-extrabold text-white tracking-tight m-0">Jadwal &amp; Rencana Tagihan SPP Bulanan</h6>
@@ -185,7 +185,7 @@
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs border-collapse">
-                        <thead class="bg-emerald-600 text-white font-bold uppercase tracking-wider text-[11px] border-b border-emerald-700/80">
+                        <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-b border-emerald-950/80">
                             <tr>
                                 <th class="py-2 px-3 text-emerald-100">Bulan / Tahun</th>
                                 <th class="py-2 px-3 text-end text-emerald-100">Tagihan</th>
@@ -203,7 +203,7 @@
         <!-- ================= 3. RIWAYAT PEMBAYARAN TAB ================= -->
         <div class="tab-pane" id="tab-riwayat-pembayaran" role="tabpanel">
             <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-                <div class="px-4 py-3 bg-emerald-600 flex items-center justify-between text-white">
+                <div class="px-4 py-3 bg-emerald-900 flex items-center justify-between text-white">
                     <div class="flex items-center gap-2">
                         <i class="ti ti-history text-base"></i>
                         <h6 class="text-xs sm:text-sm font-extrabold text-white tracking-tight m-0">Log Riwayat Transaksi Pembayaran</h6>
@@ -218,7 +218,7 @@
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs border-collapse">
-                        <thead class="bg-emerald-600 text-white font-bold uppercase tracking-wider text-[11px] border-b border-emerald-700/80">
+                        <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-b border-emerald-950/80">
                             <tr>
                                 <th class="py-2 px-3 text-emerald-100">No. Bukti</th>
                                 <th class="py-2 px-3 text-emerald-100">Tanggal</th>

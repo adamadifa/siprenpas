@@ -354,7 +354,7 @@
 
             <!-- Card 5: Form Verifikasi & Audit Log Status -->
             <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-                <div class="px-5 py-3.5 bg-emerald-600 text-white flex items-center justify-between">
+                <div class="px-5 py-3.5 bg-emerald-900 text-white flex items-center justify-between">
                     <div class="flex items-center gap-2.5">
                         <div class="w-7 h-7 rounded-lg bg-white/20 text-white flex items-center justify-center text-sm font-bold border border-white/20 shadow-2xs">
                             <i class="ti ti-shield-check"></i>

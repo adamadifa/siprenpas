@@ -56,7 +56,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <!-- ================= PANEL TAMBAH ANGGOTA SISWA (KIRI) ================= -->
         <div class="lg:col-span-4 bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-            <div class="px-5 py-3.5 bg-emerald-600 text-white flex items-center gap-2">
+            <div class="px-5 py-3.5 bg-emerald-900 text-white flex items-center gap-2">
                 <i class="ti ti-user-plus text-lg"></i>
                 <h3 class="font-extrabold text-sm text-white tracking-tight">Tambah Anggota Siswa</h3>
             </div>
@@ -136,7 +136,7 @@
         <!-- ================= PANEL DAFTAR SISWA & PENILAIAN (KANAN) ================= -->
         <div class="lg:col-span-8 bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
             <!-- Solid Green Header -->
-            <div class="px-5 pt-4 pb-3 bg-emerald-600 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
+            <div class="px-5 pt-4 pb-3 bg-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
                 <div class="flex items-center gap-2.5">
                     <div class="w-7 h-7 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/20 shadow-2xs">
                         <i class="ti ti-users"></i>
@@ -157,9 +157,9 @@
             <!-- Enrolled Students Table Form -->
             <form action="{{ route('rapor-siswa.ekskul.save-nilai', $ekskul->id) }}" method="POST" id="formSaveNilaiEkskul">
                 @csrf
-                <div class="overflow-x-auto bg-emerald-600">
+                <div class="overflow-x-auto bg-emerald-900">
                     <table class="w-full text-left text-xs border-0 border-collapse" id="enrolledTable">
-                        <thead class="bg-emerald-600 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-b border-emerald-700/80">
+                        <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-b border-emerald-950/80">
                             <tr>
                                 <th class="py-2 px-3 text-center w-12 text-white">NO</th>
                                 <th class="py-2 px-3 text-white">NAMA SISWA</th>

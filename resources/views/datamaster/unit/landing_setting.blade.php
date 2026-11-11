@@ -212,7 +212,7 @@
                     <!-- ================= TAB 1: HERO & MODEL ================= -->
                     <div class="tab-pane fade show active" id="tab-hero" role="tabpanel">
                         <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                            <div class="bg-emerald-600 px-5 py-3.5 flex items-center justify-between text-white">
+                            <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
                                 <div class="flex items-center gap-2.5">
                                     <i class="ti ti-device-laptop text-lg"></i>
                                     <h3 class="font-extrabold text-sm tracking-tight text-white">Hero Section & Visual Model</h3>
@@ -391,7 +391,7 @@
                     <!-- ================= TAB 2: STATISTIK & ANGKA ================= -->
                     <div class="tab-pane fade" id="tab-stats" role="tabpanel">
                         <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                            <div class="bg-emerald-600 px-5 py-3.5 flex items-center justify-between text-white">
+                            <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
                                 <div class="flex items-center gap-2.5">
                                     <i class="ti ti-chart-bar text-lg"></i>
                                     <h3 class="font-extrabold text-sm tracking-tight text-white">Statistik & Highlight Angka</h3>
@@ -484,7 +484,7 @@
                     <!-- ================= TAB 3: PRAKATA PIMPINAN ================= -->
                     <div class="tab-pane fade" id="tab-prakata" role="tabpanel">
                         <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                            <div class="bg-emerald-600 px-5 py-3.5 flex items-center justify-between text-white">
+                            <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
                                 <div class="flex items-center gap-2.5">
                                     <i class="ti ti-user-check text-lg"></i>
                                     <h3 class="font-extrabold text-sm tracking-tight text-white">Prakata Kepala Sekolah / Pimpinan</h3>
@@ -559,7 +559,7 @@
                     <!-- ================= TAB 4: PROGRAM UNGGULAN (DYNAMIC REPEATER) ================= -->
                     <div class="tab-pane fade" id="tab-program" role="tabpanel">
                         <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                            <div class="bg-emerald-600 px-5 py-3.5 flex items-center justify-between text-white">
+                            <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
                                 <div class="flex items-center gap-2.5">
                                     <i class="ti ti-stars text-lg"></i>
                                     <h3 class="font-extrabold text-sm tracking-tight text-white">Header & Daftar Program Unggulan</h3>
@@ -685,7 +685,7 @@
                     <!-- ================= TAB 5: FASILITAS & FOTO ================= -->
                     <div class="tab-pane fade" id="tab-fasilitas" role="tabpanel">
                         <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                            <div class="bg-emerald-600 px-5 py-3.5 flex items-center justify-between text-white">
+                            <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
                                 <div class="flex items-center gap-2.5">
                                     <i class="ti ti-building text-lg"></i>
                                     <h3 class="font-extrabold text-sm tracking-tight text-white">Fasilitas Belajar & Upload Foto Sarana</h3>
@@ -795,7 +795,7 @@
                     <!-- ================= TAB 6: TESTIMONI & AVATAR ================= -->
                     <div class="tab-pane fade" id="tab-testimoni" role="tabpanel">
                         <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                            <div class="bg-emerald-600 px-5 py-3.5 flex items-center justify-between text-white">
+                            <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
                                 <div class="flex items-center gap-2.5">
                                     <i class="ti ti-message-2-heart text-lg"></i>
                                     <h3 class="font-extrabold text-sm tracking-tight text-white">Testimoni Wali Santri & Foto Profil</h3>
@@ -953,7 +953,7 @@
                     <!-- ================= TAB 7: BANNER CTA & KONTAK ================= -->
                     <div class="tab-pane fade" id="tab-cta" role="tabpanel">
                         <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                            <div class="bg-emerald-600 px-5 py-3.5 flex items-center justify-between text-white">
+                            <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
                                 <div class="flex items-center gap-2.5">
                                     <i class="ti ti-speakerphone text-lg"></i>
                                     <h3 class="font-extrabold text-sm tracking-tight text-white">Banner Call-to-Action & Kontak Unit</h3>

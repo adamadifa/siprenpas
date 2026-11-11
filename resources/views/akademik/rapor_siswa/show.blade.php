@@ -154,7 +154,7 @@
     <!-- ================= 3. TABBED CONTENT CONTAINER ================= -->
     <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
         <!-- Seamless Green Tab Navigation Bar -->
-        <div class="bg-emerald-700 px-4 pt-3 flex border-b border-emerald-600/70 gap-2 overflow-x-auto text-white">
+        <div class="bg-emerald-900 px-4 pt-3 flex border-b border-emerald-600/70 gap-2 overflow-x-auto text-white">
             <button type="button" id="tabBtnProgressMapel" class="subtab-button px-5 py-3 text-xs sm:text-sm font-bold bg-emerald-600 text-white rounded-t-xl flex items-center gap-2 transition cursor-pointer shadow-xs border-t border-x border-emerald-500/50">
                 <i class="ti ti-chart-bar text-base"></i>
                 <span>Progress Penilaian Mapel</span>
@@ -175,7 +175,7 @@
         <!-- ================= SUBTAB 1: PROGRESS MAPEL ================= -->
         <div id="subtabPanelProgressMapel" class="subtab-panel block">
             <!-- Solid Green Table Header -->
-            <div class="px-5 pt-4 pb-3 bg-emerald-600 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
+            <div class="px-5 pt-4 pb-3 bg-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
                 <div class="flex items-center gap-2.5">
                     <div class="w-7 h-7 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/20 shadow-2xs">
                         <i class="ti ti-books"></i>
@@ -191,9 +191,9 @@
             </div>
 
             <!-- Mapel Table -->
-            <div class="overflow-x-auto bg-emerald-600">
+            <div class="overflow-x-auto bg-emerald-900">
                 <table class="w-full text-left text-xs border-0 border-collapse" id="mapelTable">
-                    <thead class="bg-emerald-600 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-b border-emerald-700/80">
+                    <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-b border-emerald-950/80">
                         <tr>
                             <th class="py-2 px-3 text-center w-12 text-white">NO</th>
                             <th class="py-2 px-3 text-white">MATA PELAJARAN</th>
@@ -284,7 +284,7 @@
         <!-- ================= SUBTAB 2: DAFTAR SISWA & CETAK RAPOR ================= -->
         <div id="subtabPanelDaftarSiswa" class="subtab-panel hidden">
             <!-- Solid Green Table Header -->
-            <div class="px-5 pt-4 pb-3 bg-emerald-600 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
+            <div class="px-5 pt-4 pb-3 bg-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
                 <div class="flex items-center gap-2.5">
                     <div class="w-7 h-7 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/20 shadow-2xs">
                         <i class="ti ti-user-check"></i>
@@ -300,9 +300,9 @@
             </div>
 
             <!-- Students Table -->
-            <div class="overflow-x-auto bg-emerald-600">
+            <div class="overflow-x-auto bg-emerald-900">
                 <table class="w-full text-left text-xs border-0 border-collapse" id="studentsTable">
-                    <thead class="bg-emerald-600 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-b border-emerald-700/80">
+                    <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-b border-emerald-950/80">
                         <tr>
                             <th class="py-2 px-3 text-center w-12 text-white">NO</th>
                             <th class="py-2 px-3 text-white">NIS</th>

@@ -556,7 +556,7 @@
                     { data: 'nama_lengkap', name: 'nama_lengkap' },
                     { data: 'jenis_kelamin', name: 'jenis_kelamin' },
                     { data: 'tahun_masuk', name: 'tahun_masuk' },
-                    { data: 'action', name: 'action', className: 'text-center' }
+                    { data: 'action', name: 'action', orderable: false, searchable: false, className: 'text-center' }
                 ],
                 language: {
                     search: "Cari Siswa:",

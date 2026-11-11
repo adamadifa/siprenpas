@@ -227,7 +227,7 @@
     </form>
 
     <!-- ================= 4. DATA LIST FULL-WIDTH CARDS ================= -->
-    <div class="space-y-3">
+    <div class="space-y-2 sm:space-y-2.5">
         <!-- List Header Info -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1 text-xs">
             <div class="flex items-center gap-2 text-slate-500">
@@ -245,177 +245,179 @@
 
         <!-- Cards List -->
         @forelse ($karyawan as $d)
-            <div class="bg-white border {{ $d->status == 1 ? 'border-slate-200/90 hover:border-emerald-300/90' : 'border-rose-200/80 hover:border-rose-300' }} rounded-xl p-4 sm:p-5 shadow-xs hover:shadow-md transition-all duration-200 group">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="bg-white border {{ $d->status == 1 ? 'border-slate-200/90 hover:border-emerald-300/90' : 'border-rose-200/80 hover:border-rose-300' }} rounded-xl px-3.5 py-3 sm:px-4 sm:py-3 shadow-2xs hover:shadow-xs transition-all duration-150 group">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                     
                     <!-- Left: Identity & Details -->
-                    <div class="flex items-start sm:items-center gap-3.5 sm:gap-4 flex-1 min-w-0">
+                    <div class="flex items-center gap-3 sm:gap-3.5 flex-1 min-w-0">
                         <!-- Row Index Badge -->
-                        <div class="hidden sm:flex w-7 h-7 rounded-lg bg-slate-100 text-slate-500 text-[11px] font-bold items-center justify-center shrink-0 border border-slate-200/80">
+                        <div class="hidden sm:flex w-6 h-6 rounded-md bg-slate-100 text-slate-400 text-[10px] font-bold items-center justify-center shrink-0 border border-slate-200/60">
                             {{ $loop->iteration + $karyawan->firstItem() - 1 }}
                         </div>
 
                         <!-- Photo Thumbnail with Status Dot -->
                         <div class="relative shrink-0">
                             @if (!empty($d->foto) && Storage::disk('public')->exists('photos/karyawan/' . $d->foto))
-                                <img src="{{ getfotoKaryawan($d->foto) }}" alt="{{ $d->nama_lengkap }}" class="w-12 h-15 sm:w-13 sm:h-16 rounded-lg object-cover border border-slate-200 shadow-2xs">
+                                <img src="{{ getfotoKaryawan($d->foto) }}" alt="{{ $d->nama_lengkap }}" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl object-cover border border-slate-200/90 shadow-2xs">
                             @else
-                                <div class="w-12 h-15 sm:w-13 sm:h-16 rounded-lg bg-slate-100 border border-slate-200/80 flex flex-col items-center justify-center text-slate-700 font-bold text-base shadow-2xs">
+                                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-slate-100 to-slate-200 border border-slate-200/90 flex items-center justify-center text-slate-600 font-extrabold text-sm sm:text-base shadow-2xs">
                                     {{ strtoupper(substr($d->nama_lengkap, 0, 1)) }}
                                 </div>
                             @endif
 
                             @if($d->status == 1)
-                                <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] ring-2 ring-white" title="Status Aktif">
-                                    <i class="ti ti-check"></i>
-                                </span>
+                                <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 ring-2 ring-white" title="Status Aktif"></span>
                             @else
-                                <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[10px] ring-2 ring-white" title="Status Nonaktif">
-                                    <i class="ti ti-x"></i>
-                                </span>
+                                <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-rose-500 ring-2 ring-white" title="Status Nonaktif"></span>
                             @endif
                         </div>
 
                         <!-- Info Content -->
                         <div class="flex-1 min-w-0">
-                            <!-- Name & Status Badges -->
-                            <div class="flex flex-wrap items-center gap-2">
-                                <h4 class="text-sm sm:text-base font-bold capitalize text-slate-800 group-hover:text-emerald-700 transition truncate max-w-md" title="{{ $d->nama_lengkap }}">
+                            <!-- Top Row: Name, Status & Primary Badges -->
+                            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                                <h4 class="text-sm font-bold text-slate-800 group-hover:text-emerald-800 transition truncate max-w-[200px] sm:max-w-xs md:max-w-sm" title="{{ $d->nama_lengkap }}">
                                     {{ textCamelCase($d->nama_lengkap) }}
                                 </h4>
 
-                                <!-- Unit Badge -->
-                                <span class="px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200/80">
-                                    {{ $d->nama_unit }}
+                                <!-- NPP Badge -->
+                                <span class="px-1.5 py-0.5 rounded text-[10.5px] font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200/80" title="Nomor Pokok Pegawai">
+                                    {{ $d->npp }}
                                 </span>
 
-                                <!-- Departemen Badge -->
-                                @if (!empty($d->nama_dept))
-                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-100">
-                                        {{ $d->nama_dept }}
-                                    </span>
-                                @endif
+                                <!-- Jabatan Badge -->
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200/70 inline-flex items-center gap-1">
+                                    <i class="ti ti-briefcase text-xs"></i>
+                                    <span>{{ $d->nama_jabatan ?? 'Belum Ditentukan' }}</span>
+                                </span>
 
                                 <!-- Status Toggle Pill -->
                                 <a href="{{ route('karyawan.updatestatus', Crypt::encrypt($d->npp)) }}" 
-                                   class="px-2.5 py-0.5 rounded-full text-[10px] font-bold transition inline-flex items-center gap-1 {{ $d->status == 1 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100' : 'bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100' }}"
+                                   class="px-2 py-0.5 rounded-full text-[10px] font-bold transition inline-flex items-center gap-1 {{ $d->status == 1 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/80 hover:bg-emerald-100' : 'bg-rose-50 text-rose-700 border border-rose-200/80 hover:bg-rose-100' }}"
                                    title="Klik untuk mengubah status aktif/nonaktif">
                                     <span class="w-1.5 h-1.5 rounded-full {{ $d->status == 1 ? 'bg-emerald-500' : 'bg-rose-500' }}"></span>
-                                    <span>{{ $d->status == 1 ? 'AKTIF' : 'NONAKTIF' }}</span>
+                                    <span>{{ $d->status == 1 ? 'Aktif' : 'Nonaktif' }}</span>
                                 </a>
 
                                 <!-- User Access Badge -->
                                 @if (!empty($d->id_user))
-                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 inline-flex items-center gap-1" title="User Login Terdaftar">
-                                        <i class="ti ti-user-check"></i>
-                                        <span>User Aktif</span>
+                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-teal-50 text-teal-700 border border-teal-200 inline-flex items-center gap-0.5" title="User Login Terdaftar">
+                                        <i class="ti ti-user-check text-xs"></i>
+                                        <span>User</span>
                                     </span>
                                 @endif
                             </div>
 
-                            <!-- Meta Chips Flex -->
-                            <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-2 text-xs text-slate-500">
-                                <div class="flex items-center gap-1.5">
-                                    <span class="text-slate-400 font-medium">NPP:</span>
-                                    <span class="font-bold text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200 text-[11px]">{{ $d->npp }}</span>
-                                </div>
+                            <!-- Bottom Row: Meta Chips Flex (Clean dot-separated) -->
+                            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-1 text-[11px] text-slate-500">
+                                <!-- Unit -->
+                                <span class="inline-flex items-center gap-1 font-semibold text-slate-700">
+                                    <i class="ti ti-building text-slate-400"></i>
+                                    <span>{{ $d->nama_unit }}</span>
+                                </span>
 
-                                <div class="flex items-center gap-1.5">
-                                    <span class="text-slate-400 font-medium">Jabatan:</span>
-                                    <span class="font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 text-[11px]">
-                                        <i class="ti ti-briefcase text-xs"></i>
-                                        <span>{{ $d->nama_jabatan ?? 'Belum Ditentukan' }}</span>
+                                <!-- Departemen -->
+                                @if (!empty($d->nama_dept))
+                                    <span class="inline-flex items-center gap-1 text-slate-500">
+                                        <span class="text-slate-300">•</span>
+                                        <i class="ti ti-layout-grid text-slate-400"></i>
+                                        <span>{{ $d->nama_dept }}</span>
                                     </span>
-                                </div>
-
-                                @if(!empty($d->tmt))
-                                    <div class="flex items-center gap-1 text-[11px] text-slate-500">
-                                        <i class="ti ti-calendar text-slate-400"></i>
-                                        <span>TMT: {{ DateToIndo($d->tmt) }}</span>
-                                    </div>
                                 @endif
 
-                                @if(!empty($d->no_hp))
-                                    <div class="flex items-center gap-1 text-[11px] text-slate-600 font-medium">
+                                <!-- No HP -->
+                                @if (!empty($d->no_hp))
+                                    <span class="inline-flex items-center gap-1 text-slate-600 font-medium">
+                                        <span class="text-slate-300">•</span>
                                         <i class="ti ti-phone text-slate-400"></i>
                                         <span>{{ $d->no_hp }}</span>
-                                    </div>
+                                    </span>
                                 @endif
 
+                                <!-- TMT -->
+                                @if(!empty($d->tmt))
+                                    <span class="inline-flex items-center gap-1 text-slate-500">
+                                        <span class="text-slate-300">•</span>
+                                        <i class="ti ti-calendar text-slate-400"></i>
+                                        <span>TMT: {{ DateToIndo($d->tmt) }}</span>
+                                    </span>
+                                @endif
+
+                                <!-- Hari Kerja -->
                                 @if(!empty($d->hari_kerja))
-                                    <div class="flex items-center gap-1 text-[11px] text-slate-400" title="Hari Kerja: {{ $d->hari_kerja }}">
-                                        <i class="ti ti-calendar-check text-slate-400"></i>
-                                        <span class="truncate max-w-xs">{{ $d->hari_kerja }}</span>
-                                    </div>
+                                    <span class="inline-flex items-center gap-1 text-slate-400 max-w-[180px] sm:max-w-xs truncate" title="Hari Kerja: {{ $d->hari_kerja }}">
+                                        <span class="text-slate-300">•</span>
+                                        <i class="ti ti-clock text-slate-400"></i>
+                                        <span class="truncate">{{ $d->hari_kerja }}</span>
+                                    </span>
                                 @endif
                             </div>
                         </div>
                     </div>
 
-                    <!-- Right: Action Buttons Toolbar -->
-                    <div class="flex flex-wrap items-center justify-end gap-1.5 shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-100">
+                    <!-- Right: Compact Action Buttons Toolbar -->
+                    <div class="flex flex-wrap items-center justify-end gap-1.5 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
                         @can('karyawan.show')
                             <a href="{{ route('karyawan.show', Crypt::encrypt($d->npp)) }}" 
-                               class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold transition active:scale-95 cursor-pointer"
-                               title="Lihat Detail Profil Karyawan">
-                                <i class="ti ti-file-description text-sm"></i>
+                               class="h-8 px-2.5 rounded-lg bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-200 text-xs font-semibold transition active:scale-95 inline-flex items-center gap-1 shadow-2xs"
+                               title="Lihat Detail Profil">
+                                <i class="ti ti-file-description text-sm text-blue-600"></i>
                                 <span>Detail</span>
                             </a>
                         @endcan
 
                         @can('karyawan.edit')
                             <button type="button" 
-                                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition active:scale-95 editKaryawan cursor-pointer"
+                                    class="h-8 px-2.5 rounded-lg bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 hover:border-emerald-200 text-xs font-semibold transition active:scale-95 editKaryawan inline-flex items-center gap-1 shadow-2xs cursor-pointer"
                                     npp="{{ Crypt::encrypt($d->npp) }}"
-                                    title="Edit Data Profil Karyawan">
-                                <i class="ti ti-edit text-sm"></i>
+                                    title="Edit Data Karyawan">
+                                <i class="ti ti-edit text-sm text-emerald-600"></i>
                                 <span>Edit</span>
                             </button>
                         @endcan
 
                         @can('karyawan.create')
                             <button type="button" 
-                                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold transition active:scale-95 btnSetJamkerja cursor-pointer"
+                                    class="h-8 px-2.5 rounded-lg bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 text-xs font-semibold transition active:scale-95 btnSetJamkerja inline-flex items-center gap-1 shadow-2xs cursor-pointer"
                                     npp="{{ Crypt::encrypt($d->npp) }}"
-                                    title="Atur Jam Kerja Harian & Khusus">
-                                <i class="ti ti-clock text-sm"></i>
-                                <span>Jam Kerja</span>
+                                    title="Atur Shift & Jam Kerja">
+                                <i class="ti ti-clock text-sm text-indigo-600"></i>
+                                <span class="hidden sm:inline">Jam Kerja</span>
                             </button>
 
                             <button type="button" 
-                                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-xs font-bold transition active:scale-95 btnSetharikerja cursor-pointer"
+                                    class="h-8 px-2.5 rounded-lg bg-slate-50 hover:bg-amber-50 text-slate-700 hover:text-amber-700 border border-slate-200 hover:border-amber-200 text-xs font-semibold transition active:scale-95 btnSetharikerja inline-flex items-center gap-1 shadow-2xs cursor-pointer"
                                     npp="{{ Crypt::encrypt($d->npp) }}"
                                     title="Atur Hari Kerja Mingguan">
-                                <i class="ti ti-calendar text-sm"></i>
-                                <span>Hari Kerja</span>
+                                <i class="ti ti-calendar text-sm text-amber-600"></i>
+                                <span class="hidden sm:inline">Hari Kerja</span>
                             </button>
                         @endcan
 
-                        <!-- User Account Menu / Quick Action -->
+                        <!-- User Account Quick Actions -->
                         @if (!empty($d->id_user))
                             @can('karyawan.create')
                                 <a href="{{ route('karyawan.resetuser', Crypt::encrypt($d->npp)) }}" 
-                                   class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-bold transition active:scale-95 reset-user-confirm cursor-pointer"
+                                   class="w-8 h-8 rounded-lg bg-slate-50 hover:bg-amber-50 text-slate-500 hover:text-amber-700 border border-slate-200 hover:border-amber-300 flex items-center justify-center transition active:scale-95 reset-user-confirm shadow-2xs cursor-pointer"
                                    data-name="{{ $d->nama_lengkap }}"
-                                   title="Reset Password ke Default (12345678)">
+                                   title="Reset Password Default (12345678)">
                                     <i class="ti ti-rotate text-sm text-amber-600"></i>
-                                    <span>Reset User</span>
                                 </a>
 
                                 <a href="{{ route('karyawan.deleteuser', Crypt::encrypt($d->npp)) }}" 
-                                   class="w-8.5 h-8.5 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-700 border border-slate-200 flex items-center justify-center transition active:scale-95 delete-user-confirm cursor-pointer" 
+                                   class="w-8 h-8 rounded-lg bg-slate-50 hover:bg-rose-50 text-slate-500 hover:text-rose-700 border border-slate-200 hover:border-rose-300 flex items-center justify-center transition active:scale-95 delete-user-confirm shadow-2xs cursor-pointer" 
                                    data-name="{{ $d->nama_lengkap }}"
-                                   title="Hapus Akses Login User">
-                                    <i class="ti ti-user-x text-sm"></i>
+                                   title="Hapus Akses User Login">
+                                    <i class="ti ti-user-x text-sm text-rose-500"></i>
                                 </a>
                             @endcan
                         @else
                             @can('karyawan.create')
                                 <a href="{{ route('karyawan.createuser', Crypt::encrypt($d->npp)) }}" 
-                                   class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-xs font-bold transition active:scale-95 cursor-pointer"
-                                   title="Buat Akun User Login Default">
+                                   class="h-8 px-2.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-xs font-semibold transition active:scale-95 inline-flex items-center gap-1 shadow-2xs cursor-pointer"
+                                   title="Buat Akun User Login">
                                     <i class="ti ti-user-plus text-sm"></i>
-                                    <span>Buat User</span>
+                                    <span class="hidden sm:inline">Buat User</span>
                                 </a>
                             @endcan
                         @endif
@@ -425,7 +427,7 @@
                                 @csrf
                                 @method('DELETE')
                                 <button type="button" 
-                                        class="w-8.5 h-8.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 flex items-center justify-center transition active:scale-95 btn-delete-karyawan cursor-pointer" 
+                                        class="w-8 h-8 rounded-lg bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200 hover:border-rose-300 flex items-center justify-center transition active:scale-95 btn-delete-karyawan shadow-2xs cursor-pointer" 
                                         data-name="{{ $d->nama_lengkap }}"
                                         data-npp="{{ $d->npp }}"
                                         title="Hapus Data Karyawan">

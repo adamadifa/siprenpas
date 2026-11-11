@@ -200,7 +200,7 @@
                 <div class="permission-main-section bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden transition-all">
                     
                     <!-- Solid Emerald Header of Group -->
-                    <div class="bg-emerald-600 px-4 py-3 sm:px-5 sm:py-3.5 flex items-center justify-between flex-wrap gap-3">
+                    <div class="bg-emerald-900 px-4 py-3 sm:px-5 sm:py-3.5 flex items-center justify-between flex-wrap gap-3">
                         <div class="flex items-center gap-2.5 text-white">
                             <div class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center backdrop-blur-xs">
                                 <i class="{{ $mainMenuData['icon'] }} text-lg"></i>

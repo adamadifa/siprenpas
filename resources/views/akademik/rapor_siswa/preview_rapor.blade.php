@@ -44,7 +44,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             <!-- ================= PANEL INFORMASI SISWA (KIRI) ================= -->
             <div class="lg:col-span-5 bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-                <div class="px-5 py-3.5 bg-emerald-600 text-white flex items-center gap-2">
+                <div class="px-5 py-3.5 bg-emerald-900 text-white flex items-center gap-2">
                     <i class="ti ti-id-badge-2 text-lg"></i>
                     <h3 class="font-extrabold text-sm text-white tracking-tight">Informasi Data Siswa</h3>
                 </div>
@@ -112,7 +112,7 @@
 
             <!-- ================= PANEL PREVIEW NILAI (KANAN) ================= -->
             <div class="lg:col-span-7 bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-                <div class="px-5 py-3.5 bg-emerald-600 text-white flex items-center justify-between">
+                <div class="px-5 py-3.5 bg-emerald-900 text-white flex items-center justify-between">
                     <div class="flex items-center gap-2">
                         <i class="ti ti-table text-lg"></i>
                         <h3 class="font-extrabold text-sm text-white tracking-tight">Preview Nilai Akhir Akademik (Read-Only)</h3>
@@ -122,9 +122,9 @@
                     </span>
                 </div>
 
-                <div class="overflow-x-auto bg-emerald-600">
+                <div class="overflow-x-auto bg-emerald-900">
                     <table class="w-full text-left text-xs border-0 border-collapse">
-                        <thead class="bg-emerald-600 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-b border-emerald-700/80">
+                        <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-b border-emerald-950/80">
                             <tr>
                                 <th class="py-2 px-3 text-white">MATA PELAJARAN</th>
                                 <th class="py-2 px-3 text-center text-white w-28">NILAI AKHIR</th>

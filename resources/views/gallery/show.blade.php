@@ -83,7 +83,7 @@
     <!-- ================= 2. UPLOAD MULTIPLE PHOTOS CARD ================= -->
     <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
         <!-- Solid Emerald Header -->
-        <div class="bg-emerald-600 px-5 py-3.5 flex items-center justify-between text-white">
+        <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
             <div class="flex items-center gap-2">
                 <i class="ti ti-cloud-upload text-lg"></i>
                 <h3 class="font-bold text-xs sm:text-sm tracking-wide text-white">Upload Foto Baru ke Album Ini</h3>

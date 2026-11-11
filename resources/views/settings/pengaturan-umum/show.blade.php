@@ -49,7 +49,7 @@
 
     <!-- ================= 2. CARD CONTENT ================= -->
     <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden">
-        <div class="bg-emerald-600 px-6 py-4 flex items-center justify-between text-white">
+        <div class="bg-emerald-900 px-6 py-4 flex items-center justify-between text-white">
             <div class="flex items-center gap-2.5">
                 <i class="ti ti-file-certificate text-xl"></i>
                 <h2 class="text-base font-extrabold tracking-tight text-white">

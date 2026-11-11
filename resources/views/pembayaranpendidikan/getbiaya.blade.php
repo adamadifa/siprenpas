@@ -184,7 +184,7 @@
 @endif
 
 <!-- Grand Total Row -->
-<tr class="bg-emerald-700 text-white font-bold border-t-2 border-emerald-800 text-xs shadow-xs">
+<tr class="bg-emerald-900 text-white font-bold border-t-2 border-emerald-950/60 text-xs shadow-xs">
     <td colspan="2" class="py-2 px-3 uppercase tracking-wider text-emerald-100 font-extrabold">
         <span class="inline-flex items-center gap-1.5">
             <i class="ti ti-sum text-sm"></i>

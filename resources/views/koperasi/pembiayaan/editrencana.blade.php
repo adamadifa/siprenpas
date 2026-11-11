@@ -50,7 +50,7 @@
     <!-- Cicilan Table -->
     <div class="overflow-x-auto border border-slate-200 rounded-xl shadow-2xs bg-white">
         <table class="w-full text-left text-xs sm:text-sm border-collapse">
-            <thead class="bg-emerald-600 text-white font-bold uppercase text-[11px] border-b border-emerald-700">
+            <thead class="bg-emerald-900 text-white font-bold uppercase text-[11px] border-b border-emerald-950/80">
                 <tr>
                     <th class="py-2.5 px-3 w-12 text-center text-emerald-100">Ke</th>
                     <th class="py-2.5 px-3 text-emerald-100">Jatuh Tempo</th>

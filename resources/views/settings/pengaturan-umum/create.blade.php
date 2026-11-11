@@ -52,7 +52,7 @@
 
                 <!-- Section 1: Dasar & Kontak -->
                 <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                    <div class="bg-emerald-600 px-5 py-3.5 flex items-center justify-between text-white">
+                    <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
                         <div class="flex items-center gap-2.5">
                             <i class="ti ti-building text-lg"></i>
                             <h3 class="font-extrabold text-sm tracking-tight text-white">Informasi Dasar & Kontak</h3>
@@ -167,7 +167,7 @@
 
                 <!-- Section 2: Media Sosial -->
                 <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                    <div class="bg-emerald-600 px-5 py-3.5 flex items-center justify-between text-white">
+                    <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
                         <div class="flex items-center gap-2.5">
                             <i class="ti ti-share text-lg"></i>
                             <h3 class="font-extrabold text-sm tracking-tight text-white">Tautan Media Sosial</h3>
@@ -233,7 +233,7 @@
 
                 <!-- Section 3: Keamanan & Sesi -->
                 <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                    <div class="bg-emerald-600 px-5 py-3.5 flex items-center justify-between text-white">
+                    <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
                         <div class="flex items-center gap-2.5">
                             <i class="ti ti-shield-lock text-lg"></i>
                             <h3 class="font-extrabold text-sm tracking-tight text-white">Sesi & Keamanan Pengguna</h3>
@@ -270,7 +270,7 @@
 
                 <!-- Logo Uploader Card -->
                 <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                    <div class="bg-emerald-600 px-5 py-3.5 flex items-center justify-between text-white">
+                    <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
                         <div class="flex items-center gap-2">
                             <i class="ti ti-photo text-lg"></i>
                             <h3 class="font-extrabold text-sm tracking-tight text-white">Logo Lembaga</h3>
@@ -292,7 +292,7 @@
 
                 <!-- Background Login Uploader Card -->
                 <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                    <div class="bg-emerald-600 px-5 py-3.5 flex items-center justify-between text-white">
+                    <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
                         <div class="flex items-center gap-2">
                             <i class="ti ti-wallpaper text-lg"></i>
                             <h3 class="font-extrabold text-sm tracking-tight text-white">Background Login</h3>
@@ -314,7 +314,7 @@
 
                 <!-- Foto Model Hero Section -->
                 <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                    <div class="bg-emerald-600 px-5 py-3.5 flex items-center justify-between text-white">
+                    <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
                         <div class="flex items-center gap-2">
                             <i class="ti ti-users text-lg"></i>
                             <h3 class="font-extrabold text-sm tracking-tight text-white">Foto Model Hero</h3>

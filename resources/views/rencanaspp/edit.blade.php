@@ -3,7 +3,7 @@
     <input type="hidden" name="kode_rencana_spp" value="{{ $rencana_spp->kode_rencana_spp }}">
 
     <div class="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-xs">
-        <div class="px-4 py-3 bg-emerald-600 flex items-center justify-between text-white">
+        <div class="px-4 py-3 bg-emerald-900 flex items-center justify-between text-white">
             <div class="flex items-center gap-2">
                 <div class="w-6 h-6 rounded-md bg-white/20 text-white flex items-center justify-center text-xs font-bold">
                     <i class="ti ti-calendar-stats"></i>

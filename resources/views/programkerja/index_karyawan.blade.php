@@ -151,7 +151,7 @@
     <!-- ================= 4. DATA TABLE CONTAINER ================= -->
     <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
         <!-- Table Header Bar -->
-        <div class="px-4 py-2.5 bg-emerald-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white">
+        <div class="px-4 py-2.5 bg-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white">
             <div class="flex items-center gap-2">
                 <div class="w-6 h-6 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/20 shadow-2xs">
                     <i class="ti ti-list"></i>
@@ -164,9 +164,9 @@
         </div>
 
         <!-- Table -->
-        <div class="overflow-x-auto bg-emerald-600">
+        <div class="overflow-x-auto bg-emerald-900">
             <table class="w-full text-left text-xs border-0 border-collapse">
-                <thead class="bg-emerald-600 text-white font-bold uppercase tracking-wider text-[10.5px] border-0 border-t border-b border-emerald-700/80">
+                <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[10.5px] border-0 border-t border-b border-emerald-950/80">
                     <tr class="border-0">
                         <th class="py-2 px-3 w-12 text-center text-emerald-100 whitespace-nowrap">No.</th>
                         <th class="py-2 px-3 text-emerald-100 min-w-[240px]">Program Kerja</th>

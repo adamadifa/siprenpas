@@ -227,7 +227,7 @@
     </form>
 
     <!-- ================= 4. DATA LIST FULL-WIDTH CARDS ================= -->
-    <div class="space-y-3">
+    <div class="space-y-2 sm:space-y-2.5">
         <!-- List Header Info -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1 text-xs">
             <div class="flex items-center gap-2 text-slate-500">
@@ -245,148 +245,151 @@
 
         <!-- Cards List -->
         @forelse ($guru as $d)
-            <div class="bg-white border {{ $d->status_aktif_ajar == 1 ? 'border-slate-200/90 hover:border-emerald-300/90' : 'border-rose-200/80 hover:border-rose-300' }} rounded-xl p-4 sm:p-5 shadow-xs hover:shadow-md transition-all duration-200 group">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="bg-white border {{ $d->status_aktif_ajar == 1 ? 'border-slate-200/90 hover:border-emerald-300/90' : 'border-rose-200/80 hover:border-rose-300' }} rounded-xl px-3.5 py-3 sm:px-4 sm:py-3 shadow-2xs hover:shadow-xs transition-all duration-150 group">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                     
                     <!-- Left: Identity & Details -->
-                    <div class="flex items-start sm:items-center gap-3.5 sm:gap-4 flex-1 min-w-0">
+                    <div class="flex items-center gap-3 sm:gap-3.5 flex-1 min-w-0">
                         <!-- Row Index Badge -->
-                        <div class="hidden sm:flex w-7 h-7 rounded-lg bg-slate-100 text-slate-500 text-[11px] font-bold items-center justify-center shrink-0 border border-slate-200/80">
+                        <div class="hidden sm:flex w-6 h-6 rounded-md bg-slate-100 text-slate-400 text-[10px] font-bold items-center justify-center shrink-0 border border-slate-200/60">
                             {{ $loop->iteration + $guru->firstItem() - 1 }}
                         </div>
 
                         <!-- Photo Thumbnail with Status Dot -->
                         <div class="relative shrink-0">
                             @if (!empty($d->foto) && Storage::disk('public')->exists('photos/karyawan/' . $d->foto))
-                                <img src="{{ getfotoKaryawan($d->foto) }}" alt="{{ $d->nama_lengkap }}" class="w-12 h-15 sm:w-13 sm:h-16 rounded-lg object-cover border border-slate-200 shadow-2xs">
+                                <img src="{{ getfotoKaryawan($d->foto) }}" alt="{{ $d->nama_lengkap }}" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl object-cover border border-slate-200/90 shadow-2xs">
                             @else
-                                <div class="w-12 h-15 sm:w-13 sm:h-16 rounded-lg bg-emerald-50 border border-emerald-200/80 flex flex-col items-center justify-center text-emerald-800 font-bold text-base shadow-2xs">
+                                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-emerald-50 to-emerald-100 border border-emerald-200/80 flex items-center justify-center text-emerald-800 font-extrabold text-sm sm:text-base shadow-2xs">
                                     {{ strtoupper(substr($d->nama_lengkap, 0, 1)) }}
                                 </div>
                             @endif
 
                             @if($d->status_aktif_ajar == 1)
-                                <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] ring-2 ring-white" title="Status Aktif Mengajar">
-                                    <i class="ti ti-check"></i>
-                                </span>
+                                <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 ring-2 ring-white" title="Status Aktif Mengajar"></span>
                             @else
-                                <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[10px] ring-2 ring-white" title="Status Nonaktif">
-                                    <i class="ti ti-x"></i>
-                                </span>
+                                <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-rose-500 ring-2 ring-white" title="Status Non-Aktif"></span>
                             @endif
                         </div>
 
                         <!-- Info Content -->
                         <div class="flex-1 min-w-0">
-                            <!-- Name & Badges -->
-                            <div class="flex flex-wrap items-center gap-2">
-                                <h4 class="text-sm sm:text-base font-bold capitalize text-slate-800 group-hover:text-emerald-700 transition truncate max-w-md" title="{{ $d->nama_lengkap }}">
+                            <!-- Top Row: Name, Unit & Primary Badges -->
+                            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                                <h4 class="text-sm font-bold text-slate-800 group-hover:text-emerald-800 transition truncate max-w-[200px] sm:max-w-xs md:max-w-sm" title="{{ $d->nama_lengkap }}">
                                     {{ textCamelCase($d->nama_lengkap) }}
                                 </h4>
 
+                                <!-- NPP Badge -->
+                                <span class="px-1.5 py-0.5 rounded text-[10.5px] font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200/80" title="NPP">
+                                    {{ $d->npp }}
+                                </span>
+
                                 <!-- Unit Badge -->
-                                <span class="px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200/80">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200/80">
                                     {{ $d->nama_unit }}
                                 </span>
 
                                 <!-- Jabatan Akademik Badge -->
-                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                                    <i class="ti ti-award text-xs mr-0.5"></i>
-                                    {{ $d->nama_jabatan ?: 'Pendidik' }}
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200/70 inline-flex items-center gap-1">
+                                    <i class="ti ti-award text-xs"></i>
+                                    <span>{{ $d->nama_jabatan ?: 'Pendidik' }}</span>
                                 </span>
 
                                 <!-- Status Mengajar Pill -->
-                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold inline-flex items-center gap-1 {{ $d->status_aktif_ajar == 1 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200' }}">
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold inline-flex items-center gap-1 {{ $d->status_aktif_ajar == 1 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/80' : 'bg-rose-50 text-rose-700 border border-rose-200/80' }}">
                                     <span class="w-1.5 h-1.5 rounded-full {{ $d->status_aktif_ajar == 1 ? 'bg-emerald-500' : 'bg-rose-500' }}"></span>
-                                    <span>{{ $d->status_aktif_ajar == 1 ? 'AKTIF MENGAJAR' : 'NON-AKTIF' }}</span>
+                                    <span>{{ $d->status_aktif_ajar == 1 ? 'Aktif' : 'Non-Aktif' }}</span>
                                 </span>
 
                                 <!-- TTD Digital Badge -->
                                 @if (!empty($d->file_ttd))
-                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 inline-flex items-center gap-1" title="Tanda Tangan Digital Tersedia">
-                                        <i class="ti ti-file-check"></i>
+                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200/80 inline-flex items-center gap-1" title="Tanda Tangan Digital Tersedia">
+                                        <i class="ti ti-file-check text-xs"></i>
                                         <span>TTD Siap</span>
                                     </span>
                                 @else
-                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 inline-flex items-center gap-1" title="Tanda Tangan Belum Diupload">
-                                        <i class="ti ti-file-off"></i>
+                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200/80 inline-flex items-center gap-1" title="Tanda Tangan Belum Diupload">
+                                        <i class="ti ti-file-off text-xs"></i>
                                         <span>Belum TTD</span>
                                     </span>
                                 @endif
 
                                 <!-- Password / User Access Badge -->
                                 @if (!empty($d->password))
-                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 inline-flex items-center gap-1" title="Password Akun Khusus Telah Diset">
-                                        <i class="ti ti-lock-check"></i>
+                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-teal-50 text-teal-700 border border-teal-200/80 inline-flex items-center gap-0.5" title="Password Akun Khusus Telah Diset">
+                                        <i class="ti ti-lock-check text-xs"></i>
                                         <span>Akun Aktif</span>
                                     </span>
                                 @else
-                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200 inline-flex items-center gap-1" title="Password Default (NPP)">
-                                        <i class="ti ti-key"></i>
+                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200/80 inline-flex items-center gap-0.5" title="Password Default (NPP)">
+                                        <i class="ti ti-key text-xs"></i>
                                         <span>Default NPP</span>
                                     </span>
                                 @endif
                             </div>
 
-                            <!-- Meta Chips Flex -->
-                            <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-2 text-xs text-slate-500">
-                                <div class="flex items-center gap-1.5">
-                                    <span class="text-slate-400 font-medium">NPP:</span>
-                                    <span class="font-bold text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200 text-[11px]">{{ $d->npp }}</span>
-                                </div>
+                            <!-- Bottom Row: Meta Chips Flex (Clean dot-separated) -->
+                            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-1 text-[11px] text-slate-500">
+                                <!-- NIP / NUPTK -->
+                                <span class="inline-flex items-center gap-1 text-slate-600 font-medium">
+                                    <span class="text-slate-400">NIP/NUPTK:</span>
+                                    @if(!empty($d->nomor_kemenag_dinas))
+                                        <code class="font-mono text-emerald-800 bg-emerald-50 px-1 py-0.2 rounded border border-emerald-200/70 text-[10.5px] font-bold">{{ $d->nomor_kemenag_dinas }}</code>
+                                    @else
+                                        <span class="text-slate-400">-</span>
+                                    @endif
+                                </span>
 
-                                <div class="flex items-center gap-1.5">
-                                    <span class="text-slate-400 font-medium">NIP / NUPTK:</span>
-                                    <code class="font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 text-[11px]">
-                                        {{ $d->nomor_kemenag_dinas ?: '-' }}
-                                    </code>
-                                </div>
-
-                                @if(!empty($d->no_hp))
-                                    <div class="flex items-center gap-1 text-[11px] text-slate-600 font-medium">
-                                        <i class="ti ti-phone text-slate-400"></i>
-                                        <span>{{ $d->no_hp }}</span>
-                                    </div>
-                                @endif
-
+                                <!-- Jenis Kelamin -->
                                 @if(!empty($d->jenis_kelamin))
-                                    <div class="flex items-center gap-1 text-[11px] text-slate-500">
+                                    <span class="inline-flex items-center gap-1 text-slate-500">
+                                        <span class="text-slate-300">•</span>
                                         <i class="ti {{ $d->jenis_kelamin == 'L' ? 'ti-gender-male text-blue-500' : 'ti-gender-female text-rose-500' }}"></i>
                                         <span>{{ $d->jenis_kelamin == 'L' ? 'Laki-laki' : 'Perempuan' }}</span>
-                                    </div>
+                                    </span>
+                                @endif
+
+                                <!-- No HP -->
+                                @if(!empty($d->no_hp))
+                                    <span class="inline-flex items-center gap-1 text-slate-600 font-medium">
+                                        <span class="text-slate-300">•</span>
+                                        <i class="ti ti-phone text-slate-400"></i>
+                                        <span>{{ $d->no_hp }}</span>
+                                    </span>
                                 @endif
                             </div>
                         </div>
                     </div>
 
-                    <!-- Right: Action Buttons Toolbar -->
-                    <div class="flex flex-wrap items-center justify-end gap-1.5 shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-100">
+                    <!-- Right: Compact Action Buttons Toolbar -->
+                    <div class="flex flex-wrap items-center justify-end gap-1.5 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
                         @if (!empty($d->file_ttd))
                             <a href="{{ asset('storage/uploads/ttd_guru/' . $d->file_ttd) }}" target="_blank" 
-                               class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold transition active:scale-95 cursor-pointer shadow-2xs"
+                               class="h-8 px-2.5 rounded-lg bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-200 text-xs font-semibold inline-flex items-center gap-1.5 transition active:scale-95 cursor-pointer shadow-2xs"
                                title="Lihat Tanda Tangan Digital">
-                                <i class="ti ti-file-certificate text-sm"></i>
-                                <span>Lihat TTD</span>
+                                <i class="ti ti-file-certificate text-sm text-blue-600"></i>
+                                <span class="hidden sm:inline">TTD</span>
                             </a>
                         @endif
 
                         @can('guru.create')
                             <button type="button" 
-                                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg {{ empty($d->password) ? 'bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200' }} text-xs font-bold transition active:scale-95 createUserGuru cursor-pointer shadow-2xs"
+                                    class="h-8 px-2.5 rounded-lg bg-slate-50 hover:bg-amber-50 text-slate-700 hover:text-amber-700 border border-slate-200 hover:border-amber-200 text-xs font-semibold inline-flex items-center gap-1.5 transition active:scale-95 createUserGuru cursor-pointer shadow-2xs"
                                     id="{{ Crypt::encrypt($d->id) }}"
                                     title="Kelola Password / Akun Guru">
-                                <i class="ti {{ empty($d->password) ? 'ti-key' : 'ti-lock-check' }} text-sm"></i>
-                                <span>Password</span>
+                                <i class="ti {{ empty($d->password) ? 'ti-key text-amber-600' : 'ti-lock-check text-emerald-600' }} text-sm"></i>
+                                <span class="hidden sm:inline">Password</span>
                             </button>
                         @endcan
 
                         @can('guru.edit')
                             <button type="button" 
-                                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition active:scale-95 editGuru cursor-pointer shadow-2xs"
+                                    class="h-8 px-2.5 rounded-lg bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 hover:border-emerald-200 text-xs font-semibold inline-flex items-center gap-1.5 transition active:scale-95 editGuru cursor-pointer shadow-2xs"
                                     id="{{ Crypt::encrypt($d->id) }}"
                                     title="Edit Data Guru">
-                                <i class="ti ti-edit text-sm"></i>
-                                <span>Edit</span>
+                                <i class="ti ti-edit text-sm text-emerald-600"></i>
+                                <span class="hidden sm:inline">Edit</span>
                             </button>
                         @endcan
 
@@ -395,12 +398,11 @@
                                 @csrf
                                 @method('DELETE')
                                 <button type="button" 
-                                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition active:scale-95 delete-confirm cursor-pointer shadow-2xs"
+                                        class="w-8 h-8 rounded-lg bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200 hover:border-rose-200 text-xs font-semibold inline-flex items-center justify-center transition active:scale-95 delete-confirm cursor-pointer shadow-2xs"
                                         data-name="{{ $d->nama_lengkap }}"
                                         data-npp="{{ $d->npp }}"
                                         title="Hapus Data Guru">
                                     <i class="ti ti-trash text-sm"></i>
-                                    <span>Hapus</span>
                                 </button>
                             </form>
                         @endcan

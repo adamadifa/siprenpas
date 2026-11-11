@@ -150,7 +150,7 @@
 
     <!-- ================= 3. TABEL ITEM KERANJANG ================= -->
     <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-        <div class="px-4 py-2.5 bg-emerald-600 flex items-center justify-between text-white">
+        <div class="px-4 py-2.5 bg-emerald-900 flex items-center justify-between text-white">
             <div class="flex items-center gap-2">
                 <div class="w-6 h-6 rounded-md bg-white/20 text-white flex items-center justify-center text-xs font-bold shadow-2xs">
                     <i class="ti ti-shopping-cart text-sm"></i>
@@ -162,7 +162,7 @@
 
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs border-collapse" id="tableDetailbayar">
-                <thead class="bg-emerald-600 text-white font-bold uppercase tracking-wider text-[11px] border-b border-emerald-700/80">
+                <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-b border-emerald-950/80">
                     <tr>
                         <th class="py-2 px-3.5 text-emerald-100">Jenis Biaya</th>
                         <th class="py-2 px-3.5 text-end w-40 text-emerald-100">Jumlah Bayar</th>

@@ -52,7 +52,7 @@
         <!-- Left Panel: Instructions (6 cols) -->
         <div class="lg:col-span-6 bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
             <!-- Solid Emerald Header -->
-            <div class="bg-emerald-600 px-5 py-4 flex items-center justify-between text-white">
+            <div class="bg-emerald-900 px-5 py-4 flex items-center justify-between text-white">
                 <div class="flex items-center gap-2.5">
                     <i class="ti ti-info-circle text-xl"></i>
                     <h3 class="font-bold text-sm tracking-wide text-white">Panduan & Petunjuk Migrasi Data</h3>

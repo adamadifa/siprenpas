@@ -100,7 +100,7 @@
     <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
         
         <!-- Seamless Solid Green Card Header -->
-        <div class="px-5 py-3.5 bg-emerald-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white">
+        <div class="px-5 py-3.5 bg-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white">
             <div class="flex items-center gap-2.5">
                 <div class="w-7 h-7 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/20 shadow-2xs">
                     <i class="ti ti-wallet"></i>
@@ -116,10 +116,10 @@
         </div>
 
         <!-- Responsive Table -->
-        <div class="overflow-x-auto bg-emerald-600">
+        <div class="overflow-x-auto bg-emerald-900">
             <table class="w-full text-left text-xs sm:text-sm border-0 border-collapse whitespace-nowrap">
                 <!-- Matching Solid Green Table Header -->
-                <thead class="bg-emerald-600 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-t border-b border-emerald-700/80">
+                <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-t border-b border-emerald-950/80">
                     <tr class="border-0">
                         <th class="py-2.5 px-3.5 w-12 text-center text-emerald-100 whitespace-nowrap">No</th>
                         <th class="py-2.5 px-3.5 text-emerald-100 whitespace-nowrap">No. Rekening</th>
@@ -260,7 +260,7 @@
     <div class="modal-dialog modal-xl modal-dialog-centered">
         <div class="modal-content rounded-2xl border-0 shadow-lg overflow-hidden">
             <!-- Modal Header -->
-            <div class="bg-emerald-600 px-5 py-4 text-white flex items-center justify-between">
+            <div class="bg-emerald-900 px-5 py-4 text-white flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
                     <div class="w-8 h-8 rounded-lg bg-white/20 text-white flex items-center justify-center font-bold text-sm">
                         <i class="ti ti-users"></i>
@@ -299,7 +299,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content rounded-2xl border-0 shadow-lg overflow-hidden">
             <!-- Modal Header -->
-            <div class="bg-emerald-600 px-5 py-4 text-white flex items-center justify-between">
+            <div class="bg-emerald-900 px-5 py-4 text-white flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
                     <div class="w-8 h-8 rounded-lg bg-white/20 text-white flex items-center justify-center font-bold text-sm">
                         <i class="ti ti-nfc"></i>

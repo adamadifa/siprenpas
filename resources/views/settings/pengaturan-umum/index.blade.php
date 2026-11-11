@@ -122,7 +122,7 @@
             <div class="lg:col-span-2 space-y-6">
                 <!-- Info Lembaga Card -->
                 <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                    <div class="bg-emerald-600 px-5 py-3.5 flex items-center justify-between text-white">
+                    <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
                         <div class="flex items-center gap-2.5">
                             <i class="ti ti-info-circle text-lg"></i>
                             <h3 class="font-extrabold text-sm tracking-tight text-white">Identitas & Informasi Kontak</h3>
@@ -199,7 +199,7 @@
 
                 <!-- Media Sosial Card -->
                 <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                    <div class="bg-emerald-600 px-5 py-3.5 flex items-center justify-between text-white">
+                    <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
                         <div class="flex items-center gap-2.5">
                             <i class="ti ti-share text-lg"></i>
                             <h3 class="font-extrabold text-sm tracking-tight text-white">Tautan Media Sosial Resmi</h3>
@@ -282,7 +282,7 @@
             <div class="space-y-6">
                 <!-- Background Login Preview -->
                 <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                    <div class="bg-emerald-600 px-5 py-3.5 flex items-center justify-between text-white">
+                    <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
                         <div class="flex items-center gap-2">
                             <i class="ti ti-wallpaper text-lg"></i>
                             <h3 class="font-extrabold text-sm tracking-tight text-white">Background Login</h3>
@@ -304,7 +304,7 @@
 
                 <!-- Model Hero Photos Preview -->
                 <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                    <div class="bg-emerald-600 px-5 py-3.5 flex items-center justify-between text-white">
+                    <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
                         <div class="flex items-center gap-2">
                             <i class="ti ti-users text-lg"></i>
                             <h3 class="font-extrabold text-sm tracking-tight text-white">Foto Model Hero</h3>

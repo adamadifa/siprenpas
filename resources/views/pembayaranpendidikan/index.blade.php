@@ -248,7 +248,7 @@
     <!-- ================= 4. MAIN DATA TABLE CONTAINER ================= -->
     <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
         <!-- Solid Green Table Header -->
-        <div class="px-5 pt-4 pb-3 bg-emerald-600 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
+        <div class="px-5 pt-4 pb-3 bg-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
             <div class="flex items-center gap-2.5">
                 <div class="w-7 h-7 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/20 shadow-2xs">
                     <i class="ti ti-list-check"></i>
@@ -358,11 +358,11 @@
             }
         </style>
 
-        <div class="overflow-x-auto bg-emerald-600">
+        <div class="overflow-x-auto bg-emerald-900">
             <form action="{{ route('pembayaranpendidikan.bulknaikkelas') }}" method="POST" id="formBulkNaikKelas">
                 @csrf
                 <table class="w-full text-left text-xs border-0 border-collapse table-sticky">
-                    <thead class="bg-emerald-600 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-b border-emerald-700/80">
+                    <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-b border-emerald-950/80">
                         <tr>
                             <th class="py-2 px-3 text-center sticky-col-left-1 text-white">
                                 <input type="checkbox" id="checkAll" class="w-3.5 h-3.5 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600">
@@ -622,7 +622,7 @@
 <div class="modal fade" id="modalPilihanBiayaNaikKelas" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content rounded-2xl border-0 shadow-xl overflow-hidden">
-            <div class="bg-emerald-600 px-5 py-4 text-white flex items-center justify-between">
+            <div class="bg-emerald-900 px-5 py-4 text-white flex items-center justify-between">
                 <div class="flex items-center gap-2">
                     <i class="ti ti-arrow-up text-lg"></i>
                     <h5 class="modal-title font-bold text-sm text-white">Pilih Konfigurasi Biaya Tingkat Baru</h5>

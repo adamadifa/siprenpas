@@ -81,7 +81,7 @@
         <!-- ================= 2. KARTU HAK AKSES DATA UNIT ================= -->
         <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
             <!-- Solid Emerald Header -->
-            <div class="bg-emerald-600 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
+            <div class="bg-emerald-900 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
                 <div class="flex items-center gap-2.5">
                     <i class="ti ti-building text-xl"></i>
                     <div>
@@ -141,7 +141,7 @@
         <!-- ================= 3. KARTU HAK AKSES DATA DEPARTEMEN ================= -->
         <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
             <!-- Solid Emerald Header -->
-            <div class="bg-emerald-600 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
+            <div class="bg-emerald-900 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
                 <div class="flex items-center gap-2.5">
                     <i class="ti ti-briefcase text-xl"></i>
                     <div>

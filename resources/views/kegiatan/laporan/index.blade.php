@@ -85,7 +85,7 @@
             {{-- TAB 1: LAPORAN REALISASI KEGIATAN --}}
             <div id="tab-realisasi" class="tab-pane-content bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
                 <!-- Header Card -->
-                <div class="px-5 py-3.5 bg-emerald-600 flex items-center justify-between text-white">
+                <div class="px-5 py-3.5 bg-emerald-900 flex items-center justify-between text-white">
                     <div class="flex items-center gap-2.5">
                         <div class="w-7 h-7 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/20 shadow-2xs">
                             <i class="ti ti-activity"></i>
@@ -234,7 +234,7 @@
             {{-- TAB 2: LAPORAN AGENDA KEGIATAN --}}
             <div id="tab-agenda" class="tab-pane-content hidden bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
                 <!-- Header Card -->
-                <div class="px-5 py-3.5 bg-emerald-600 flex items-center justify-between text-white">
+                <div class="px-5 py-3.5 bg-emerald-900 flex items-center justify-between text-white">
                     <div class="flex items-center gap-2.5">
                         <div class="w-7 h-7 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/20 shadow-2xs">
                             <i class="ti ti-calendar-event"></i>

@@ -124,11 +124,11 @@ class PendaftaranController extends Controller
     public function getsiswa(Request $request)
     {
         if ($request->ajax()) {
-            $data = User::select('*');
+            $data = Siswa::select('id_siswa', 'nama_lengkap', 'jenis_kelamin', 'tahun_masuk');
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->addColumn('action', function ($row) {
-                    $btn = '<a href="javascript:void(0)" class="edit btn btn-primary btn-sm">View</a>';
+                    $btn = '<a href="javascript:void(0)" class="pilihsiswa px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-lg transition inline-flex items-center gap-1 shadow-2xs cursor-pointer" id_siswa="' . Crypt::encrypt($row->id_siswa) . '"><i class="ti ti-check text-sm"></i> Pilih</a>';
                     return $btn;
                 })
                 ->rawColumns(['action'])

@@ -69,7 +69,7 @@
                 @php
                     $hasPeserta = $stat->jumlah_peserta > 0;
                 @endphp
-                <div class="{{ $hasPeserta ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-rose-600 hover:bg-rose-700 text-white' }} rounded-2xl p-4 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer detail-lomba-card group relative overflow-hidden flex flex-col justify-between"
+                <div class="{{ $hasPeserta ? 'bg-emerald-900 hover:bg-emerald-900 text-white' : 'bg-rose-600 hover:bg-rose-700 text-white' }} rounded-2xl p-4 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer detail-lomba-card group relative overflow-hidden flex flex-col justify-between"
                      data-id-lomba="{{ $stat->id }}" data-nama-lomba="{{ $stat->jenis_perlombaan }}" data-jenjang="{{ $stat->jenjang_pendidikan }}">
                     
                     <!-- Subtle Clean Background Ornament (Minimal Watermark & Glow) -->
@@ -190,7 +190,7 @@
     <!-- ================= 4. DATA TABLE SECTION (SEAMLESS SOLID GREEN HEADER) ================= -->
     <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
         <!-- Seamless Solid Green Card Header -->
-        <div class="px-5 pt-4 pb-2.5 bg-emerald-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white border-0">
+        <div class="px-5 pt-4 pb-2.5 bg-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white border-0">
             <div class="flex items-center gap-2.5">
                 <div class="w-7 h-7 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/20 shadow-2xs">
                     <i class="ti ti-users"></i>
@@ -206,10 +206,10 @@
         </div>
 
         <!-- Responsive Table Container -->
-        <div class="overflow-x-auto bg-emerald-600">
+        <div class="overflow-x-auto bg-emerald-900">
             <table class="w-full text-left text-xs sm:text-sm border-0 border-collapse">
                 <!-- Matching Solid Green Table Header -->
-                <thead class="bg-emerald-600 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-t-0 border-b border-emerald-700/80">
+                <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-t-0 border-b border-emerald-950/80">
                     <tr class="border-0 border-t-0">
                         <th class="py-2 px-3.5 w-10 text-center text-emerald-100 border-0 border-t-0">No</th>
                         <th class="py-2 px-3.5 w-24 whitespace-nowrap text-emerald-100 border-0 border-t-0">Tgl Daftar</th>

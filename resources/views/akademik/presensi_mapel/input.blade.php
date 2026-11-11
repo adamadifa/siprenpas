@@ -134,7 +134,7 @@
             <!-- Student Attendance Table Card -->
             <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
                 <!-- Solid Green Header with Bulk Action -->
-                <div class="px-5 py-3 bg-emerald-600 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
+                <div class="px-5 py-3 bg-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
                     <div class="flex items-center gap-2.5">
                         <div class="w-7 h-7 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/20 shadow-2xs">
                             <i class="ti ti-users"></i>
@@ -155,9 +155,9 @@
                 </div>
 
                 <!-- Table -->
-                <div class="overflow-x-auto bg-emerald-600">
+                <div class="overflow-x-auto bg-emerald-900">
                     <table class="w-full min-w-[850px] text-left text-xs sm:text-sm border-0 border-collapse">
-                        <thead class="bg-emerald-600 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-b border-emerald-700/80">
+                        <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-b border-emerald-950/80">
                             <tr>
                                 <th class="py-2.5 px-3.5 w-14 text-center text-emerald-100 whitespace-nowrap">No</th>
                                 <th class="py-2.5 px-3.5 min-w-[280px] text-emerald-100">Santri / Siswa</th>

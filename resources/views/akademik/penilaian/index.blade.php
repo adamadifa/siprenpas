@@ -173,7 +173,7 @@
     <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
         
         <!-- Seamless Solid Green Card Header -->
-        <div class="px-5 pt-4 pb-2.5 bg-emerald-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white border-0">
+        <div class="px-5 pt-4 pb-2.5 bg-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white border-0">
             <div class="flex items-center gap-2.5">
                 <div class="w-7 h-7 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/20 shadow-2xs">
                     <i class="ti ti-users"></i>
@@ -197,10 +197,10 @@
         </div>
 
         <!-- Responsive Table Container -->
-        <div class="overflow-x-auto bg-emerald-600">
+        <div class="overflow-x-auto bg-emerald-900">
             <table class="w-full min-w-[950px] text-left text-xs border-0 border-collapse">
                 <!-- Matching Solid Green Table Header -->
-                <thead class="bg-emerald-600 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-t-0 border-b border-emerald-700/80">
+                <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-t-0 border-b border-emerald-950/80">
                     <tr class="border-0 border-t-0">
                         <th class="py-2.5 px-3 w-12 text-center text-emerald-100 border-0 border-t-0 whitespace-nowrap">No</th>
                         <th class="py-2.5 px-3 w-32 text-center text-emerald-100 border-0 border-t-0 whitespace-nowrap">NIS</th>

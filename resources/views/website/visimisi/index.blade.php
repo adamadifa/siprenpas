@@ -41,7 +41,7 @@
     <!-- ================= 2. VISI LEMBAGA CARD ================= -->
     <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
         <!-- Solid Emerald Header -->
-        <div class="bg-emerald-600 px-5 py-4 flex items-center justify-between text-white">
+        <div class="bg-emerald-900 px-5 py-4 flex items-center justify-between text-white">
             <div class="flex items-center gap-2.5">
                 <i class="ti ti-eye text-xl"></i>
                 <h3 class="font-bold text-sm tracking-wide text-white">Visi Utama Pesantren</h3>
@@ -102,7 +102,7 @@
     <!-- ================= 3. MISI LEMBAGA CARD & TABLE ================= -->
     <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
         <!-- Solid Emerald Header -->
-        <div class="bg-emerald-600 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
+        <div class="bg-emerald-900 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
             <div class="flex items-center gap-2.5">
                 <i class="ti ti-list-check text-xl"></i>
                 <div>
@@ -128,7 +128,7 @@
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>
-                    <tr class="bg-emerald-600 text-white uppercase text-[11px] font-extrabold tracking-wider border-t border-emerald-500/50">
+                    <tr class="bg-emerald-900 text-white uppercase text-[11px] font-extrabold tracking-wider border-t border-emerald-950/60">
                         <th class="py-3.5 px-4 w-14 text-center">NO</th>
                         <th class="py-3.5 px-5 w-64 min-w-[200px]">POIN / JUDUL MISI</th>
                         <th class="py-3.5 px-5 min-w-[360px]">URAIAN DESKRIPSI MISI</th>
@@ -191,7 +191,7 @@
                             <div class="modal-dialog modal-dialog-centered">
                                 <div class="modal-content rounded-2xl border-0 shadow-lg overflow-hidden">
                                     <!-- Modal Header Solid Emerald -->
-                                    <div class="bg-emerald-600 px-5 py-3.5 flex items-center justify-between text-white">
+                                    <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
                                         <div class="flex items-center gap-2">
                                             <i class="ti ti-edit text-lg"></i>
                                             <h5 class="modal-title font-bold text-sm text-white">Edit Butir Misi #{{ $loop->iteration }}</h5>
@@ -273,7 +273,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content rounded-2xl border-0 shadow-lg overflow-hidden">
             <!-- Modal Header Solid Emerald -->
-            <div class="bg-emerald-600 px-5 py-3.5 flex items-center justify-between text-white">
+            <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
                 <div class="flex items-center gap-2">
                     <i class="ti ti-plus text-lg"></i>
                     <h5 class="modal-title font-bold text-sm text-white">Tambah Butir Misi Baru</h5>

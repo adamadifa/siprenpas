@@ -94,7 +94,7 @@
         </div>
 
         <!-- Disetujui (Solid Emerald) -->
-        <div class="bg-emerald-600 border border-emerald-500 rounded-2xl p-4 sm:p-5 text-white shadow-xs flex flex-col justify-between relative overflow-hidden group">
+        <div class="bg-emerald-900 border border-emerald-950/60 rounded-2xl p-4 sm:p-5 text-white shadow-xs flex flex-col justify-between relative overflow-hidden group">
             <div class="absolute -right-6 -bottom-6 w-20 h-20 rounded-full border border-white/10 pointer-events-none"></div>
             <i class="ti ti-circle-check text-white/10 text-5xl absolute -right-2 -bottom-2 pointer-events-none"></i>
 
@@ -217,7 +217,7 @@
     <div class="space-y-3">
         
         <!-- List Header Bar -->
-        <div class="px-5 py-3.5 bg-emerald-600 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white shadow-xs">
+        <div class="px-5 py-3.5 bg-emerald-900 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white shadow-xs">
             <div class="flex items-center gap-2.5">
                 <div class="w-7 h-7 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/20 shadow-2xs">
                     <i class="ti ti-layout-list"></i>

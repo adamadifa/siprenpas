@@ -108,7 +108,7 @@
             <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
                 
                 <!-- Seamless Solid Emerald Header -->
-                <div class="px-5 py-4 bg-emerald-600 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-0">
+                <div class="px-5 py-4 bg-emerald-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-0">
                     <div class="flex items-center gap-3">
                         <div class="w-9 h-9 rounded-xl bg-white/20 text-white flex items-center justify-center text-base font-bold border border-white/20 shadow-2xs shrink-0">
                             <i class="ti ti-printer" id="activeHeaderIcon"></i>
