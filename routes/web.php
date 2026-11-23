@@ -1109,6 +1109,13 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::get('questionnaires/{questionnaire}/report', [AdminQuestionnaireController::class, 'report'])->name('questionnaires.report');
 });
 
+// AISAH CHAT HISTORY (Riwayat Chat dari Web Al Amin)
+Route::middleware(['auth'])->group(function () {
+    Route::get('/aisah-chat', [\App\Http\Controllers\AisahChatHistoryController::class, 'index'])->name('aisah-chat.index');
+    Route::get('/aisah-chat/{chatSession}', [\App\Http\Controllers\AisahChatHistoryController::class, 'show'])->name('aisah-chat.show');
+    Route::delete('/aisah-chat/{chatSession}', [\App\Http\Controllers\AisahChatHistoryController::class, 'destroy'])->name('aisah-chat.destroy');
+});
+
 Route::get('/createrolepermission', function () {
 
     try {

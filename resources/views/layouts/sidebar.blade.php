@@ -720,6 +720,14 @@
                             </a>
                         </li>
                     @endcan
+                    {{-- ── Aisah Chat History ── --}}
+                    @php $activeAisah = request()->is(['aisah-chat', 'aisah-chat/*']); @endphp
+                    <li>
+                        <a href="{{ route('aisah-chat.index') }}" class="flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-[13px] transition-all duration-150 {{ $activeAisah ? 'bg-emerald-600 text-white font-bold shadow-xs' : 'text-emerald-100/80 hover:text-white hover:bg-emerald-800/60 font-medium' }}">
+                            <i class="ti ti-message-chatbot text-[17px] {{ $activeAisah ? 'text-white' : 'text-emerald-300' }}"></i>
+                            <span>Riwayat Chat Aisah</span>
+                        </a>
+                    </li>
                     @can('pengumuman.index')
                         @php $active = request()->is(['pengumuman', 'pengumuman/*']); @endphp
                         <li>
