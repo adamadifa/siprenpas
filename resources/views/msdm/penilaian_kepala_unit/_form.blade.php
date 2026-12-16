@@ -321,10 +321,10 @@
 
             let kategori = 'Belum Lengkap';
             if (filled === 32) {
-                if (nilaiAkhir >= 85) kategori = 'Sangat Baik';
-                else if (nilaiAkhir >= 70) kategori = 'Baik';
-                else if (nilaiAkhir >= 55) kategori = 'Cukup';
-                else if (nilaiAkhir >= 40) kategori = 'Kurang';
+                if (nilaiAkhir >= 90) kategori = 'Sangat Baik';
+                else if (nilaiAkhir >= 80) kategori = 'Baik';
+                else if (nilaiAkhir >= 70) kategori = 'Cukup';
+                else if (nilaiAkhir >= 60) kategori = 'Kurang';
                 else kategori = 'Sangat Kurang';
             }
             $('#top-kategori').text(kategori);

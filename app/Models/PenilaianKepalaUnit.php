@@ -87,16 +87,16 @@ class PenilaianKepalaUnit extends Model
      */
     public static function tentukanKategori(float $nilaiAkhir): string
     {
-        if ($nilaiAkhir >= 85) {
+        if ($nilaiAkhir >= 90) {
             return 'Sangat Baik';
         }
-        if ($nilaiAkhir >= 70) {
+        if ($nilaiAkhir >= 80) {
             return 'Baik';
         }
-        if ($nilaiAkhir >= 55) {
+        if ($nilaiAkhir >= 70) {
             return 'Cukup';
         }
-        if ($nilaiAkhir >= 40) {
+        if ($nilaiAkhir >= 60) {
             return 'Kurang';
         }
 

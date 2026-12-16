@@ -247,19 +247,35 @@
             </tbody>
         </table>
 
-        <div class="kriteria-box">
-            <div class="kriteria-title">Kriteria penilaian</div>
-            @foreach($kriteria as $nilai => $k)
-                <div>{{ $nilai }} = {{ $k['label'] }} ( {{ $k['desc'] }} ) &mdash; {{ $k['persen'] }}</div>
-            @endforeach
-        </div>
+        <table style="width: 100%; margin-top: 10px; border-collapse: collapse;">
+            <tr>
+                <td style="width: 58%; vertical-align: top; padding-right: 12px;">
+                    <div class="kriteria-box" style="margin-top: 0;">
+                        <div class="kriteria-title">Kriteria penilaian</div>
+                        @foreach($kriteria as $nilai => $k)
+                            <div>{{ $nilai }} = {{ $k['label'] }} ( {{ $k['desc'] }} ) &mdash; {{ $k['persen'] }}</div>
+                        @endforeach
+                    </div>
+                </td>
+                <td style="width: 42%; vertical-align: top;">
+                    <div class="kriteria-box" style="margin-top: 0;">
+                        <div class="kriteria-title">Keterangan Predikat Nilai</div>
+                        <div>90 - 100 : Sangat Baik</div>
+                        <div>80 - 89 &nbsp;&nbsp;: Baik</div>
+                        <div>70 - 79 &nbsp;&nbsp;: Cukup</div>
+                        <div>60 - 69 &nbsp;&nbsp;: Kurang</div>
+                        <div>0 - 59 &nbsp;&nbsp;&nbsp;: Sangat Kurang</div>
+                    </div>
+                </td>
+            </tr>
+        </table>
 
         <div class="rekap-box">
             <div class="rekap-title">Rekap Nilai</div>
             <div>Jumlah skor maksimal : 32 x 5 = {{ $penilaian->skor_maksimal }}</div>
             <div>
                 Nilai akhir = Nilai perolehan / {{ $penilaian->skor_maksimal }} x 100%
-                = <strong>{{ $penilaian->total_skor }} / {{ $penilaian->skor_maksimal }} x 100% = {{ number_format($penilaian->nilai_akhir, 2) }}% ({{ $penilaian->kategori_nilai }})</strong>
+                = <strong>{{ $penilaian->total_skor }} / {{ $penilaian->skor_maksimal }} x 100% = {{ number_format($penilaian->nilai_akhir, 2) }}% ({{ \App\Models\PenilaianKepalaUnit::tentukanKategori((float) $penilaian->nilai_akhir) }})</strong>
             </div>
         </div>
 
@@ -284,10 +300,10 @@
                     <div>( {{ $penilaian->kabid_msdm }} )</div>
                 </td>
                 <td>
-                    <div>Yang dinilai</div>
-                    <div>Kepala {{ $penilaian->unit->nama_unit ?? $penilaian->kode_unit }}</div>
+                    <div>Mengetahui,</div>
+                    <div>Pimpinan Pesantren</div>
                     <div class="sign-space"></div>
-                    <div>( {{ $penilaian->nama_kepala }} )</div>
+                    <div>( Parid Wajdi, M.Pd )</div>
                 </td>
             </tr>
         </table>
