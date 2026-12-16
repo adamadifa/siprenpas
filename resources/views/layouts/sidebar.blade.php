@@ -399,7 +399,7 @@
         <!-- ================= 6. MSDM & LAYANAN KARYAWAN ================= -->
         @if (auth()->check() && (
             auth()->user()->hasAnyPermission([
-                'presensi.index', 'izinabsen.index', 'laporanmsdm.index',
+                'presensi.index', 'izinabsen.index', 'laporanmsdm.index', 'penilaiankepalaunit.index',
                 'jobdesk.index', 'programkerja.index', 'agendakegiatan.index', 
                 'realkegiatan.index', 'realkegiatan.laporan'
             ]) ||
@@ -477,6 +477,15 @@
                             <a href="{{ route('laporanmsdm.index') }}" class="flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-[13px] transition-all duration-150 {{ $active ? 'bg-emerald-600 text-white font-bold shadow-xs' : 'text-emerald-100/80 hover:text-white hover:bg-emerald-800/60 font-medium' }}">
                                 <i class="ti ti-file-text text-[17px] {{ $active ? 'text-white' : 'text-emerald-300' }}"></i>
                                 <span>Laporan MSDM</span>
+                            </a>
+                        </li>
+                    @endcan
+                    @can('penilaiankepalaunit.index')
+                        @php $active = request()->is(['penilaian-kepala-unit', 'penilaian-kepala-unit/*']); @endphp
+                        <li>
+                            <a href="{{ route('penilaiankepalaunit.index') }}" class="flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-[13px] transition-all duration-150 {{ $active ? 'bg-emerald-600 text-white font-bold shadow-xs' : 'text-emerald-100/80 hover:text-white hover:bg-emerald-800/60 font-medium' }}">
+                                <i class="ti ti-clipboard-check text-[17px] {{ $active ? 'text-white' : 'text-emerald-300' }}"></i>
+                                <span>Penilaian Kepala Unit</span>
                             </a>
                         </li>
                     @endcan

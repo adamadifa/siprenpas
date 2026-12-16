@@ -1065,6 +1065,17 @@ Route::middleware('auth')->group(function () {
         Route::post('/laporanmsdm/cetakchecklistibadah', 'cetakchecklistibadah')->name('laporanmsdm.cetakchecklistibadah')->can('laporanmsdm.index');
     });
 
+    Route::controller(App\Http\Controllers\PenilaianKepalaUnitController::class)->group(function () {
+        Route::get('/penilaian-kepala-unit', 'index')->name('penilaiankepalaunit.index')->can('penilaiankepalaunit.index');
+        Route::get('/penilaian-kepala-unit/create', 'create')->name('penilaiankepalaunit.create')->can('penilaiankepalaunit.create');
+        Route::post('/penilaian-kepala-unit', 'store')->name('penilaiankepalaunit.store')->can('penilaiankepalaunit.create');
+        Route::get('/penilaian-kepala-unit/{id}/show', 'show')->name('penilaiankepalaunit.show')->can('penilaiankepalaunit.index');
+        Route::get('/penilaian-kepala-unit/{id}/edit', 'edit')->name('penilaiankepalaunit.edit')->can('penilaiankepalaunit.edit');
+        Route::put('/penilaian-kepala-unit/{id}', 'update')->name('penilaiankepalaunit.update')->can('penilaiankepalaunit.edit');
+        Route::delete('/penilaian-kepala-unit/{id}', 'destroy')->name('penilaiankepalaunit.delete')->can('penilaiankepalaunit.delete');
+        Route::get('/penilaian-kepala-unit/{id}/cetak', 'cetak')->name('penilaiankepalaunit.cetak')->can('penilaiankepalaunit.index');
+    });
+
 
     Route::controller(LaporankeuanganController::class)->group(function () {
         Route::get('/laporankeuangan', 'index')->name('lk.index')->can('pembayaranpdd.index');
