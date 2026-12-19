@@ -1,3 +1,7 @@
+@php
+    $themeColor1 = $general_setting->theme_color_1 ?? '#064e3b';
+    $themeColor2 = $general_setting->theme_color_2 ?? '#047857';
+@endphp
 <!DOCTYPE html>
 <html lang="id">
 
@@ -15,8 +19,8 @@
 
     <style>
         :root {
-            --primary: #047857;
-            --primary-dark: #064e3b;
+            --primary: {{ $themeColor2 }};
+            --primary-dark: {{ $themeColor1 }};
             --primary-light: #ecfdf5;
             --primary-border: #a7f3d0;
             --text-main: #0f172a;
@@ -108,14 +112,13 @@
         }
 
         .print-toolbar .btn-print {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            background: var(--primary-dark);
             color: #ffffff;
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
         }
         .print-toolbar .btn-print:hover {
-            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            background: var(--primary);
             transform: translateY(-1px);
-            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.45);
         }
 
         .print-toolbar .btn-close-view {
@@ -131,11 +134,11 @@
         .sheet-container {
             width: 96%;
             max-width: 1540px;
-            margin: 72px auto 48px auto;
+            margin: 64px auto 32px auto;
             background: #ffffff;
-            padding: 38px 44px;
-            border-radius: 12px;
-            box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.05);
+            padding: 22px 28px;
+            border-radius: 10px;
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.05);
             position: relative;
         }
 
@@ -144,15 +147,15 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding-bottom: 12px;
-            margin-bottom: 14px;
-            gap: 20px;
+            padding-bottom: 8px;
+            margin-bottom: 8px;
+            gap: 14px;
             position: relative;
         }
 
         .kop-logo {
-            width: 74px;
-            height: 74px;
+            width: 58px;
+            height: 58px;
             object-fit: contain;
             flex-shrink: 0;
         }
@@ -163,42 +166,42 @@
         }
 
         .kop-text .instansi-yayasan {
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 700;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
-            color: var(--primary);
-            margin-bottom: 2px;
+            color: var(--primary-dark);
+            margin-bottom: 1px;
         }
 
         .kop-text .instansi-nama {
-            font-size: 17px;
+            font-size: 15px;
             font-weight: 800;
             color: #0f172a;
             text-transform: uppercase;
             letter-spacing: 0.04em;
-            line-height: 1.25;
-            margin-bottom: 4px;
+            line-height: 1.2;
+            margin-bottom: 2px;
         }
 
         .kop-text .instansi-alamat {
-            font-size: 10px;
+            font-size: 9.5px;
             color: var(--text-muted);
-            line-height: 1.45;
+            line-height: 1.35;
         }
 
         .kop-divider {
             border: none;
-            border-top: 2.5px solid #0f172a;
+            border-top: 2px solid #0f172a;
             border-bottom: 0.75px solid #0f172a;
-            height: 4.5px;
-            margin-bottom: 18px;
+            height: 4px;
+            margin-bottom: 12px;
         }
 
         /* Document Title & Metadata Section */
         .doc-header-box {
             text-align: center;
-            margin-bottom: 16px;
+            margin-bottom: 10px;
         }
 
         .doc-title-wrapper {
@@ -207,32 +210,31 @@
         }
 
         .doc-title {
-            font-size: 13.5px;
+            font-size: 12px;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.06em;
-            color: var(--primary-dark);
-            padding: 5px 20px;
-            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
-            border: 1px solid var(--primary-border);
+            color: #ffffff;
+            padding: 4px 16px;
+            background: var(--primary-dark);
+            border: 1px solid var(--primary-dark);
             border-radius: 9999px;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+            gap: 6px;
         }
 
         /* Metadata Grid */
         .meta-card {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 8px 18px;
+            gap: 6px 14px;
             background: #f8fafc;
             border: 1px solid var(--border-light);
-            border-radius: 10px;
-            padding: 10px 16px;
-            margin-bottom: 18px;
-            font-size: 10.5px;
+            border-radius: 8px;
+            padding: 7px 12px;
+            margin-bottom: 12px;
+            font-size: 10px;
         }
 
         .meta-item {
@@ -268,8 +270,8 @@
             width: 100%;
             overflow-x: auto;
             position: relative;
-            margin-bottom: 22px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+            margin-bottom: 16px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
             border-radius: 8px;
             border: 1px solid var(--border-color);
         }
@@ -278,21 +280,21 @@
             width: 100%;
             border-collapse: separate;
             border-spacing: 0;
-            font-size: 9.5px;
+            font-size: 9px;
             background: #ffffff;
             white-space: nowrap;
         }
 
         table.table-report thead th {
-            background-color: var(--primary);
+            background-color: var(--primary-dark);
             color: #ffffff;
             font-weight: 700;
             text-transform: uppercase;
-            font-size: 9px;
+            font-size: 8.5px;
             letter-spacing: 0.03em;
-            padding: 6px 6px;
-            border-right: 1px solid var(--primary-dark);
-            border-bottom: 1px solid var(--primary-dark);
+            padding: 4.5px 5px;
+            border-right: 1px solid rgba(255, 255, 255, 0.15);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
             text-align: center;
             vertical-align: middle;
         }
@@ -326,7 +328,7 @@
         }
 
         table.table-report tbody td {
-            padding: 5px 6px;
+            padding: 3.5px 5px;
             border-right: 1px solid var(--border-color);
             border-bottom: 1px solid var(--border-color);
             color: #1e293b;
@@ -359,11 +361,11 @@
             background-color: var(--primary-light);
             color: var(--primary-dark);
             font-weight: 800;
-            padding: 8px 6px;
+            padding: 5.5px 5px;
             border-right: 1px solid var(--primary-border);
             border-bottom: 1.5px solid var(--primary-border);
             border-top: 1.5px solid var(--primary-border);
-            font-size: 10px;
+            font-size: 9.5px;
         }
 
         table.table-report tfoot tr th:first-child {
@@ -454,28 +456,28 @@
 
         /* Signature Section */
         .signature-section {
-            margin-top: 28px;
+            margin-top: 18px;
             display: flex;
             justify-content: space-between;
             page-break-inside: avoid;
         }
 
         .signature-box {
-            width: 230px;
+            width: 210px;
             text-align: center;
-            font-size: 10.5px;
+            font-size: 10px;
         }
 
         .signature-date {
             color: var(--text-muted);
-            margin-bottom: 4px;
-            font-size: 10px;
+            margin-bottom: 3px;
+            font-size: 9.5px;
         }
 
         .signature-role {
             font-weight: 700;
             color: #0f172a;
-            margin-bottom: 55px;
+            margin-bottom: 44px;
         }
 
         .signature-name {
@@ -534,7 +536,7 @@
             }
 
             table.table-report thead th {
-                background-color: #047857 !important;
+                background-color: var(--primary-dark) !important;
                 color: #ffffff !important;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
@@ -542,7 +544,7 @@
 
             table.table-report thead tr.sub-header th,
             table.table-report thead th.total-group {
-                background-color: #064e3b !important;
+                background-color: var(--primary-dark) !important;
                 color: #ffffff !important;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
@@ -550,14 +552,14 @@
 
             table.table-report tfoot th {
                 background-color: #ecfdf5 !important;
-                color: #064e3b !important;
+                color: var(--primary-dark) !important;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
             }
 
             .doc-title {
-                background-color: #ecfdf5 !important;
-                color: #064e3b !important;
+                background-color: var(--primary-dark) !important;
+                color: #ffffff !important;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
             }
@@ -575,7 +577,7 @@
 
             @page {
                 size: A4 landscape;
-                margin: 8mm 8mm 8mm 8mm;
+                margin: 6mm 6mm 6mm 6mm;
             }
         }
     </style>

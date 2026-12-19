@@ -90,9 +90,12 @@
              icon: 'error',
              title: 'Gagal Menyimpan Data',
              text: "{{ $message }}",
-             confirmButtonColor: '#e11d48',
              confirmButtonText: 'Tutup',
-             customClass: { popup: 'rounded-2xl shadow-2xl' }
+             buttonsStyling: false,
+             customClass: {
+                 popup: 'v2-delete-modal rounded-xl p-5',
+                 confirmButton: 'inline-flex items-center justify-center h-[34px] px-4 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition shadow-xs cursor-pointer'
+             }
          });
      </script>
  @endif
@@ -117,55 +120,46 @@
              icon: 'error',
              title: 'Gagal Menyimpan Data',
              html: `<div class="text-center text-xs sm:text-sm text-slate-700 mt-2">{!! $err !!}</div>`,
-             confirmButtonColor: '#e11d48',
              confirmButtonText: 'Tutup',
-             customClass: { popup: 'rounded-2xl shadow-2xl' }
+             buttonsStyling: false,
+             customClass: {
+                 popup: 'v2-delete-modal rounded-xl p-5',
+                 confirmButton: 'inline-flex items-center justify-center h-[34px] px-4 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition shadow-xs cursor-pointer'
+             }
          });
      </script>
  @endif
  <script>
      $(document).on('click', '.delete-confirm', function(event) {
          var form = $(this).closest("form");
-         var name = $(this).data("name");
+         var name = $(this).data("name") || '';
          event.preventDefault();
-         Swal.fire({
-             title: `Apakah Anda Yakin Ingin Menghapus Data Ini ?`,
-             text: "Jika dihapus maka data akan hilang permanent.",
-             icon: "warning",
-             buttons: true,
-             dangerMode: true,
-             showCancelButton: true,
-             confirmButtonColor: "#554bbb",
-             cancelButtonColor: "#d33",
-             confirmButtonText: "Yes, Hapus Saja!"
-         }).then((result) => {
-             /* Read more about isConfirmed, isDenied below */
-             if (result.isConfirmed) {
-                 form.submit();
-             }
-         });
+         if (typeof window.showDeleteConfirm === 'function') {
+             window.showDeleteConfirm({
+                 title: 'Hapus Data Ini?',
+                 message: 'Apakah Anda yakin ingin menghapus data berikut?',
+                 itemName: name,
+                 warningNote: 'Data yang telah dihapus tidak dapat dipulihkan kembali.',
+                 confirmText: 'Ya, Hapus',
+                 onConfirm: () => form.submit()
+             });
+         }
      });
 
      $('.cancel-confirm').click(function(event) {
          var form = $(this).closest("form");
-         var name = $(this).data("name");
+         var name = $(this).data("name") || '';
          event.preventDefault();
-         Swal.fire({
-             title: `Apakah Anda Yakin Ingin Membatalkan Data Ini ?`,
-             text: "Data ini akan dibatalkan.",
-             icon: "warning",
-             buttons: true,
-             dangerMode: true,
-             showCancelButton: true,
-             confirmButtonColor: "#554bbb",
-             cancelButtonColor: "#d33",
-             confirmButtonText: "Yes, Batalkan Saja Saja!"
-         }).then((result) => {
-             /* Read more about isConfirmed, isDenied below */
-             if (result.isConfirmed) {
-                 form.submit();
-             }
-         });
+         if (typeof window.showDeleteConfirm === 'function') {
+             window.showDeleteConfirm({
+                 title: 'Batalkan Data Ini?',
+                 message: 'Apakah Anda yakin ingin membatalkan data berikut?',
+                 itemName: name,
+                 warningNote: 'Tindakan pembatalan akan langsung diproses.',
+                 confirmText: 'Ya, Batalkan',
+                 onConfirm: () => form.submit()
+             });
+         }
      });
      //  $('.delete-confirm').click(function(event) {
      //      var form = $(this).closest("form");

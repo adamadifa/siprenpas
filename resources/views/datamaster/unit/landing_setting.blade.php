@@ -1,6 +1,10 @@
 @extends('layouts.app')
 @section('titlepage', 'Setting Landing Page - ' . $unit->nama_unit)
 
+@php
+    $themeColor1 = $general_setting->theme_color_1 ?? '#064e3b';
+@endphp
+
 @push('styles')
 <style>
     /* Styling Standar Admin Dashboard Profesional - Tailwind Emerald Theme */
@@ -16,12 +20,12 @@
         align-items: center !important;
         justify-content: flex-start !important;
         text-align: left !important;
-        gap: 12px;
-        padding: 10px 14px !important;
-        font-size: 0.8125rem;
+        gap: 10px;
+        padding: 8px 12px !important;
+        font-size: 0.75rem;
         font-weight: 600;
         color: #475569;
-        border-radius: 0.75rem;
+        border-radius: 0.5rem;
         border: 1px solid transparent;
         transition: all 0.2s ease;
         width: 100%;
@@ -30,7 +34,7 @@
         cursor: pointer;
     }
     .nav-landing-menu .nav-link i {
-        font-size: 1.15rem;
+        font-size: 1rem;
         color: #94a3b8;
         flex-shrink: 0;
         line-height: 1;
@@ -47,13 +51,13 @@
         color: #0f172a !important;
     }
     .nav-landing-menu .nav-link:hover i {
-        color: #059669 !important;
+        color: {{ $themeColor1 }} !important;
     }
     .nav-landing-menu .nav-link.active {
-        background-color: #059669 !important;
+        background-color: {{ $themeColor1 }} !important;
         color: #ffffff !important;
         font-weight: 700 !important;
-        box-shadow: 0 4px 6px -1px rgba(5, 150, 105, 0.2) !important;
+        box-shadow: 0 2px 6px -1px rgba(6, 78, 59, 0.2) !important;
     }
     .nav-landing-menu .nav-link.active i {
         color: #ffffff !important;
@@ -62,7 +66,7 @@
     .dynamic-item-card {
         background: #ffffff;
         border: 1px solid #e2e8f0;
-        border-radius: 1rem;
+        border-radius: 0.5rem;
         transition: all 0.2s ease;
     }
     .dynamic-item-card:hover {
@@ -73,16 +77,14 @@
 @endpush
 
 @section('content')
-<div class="space-y-6 pb-24">
+<div class="w-full space-y-3.5 pb-16">
 
     <!-- ================= 1. PAGE HEADER & BREADCRUMB ================= -->
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1">
         <!-- Title & Subtitle -->
         <div>
-            <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
-                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-200/80 shadow-2xs">
-                    <i class="ti ti-browser text-2xl"></i>
-                </div>
+            <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+                <i class="ti ti-browser text-xl" style="color: {{ $themeColor1 }};"></i>
                 <span>Pengaturan Landing Page Unit</span>
             </h1>
             <p class="text-xs text-slate-500 mt-1">
@@ -108,12 +110,12 @@
             </nav>
 
             @can('unit.index')
-                <a href="{{ route('unit.index') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 font-bold rounded-xl text-xs border border-slate-200 shadow-2xs transition active:scale-95">
+                <a href="{{ route('unit.index') }}" class="inline-flex items-center gap-1.5 h-[34px] px-3.5 bg-white hover:bg-slate-50 text-slate-700 font-bold rounded-lg text-xs border border-slate-200/80 shadow-2xs transition active:scale-95">
                     <i class="ti ti-arrow-left text-sm"></i>
                     <span>Kembali ke Unit</span>
                 </a>
             @else
-                <a href="{{ route('dashboard.index') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 font-bold rounded-xl text-xs border border-slate-200 shadow-2xs transition active:scale-95">
+                <a href="{{ route('dashboard.index') }}" class="inline-flex items-center gap-1.5 h-[34px] px-3.5 bg-white hover:bg-slate-50 text-slate-700 font-bold rounded-lg text-xs border border-slate-200/80 shadow-2xs transition active:scale-95">
                     <i class="ti ti-arrow-left text-sm"></i>
                     <span>Kembali ke Dashboard</span>
                 </a>
@@ -125,11 +127,11 @@
     <form action="{{ route('unit.update-landing-setting', Crypt::encrypt($unit->kode_unit)) }}" method="POST" enctype="multipart/form-data" id="formLandingSetting">
         @csrf
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
             
             <!-- Sidebar Navigation Tabs (4 Cols on LG) -->
             <div class="lg:col-span-4 xl:col-span-3 landing-sidebar-col space-y-4">
-                <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+                <div class="bg-white rounded-xl border border-slate-200/80 shadow-2xs overflow-hidden">
                     
                     <!-- Unit Profile Card in Sidebar -->
                     <div class="p-4 bg-slate-50/70 border-b border-slate-200/80 flex items-center gap-3">
@@ -186,17 +188,17 @@
 
                     <!-- Sidebar Save & Action Footer -->
                     <div class="p-3.5 bg-slate-50 border-t border-slate-200/80 space-y-2">
-                        <button type="submit" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-2 cursor-pointer active:scale-95">
+                        <button type="submit" class="w-full h-[34px] px-4 text-white font-bold text-xs rounded-lg shadow-xs hover:opacity-90 transition flex items-center justify-center gap-1.5 cursor-pointer active:scale-95" style="background-color: {{ $themeColor1 }};">
                             <i class="ti ti-device-floppy text-base"></i>
                             <span>Simpan Perubahan</span>
                         </button>
                         @can('unit.index')
-                            <a href="{{ route('unit.index') }}" class="w-full py-2 px-4 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs rounded-xl border border-slate-200 shadow-2xs transition flex items-center justify-center gap-1.5 active:scale-95">
+                            <a href="{{ route('unit.index') }}" class="w-full h-[34px] px-3.5 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs rounded-lg border border-slate-200/80 shadow-2xs transition flex items-center justify-center gap-1.5 active:scale-95">
                                 <i class="ti ti-arrow-left text-sm"></i>
                                 <span>Kembali ke Unit</span>
                             </a>
                         @else
-                            <a href="{{ route('dashboard.index') }}" class="w-full py-2 px-4 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs rounded-xl border border-slate-200 shadow-2xs transition flex items-center justify-center gap-1.5 active:scale-95">
+                            <a href="{{ route('dashboard.index') }}" class="w-full h-[34px] px-3.5 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs rounded-lg border border-slate-200/80 shadow-2xs transition flex items-center justify-center gap-1.5 active:scale-95">
                                 <i class="ti ti-arrow-left text-sm"></i>
                                 <span>Kembali ke Dashboard</span>
                             </a>
@@ -211,8 +213,8 @@
 
                     <!-- ================= TAB 1: HERO & MODEL ================= -->
                     <div class="tab-pane fade show active" id="tab-hero" role="tabpanel">
-                        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                            <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
+                        <div class="bg-white rounded-xl border border-slate-200/80 shadow-2xs overflow-hidden">
+                            <div class="px-4 py-2.5 flex items-center justify-between text-white" style="background-color: {{ $themeColor1 }};">
                                 <div class="flex items-center gap-2.5">
                                     <i class="ti ti-device-laptop text-lg"></i>
                                     <h3 class="font-extrabold text-sm tracking-tight text-white">Hero Section & Visual Model</h3>
@@ -222,14 +224,14 @@
                                 </span>
                             </div>
 
-                            <div class="p-5 sm:p-6 space-y-5 text-xs">
+                            <div class="p-3.5 sm:p-4 space-y-3.5 text-xs">
                                 <div>
-                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Hero Tag / Kategori Kecil</label>
+                                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Hero Tag / Kategori Kecil</label>
                                     <div class="relative">
                                         <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
                                             <i class="ti ti-tag text-base"></i>
                                         </span>
-                                        <input type="text" class="w-full pl-10 pr-3.5 py-2.5 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                        <input type="text" class="w-full h-[36px] pl-10 pr-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                name="hero_tag" value="{{ old('hero_tag', $setting->hero_tag) }}" placeholder="Contoh: Pendidikan Anak Usia Dini Berkarakter Islami">
                                     </div>
                                     <p class="text-[11px] text-slate-400 mt-1">Muncul sebagai pill badge di bagian atas headline.</p>
@@ -237,41 +239,41 @@
 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
-                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Judul Prefix (Teks Normal)</label>
-                                        <input type="text" class="w-full px-3.5 py-2.5 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Judul Prefix (Teks Normal)</label>
+                                        <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                name="hero_title_prefix" value="{{ old('hero_title_prefix', $setting->hero_title_prefix) }}" placeholder="Contoh: Membentuk Karakter & Potensi">
                                     </div>
                                     <div>
-                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Judul Highlight (Teks Warna / Aksen)</label>
-                                        <input type="text" class="w-full px-3.5 py-2.5 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Judul Highlight (Teks Warna / Aksen)</label>
+                                        <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                name="hero_title_highlight" value="{{ old('hero_title_highlight', $setting->hero_title_highlight) }}" placeholder="Contoh: Anak Usia Dini Islami">
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Deskripsi Hero</label>
-                                    <textarea class="w-full p-3 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-medium text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Deskripsi Hero</label>
+                                    <textarea class="w-full p-2.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                               name="hero_description" rows="3" placeholder="Tuliskan deskripsi memikat mengenai keunggulan unit...">{{ old('hero_description', $setting->hero_description) }}</textarea>
                                 </div>
 
                                 <!-- Background Image Hero -->
-                                <div class="bg-slate-50/80 rounded-2xl p-4 sm:p-5 border border-slate-200">
+                                <div class="bg-slate-50/60 rounded-xl p-3.5 border border-slate-200/80">
                                     <div class="flex items-center gap-2 pb-3 mb-4 border-b border-slate-200">
-                                        <i class="ti ti-photo text-emerald-600 text-lg"></i>
+                                        <i class="ti ti-photo text-base" style="color: {{ $themeColor1 }};"></i>
                                         <h4 class="font-extrabold text-xs text-slate-800 uppercase tracking-wide">Foto Background Hero Section (Latar Belakang)</h4>
                                     </div>
                                     <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
                                         <div class="md:col-span-7 space-y-2">
                                             <label class="block text-xs font-bold text-slate-700">Upload Foto Background Baru (Landscape)</label>
-                                            <input type="file" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-medium text-slate-700 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 cursor-pointer" name="hero_background_image" accept="image/*">
+                                            <input type="file" class="w-full h-[36px] px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-700 file:mr-2.5 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-bold file:bg-emerald-50 file:text-[#064e3b] hover:file:bg-emerald-100 cursor-pointer" name="hero_background_image" accept="image/*">
                                             <div class="flex items-center gap-2 p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200/80 text-emerald-800 text-[11px]">
                                                 <i class="ti ti-info-circle text-base shrink-0 text-emerald-600"></i>
                                                 <span>Disarankan resolusi landscape (min. 1920x1080px). Sistem otomatis mengompresi ke <b>WebP</b>.</span>
                                             </div>
                                         </div>
                                         <div class="md:col-span-5">
-                                            <label class="block text-xs font-bold text-slate-700 mb-1.5 text-center md:text-left">Background Aktif</label>
-                                            <div class="w-full h-28 rounded-xl bg-white border-2 border-dashed border-slate-200 flex items-center justify-center p-1.5 overflow-hidden">
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1 text-center md:text-left">Background Aktif</label>
+                                            <div class="w-full h-24 rounded-xl bg-white border border-dashed border-slate-300 flex items-center justify-center p-1.5 overflow-hidden">
                                                 @if ($setting->hero_background_image && Storage::disk('public')->exists($setting->hero_background_image))
                                                     <img src="{{ asset('storage/' . $setting->hero_background_image) }}" alt="Hero Background" class="w-full h-full object-cover rounded-lg">
                                                 @else
@@ -283,23 +285,23 @@
                                 </div>
 
                                 <!-- Visual Model Hero -->
-                                <div class="bg-slate-50/80 rounded-2xl p-4 sm:p-5 border border-slate-200">
+                                <div class="bg-slate-50/60 rounded-xl p-3.5 border border-slate-200/80">
                                     <div class="flex items-center gap-2 pb-3 mb-4 border-b border-slate-200">
-                                        <i class="ti ti-camera text-emerald-600 text-lg"></i>
+                                        <i class="ti ti-camera text-base" style="color: {{ $themeColor1 }};"></i>
                                         <h4 class="font-extrabold text-xs text-slate-800 uppercase tracking-wide">Foto Model Hero Siswa / Siswi</h4>
                                     </div>
                                     <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
                                         <div class="md:col-span-7 space-y-2">
                                             <label class="block text-xs font-bold text-slate-700">Upload Foto Model Baru (Transparan PNG / WebP)</label>
-                                            <input type="file" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-medium text-slate-700 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 cursor-pointer" name="hero_model_image" accept="image/*">
+                                            <input type="file" class="w-full h-[36px] px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-700 file:mr-2.5 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-bold file:bg-emerald-50 file:text-[#064e3b] hover:file:bg-emerald-100 cursor-pointer" name="hero_model_image" accept="image/*">
                                             <div class="flex items-center gap-2 p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200/80 text-emerald-800 text-[11px]">
                                                 <i class="ti ti-info-circle text-base shrink-0 text-emerald-600"></i>
                                                 <span>Sistem otomatis mengompresi ke <b>WebP kualitas tinggi</b> untuk loading super cepat.</span>
                                             </div>
                                         </div>
                                         <div class="md:col-span-5">
-                                            <label class="block text-xs font-bold text-slate-700 mb-1.5 text-center md:text-left">Foto Model Aktif</label>
-                                            <div class="w-full h-28 rounded-xl bg-white border-2 border-dashed border-slate-200 flex items-center justify-center p-1.5 overflow-hidden">
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1 text-center md:text-left">Foto Model Aktif</label>
+                                            <div class="w-full h-24 rounded-xl bg-white border border-dashed border-slate-300 flex items-center justify-center p-1.5 overflow-hidden">
                                                 @if ($setting->hero_model_image && Storage::disk('public')->exists($setting->hero_model_image))
                                                     <img src="{{ asset('storage/' . $setting->hero_model_image) }}" alt="Hero Model" class="h-full max-w-full object-contain">
                                                 @else
@@ -311,35 +313,35 @@
                                 </div>
 
                                 <!-- Badges Floating Hero -->
-                                <div class="bg-slate-50/80 rounded-2xl p-4 sm:p-5 border border-slate-200 space-y-3">
+                                <div class="bg-slate-50/60 rounded-xl p-3.5 border border-slate-200/80 space-y-3">
                                     <div class="flex items-center gap-2 pb-2 border-b border-slate-200">
                                         <i class="ti ti-sparkles text-amber-500 text-lg"></i>
                                         <h4 class="font-extrabold text-xs text-slate-800 uppercase tracking-wide">Badge Aksen Pendaftaran (Floating Hero)</h4>
                                     </div>
                                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                         <div>
-                                            <label class="block text-xs font-bold text-slate-700 mb-1">Teks Badge Utama</label>
-                                            <input type="text" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Teks Badge Utama</label>
+                                            <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                    name="hero_badge_text" value="{{ old('hero_badge_text', $setting->hero_badge_text) }}" placeholder="Contoh: Buka Pendaftaran">
                                         </div>
                                         <div>
-                                            <label class="block text-xs font-bold text-slate-700 mb-1">Subteks Badge</label>
-                                            <input type="text" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Subteks Badge</label>
+                                            <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                    name="hero_badge_subtext" value="{{ old('hero_badge_subtext', $setting->hero_badge_subtext) }}" placeholder="Contoh: Tahun Ajaran 2026/2027">
                                         </div>
                                         <div>
-                                            <label class="block text-xs font-bold text-slate-700 mb-1">Status Badge</label>
-                                            <input type="text" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Status Badge</label>
+                                            <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                    name="hero_badge_status" value="{{ old('hero_badge_status', $setting->hero_badge_status) }}" placeholder="Contoh: Kuota Terbatas">
                                         </div>
                                     </div>
                                 </div>
 
                                 <!-- 3 Feature Cards on Bottom Hero -->
-                                <div class="bg-slate-50/80 rounded-2xl p-4 sm:p-5 border border-slate-200 space-y-3">
+                                <div class="bg-slate-50/60 rounded-xl p-3.5 border border-slate-200/80 space-y-3">
                                     <div class="pb-2 border-b border-slate-200">
                                         <div class="flex items-center gap-2">
-                                            <i class="ti ti-badge text-emerald-600 text-lg"></i>
+                                            <i class="ti ti-badge text-base" style="color: {{ $themeColor1 }};"></i>
                                             <h4 class="font-extrabold text-xs text-slate-800 uppercase tracking-wide">3 Kartu Fitur Hero Section (Bawah Tombol CTA)</h4>
                                         </div>
                                         <p class="text-[11px] text-slate-400 mt-0.5">3 pilar poin ringkas yang tampil di baris bawah teks Hero (Contoh: Kurikulum Terpadu, Pendidik Berdedikasi, Lingkungan Kondusif).</p>
@@ -367,17 +369,17 @@
                                                 </div>
                                                 <div>
                                                     <label class="block text-[11px] font-bold text-slate-600 mb-1">Icon Tabler</label>
-                                                    <input type="text" class="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800" 
+                                                    <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                            name="hero_features[{{ $hf }}][icon]" value="{{ old("hero_features.{$hf}.icon", $fVal['icon'] ?? 'ti-star') }}" placeholder="ti-book">
                                                 </div>
                                                 <div>
                                                     <label class="block text-[11px] font-bold text-slate-600 mb-1">Judul Fitur</label>
-                                                    <input type="text" class="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800" 
+                                                    <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                            name="hero_features[{{ $hf }}][title]" value="{{ old("hero_features.{$hf}.title", $fVal['title'] ?? '') }}" placeholder="Contoh: Kurikulum Terpadu">
                                                 </div>
                                                 <div>
                                                     <label class="block text-[11px] font-bold text-slate-600 mb-1">Subjudul / Keterangan</label>
-                                                    <input type="text" class="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-800" 
+                                                    <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                            name="hero_features[{{ $hf }}][desc]" value="{{ old("hero_features.{$hf}.desc", $fVal['desc'] ?? '') }}" placeholder="Contoh: Kemenag & Pesantren">
                                                 </div>
                                             </div>
@@ -390,8 +392,8 @@
 
                     <!-- ================= TAB 2: STATISTIK & ANGKA ================= -->
                     <div class="tab-pane fade" id="tab-stats" role="tabpanel">
-                        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                            <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
+                        <div class="bg-white rounded-xl border border-slate-200/80 shadow-2xs overflow-hidden">
+                            <div class="px-4 py-2.5 flex items-center justify-between text-white" style="background-color: {{ $themeColor1 }};">
                                 <div class="flex items-center gap-2.5">
                                     <i class="ti ti-chart-bar text-lg"></i>
                                     <h3 class="font-extrabold text-sm tracking-tight text-white">Statistik & Highlight Angka</h3>
@@ -401,78 +403,78 @@
                                 </span>
                             </div>
 
-                            <div class="p-5 sm:p-6 space-y-5 text-xs">
+                            <div class="p-3.5 sm:p-4 space-y-3.5 text-xs">
                                 <p class="text-xs text-slate-500 font-medium">4 kartu highlight angka di bawah hero section untuk memperkuat citra dan reputasi keunggulan unit.</p>
 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <!-- Highlight 1 -->
-                                    <div class="bg-slate-50/80 rounded-xl p-4 border border-slate-200/90 space-y-3">
+                                    <div class="bg-slate-50/60 rounded-xl p-3.5 border border-slate-200/80 space-y-2.5">
                                         <div class="flex items-center gap-2 pb-2 border-b border-slate-200/70">
-                                            <span class="w-6 h-6 rounded-md bg-emerald-600 text-white font-black text-xs flex items-center justify-center font-mono">01</span>
+                                            <span class="w-6 h-6 rounded-md text-white font-black text-xs flex items-center justify-center font-mono" style="background-color: {{ $themeColor1 }};">01</span>
                                             <h4 class="font-extrabold text-xs text-slate-800">Highlight 1</h4>
                                         </div>
                                         <div>
-                                            <label class="block text-xs font-bold text-slate-700 mb-1">Nilai / Angka Highlight</label>
-                                            <input type="text" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs font-bold text-emerald-700 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Nilai / Angka Highlight</label>
+                                            <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-bold text-[#064e3b] focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                    name="stat_1_val" value="{{ old('stat_1_val', $setting->stat_1_val) }}" placeholder="Contoh: A / 100%">
                                         </div>
                                         <div>
-                                            <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan Label</label>
-                                            <input type="text" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Keterangan Label</label>
+                                            <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                    name="stat_1_label" value="{{ old('stat_1_label', $setting->stat_1_label) }}" placeholder="Contoh: Akreditasi BAN-SM">
                                         </div>
                                     </div>
 
                                     <!-- Highlight 2 -->
-                                    <div class="bg-slate-50/80 rounded-xl p-4 border border-slate-200/90 space-y-3">
+                                    <div class="bg-slate-50/60 rounded-xl p-3.5 border border-slate-200/80 space-y-2.5">
                                         <div class="flex items-center gap-2 pb-2 border-b border-slate-200/70">
-                                            <span class="w-6 h-6 rounded-md bg-emerald-600 text-white font-black text-xs flex items-center justify-center font-mono">02</span>
+                                            <span class="w-6 h-6 rounded-md text-white font-black text-xs flex items-center justify-center font-mono" style="background-color: {{ $themeColor1 }};">02</span>
                                             <h4 class="font-extrabold text-xs text-slate-800">Highlight 2</h4>
                                         </div>
                                         <div>
-                                            <label class="block text-xs font-bold text-slate-700 mb-1">Nilai / Angka Highlight</label>
-                                            <input type="text" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs font-bold text-emerald-700 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Nilai / Angka Highlight</label>
+                                            <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-bold text-[#064e3b] focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                    name="stat_2_val" value="{{ old('stat_2_val', $setting->stat_2_val) }}" placeholder="Contoh: 1:10 / 15+">
                                         </div>
                                         <div>
-                                            <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan Label</label>
-                                            <input type="text" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Keterangan Label</label>
+                                            <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                    name="stat_2_label" value="{{ old('stat_2_label', $setting->stat_2_label) }}" placeholder="Contoh: Rasio Guru & Siswa">
                                         </div>
                                     </div>
 
                                     <!-- Highlight 3 -->
-                                    <div class="bg-slate-50/80 rounded-xl p-4 border border-slate-200/90 space-y-3">
+                                    <div class="bg-slate-50/60 rounded-xl p-3.5 border border-slate-200/80 space-y-2.5">
                                         <div class="flex items-center gap-2 pb-2 border-b border-slate-200/70">
-                                            <span class="w-6 h-6 rounded-md bg-emerald-600 text-white font-black text-xs flex items-center justify-center font-mono">03</span>
+                                            <span class="w-6 h-6 rounded-md text-white font-black text-xs flex items-center justify-center font-mono" style="background-color: {{ $themeColor1 }};">03</span>
                                             <h4 class="font-extrabold text-xs text-slate-800">Highlight 3</h4>
                                         </div>
                                         <div>
-                                            <label class="block text-xs font-bold text-slate-700 mb-1">Nilai / Angka Highlight</label>
-                                            <input type="text" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs font-bold text-emerald-700 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Nilai / Angka Highlight</label>
+                                            <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-bold text-[#064e3b] focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                    name="stat_3_val" value="{{ old('stat_3_val', $setting->stat_3_val) }}" placeholder="Contoh: 30+ / 10+">
                                         </div>
                                         <div>
-                                            <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan Label</label>
-                                            <input type="text" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Keterangan Label</label>
+                                            <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                    name="stat_3_label" value="{{ old('stat_3_label', $setting->stat_3_label) }}" placeholder="Contoh: Program & Kegiatan Seru">
                                         </div>
                                     </div>
 
                                     <!-- Highlight 4 -->
-                                    <div class="bg-slate-50/80 rounded-xl p-4 border border-slate-200/90 space-y-3">
+                                    <div class="bg-slate-50/60 rounded-xl p-3.5 border border-slate-200/80 space-y-2.5">
                                         <div class="flex items-center gap-2 pb-2 border-b border-slate-200/70">
-                                            <span class="w-6 h-6 rounded-md bg-emerald-600 text-white font-black text-xs flex items-center justify-center font-mono">04</span>
+                                            <span class="w-6 h-6 rounded-md text-white font-black text-xs flex items-center justify-center font-mono" style="background-color: {{ $themeColor1 }};">04</span>
                                             <h4 class="font-extrabold text-xs text-slate-800">Highlight 4</h4>
                                         </div>
                                         <div>
-                                            <label class="block text-xs font-bold text-slate-700 mb-1">Nilai / Angka Highlight</label>
-                                            <input type="text" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs font-bold text-emerald-700 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Nilai / Angka Highlight</label>
+                                            <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-bold text-[#064e3b] focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                    name="stat_4_val" value="{{ old('stat_4_val', $setting->stat_4_val) }}" placeholder="Contoh: 500+ / 98%">
                                         </div>
                                         <div>
-                                            <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan Label</label>
-                                            <input type="text" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Keterangan Label</label>
+                                            <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                    name="stat_4_label" value="{{ old('stat_4_label', $setting->stat_4_label) }}" placeholder="Contoh: Lulusan Berprestasi">
                                         </div>
                                     </div>
@@ -483,8 +485,8 @@
 
                     <!-- ================= TAB 3: PRAKATA PIMPINAN ================= -->
                     <div class="tab-pane fade" id="tab-prakata" role="tabpanel">
-                        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                            <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
+                        <div class="bg-white rounded-xl border border-slate-200/80 shadow-2xs overflow-hidden">
+                            <div class="px-4 py-2.5 flex items-center justify-between text-white" style="background-color: {{ $themeColor1 }};">
                                 <div class="flex items-center gap-2.5">
                                     <i class="ti ti-user-check text-lg"></i>
                                     <h3 class="font-extrabold text-sm tracking-tight text-white">Prakata Kepala Sekolah / Pimpinan</h3>
@@ -494,52 +496,52 @@
                                 </span>
                             </div>
 
-                            <div class="p-5 sm:p-6 space-y-5 text-xs">
+                            <div class="p-3.5 sm:p-4 space-y-3.5 text-xs">
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
-                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Tag Prakata</label>
-                                        <input type="text" class="w-full px-3.5 py-2.5 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Tag Prakata</label>
+                                        <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                name="prakata_tag" value="{{ old('prakata_tag', $setting->prakata_tag) }}" placeholder="Contoh: Sambutan Kepala Sekolah">
                                     </div>
                                     <div>
-                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Judul Sambutan</label>
-                                        <input type="text" class="w-full px-3.5 py-2.5 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Judul Sambutan</label>
+                                        <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                name="prakata_title" value="{{ old('prakata_title', $setting->prakata_title) }}" placeholder="Contoh: Membina Fitrah, Menemani Langkah">
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Quote Singkat (Highlight Box)</label>
-                                    <input type="text" class="w-full px-3.5 py-2.5 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Quote Singkat (Highlight Box)</label>
+                                    <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                            name="prakata_quote" value="{{ old('prakata_quote', $setting->prakata_quote) }}" placeholder="Contoh: Setiap anak adalah amanah berharga yang membawa potensi unik masing-masing.">
                                 </div>
 
                                 <div>
-                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Teks Sambutan Lengkap</label>
-                                    <textarea class="w-full p-3.5 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-medium text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Teks Sambutan Lengkap</label>
+                                    <textarea class="w-full p-2.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                               name="prakata_content" rows="6" placeholder="Tuliskan isi sambutan lengkap kepala sekolah...">{{ old('prakata_content', $setting->prakata_content) }}</textarea>
                                 </div>
 
                                 <!-- Foto & Identitas Kepala Sekolah -->
-                                <div class="bg-slate-50/80 rounded-2xl p-4 sm:p-5 border border-slate-200">
+                                <div class="bg-slate-50/60 rounded-xl p-3.5 border border-slate-200/80">
                                     <div class="flex items-center gap-2 pb-3 mb-4 border-b border-slate-200">
-                                        <i class="ti ti-user text-emerald-600 text-lg"></i>
+                                        <i class="ti ti-user text-base" style="color: {{ $themeColor1 }};"></i>
                                         <h4 class="font-extrabold text-xs text-slate-800 uppercase tracking-wide">Identitas & Foto Kepala Sekolah (Opsional Override)</h4>
                                     </div>
                                     <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
                                         <div class="md:col-span-4 space-y-1">
                                             <label class="block text-xs font-bold text-slate-700">Nama Lengkap & Gelar</label>
-                                            <input type="text" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                            <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                    name="prakata_custom_nama" value="{{ old('prakata_custom_nama', $setting->prakata_custom_nama) }}" placeholder="Contoh: Ustzh. Siti Aminah, S.Pd.I">
                                         </div>
                                         <div class="md:col-span-4 space-y-1">
                                             <label class="block text-xs font-bold text-slate-700">Jabatan</label>
-                                            <input type="text" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                            <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                    name="prakata_custom_jabatan" value="{{ old('prakata_custom_jabatan', $setting->prakata_custom_jabatan) }}" placeholder="Contoh: Kepala Sekolah TK Calisa Rabbani">
                                         </div>
                                         <div class="md:col-span-4 space-y-1">
                                             <label class="block text-xs font-bold text-slate-700">Upload Foto Khusus</label>
-                                            <input type="file" class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-medium text-slate-700 file:mr-3 file:py-0.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 cursor-pointer" name="prakata_custom_foto" accept="image/*">
+                                            <input type="file" class="w-full h-[36px] px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-700 file:mr-2.5 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-bold file:bg-emerald-50 file:text-[#064e3b] hover:file:bg-emerald-100 cursor-pointer" name="prakata_custom_foto" accept="image/*">
                                         </div>
                                         <div class="md:col-span-12 pt-2">
                                             <div class="h-20 rounded-xl bg-white border-2 border-dashed border-slate-200 flex items-center justify-center p-1.5">
@@ -558,8 +560,8 @@
 
                     <!-- ================= TAB 4: PROGRAM UNGGULAN (DYNAMIC REPEATER) ================= -->
                     <div class="tab-pane fade" id="tab-program" role="tabpanel">
-                        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                            <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
+                        <div class="bg-white rounded-xl border border-slate-200/80 shadow-2xs overflow-hidden">
+                            <div class="px-4 py-2.5 flex items-center justify-between text-white" style="background-color: {{ $themeColor1 }};">
                                 <div class="flex items-center gap-2.5">
                                     <i class="ti ti-stars text-lg"></i>
                                     <h3 class="font-extrabold text-sm tracking-tight text-white">Header & Daftar Program Unggulan</h3>
@@ -569,24 +571,24 @@
                                 </span>
                             </div>
 
-                            <div class="p-5 sm:p-6 space-y-5 text-xs">
+                            <div class="p-3.5 sm:p-4 space-y-3.5 text-xs">
                                 <!-- Header Program -->
                                 <div class="space-y-4 pb-4 border-b border-slate-200">
                                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                         <div>
-                                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Tag Seksi</label>
-                                            <input type="text" class="w-full px-3.5 py-2.5 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Tag Seksi</label>
+                                            <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                    name="program_tag" value="{{ old('program_tag', $setting->program_tag) }}" placeholder="Contoh: Kurikulum & Pembelajaran">
                                         </div>
                                         <div class="sm:col-span-2">
-                                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Judul Seksi</label>
-                                            <input type="text" class="w-full px-3.5 py-2.5 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Judul Seksi</label>
+                                            <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                    name="program_title" value="{{ old('program_title', $setting->program_title) }}" placeholder="Contoh: Program Unggulan TK">
                                         </div>
                                     </div>
                                     <div>
-                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Deskripsi Pengantar</label>
-                                        <textarea class="w-full p-3 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-medium text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Deskripsi Pengantar</label>
+                                        <textarea class="w-full p-2.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                   name="program_description" rows="2" placeholder="Deskripsi pengantar seksi program unggulan...">{{ old('program_description', $setting->program_description) }}</textarea>
                                     </div>
                                 </div>
@@ -594,10 +596,10 @@
                                 <!-- Repeater Header -->
                                 <div class="flex items-center justify-between pt-1">
                                     <div class="flex items-center gap-2">
-                                        <i class="ti ti-list-check text-emerald-600 text-lg"></i>
+                                        <i class="ti ti-list-check text-base" style="color: {{ $themeColor1 }};"></i>
                                         <h4 class="font-extrabold text-xs text-slate-800 uppercase tracking-wide">Item Kartu Program Unggulan</h4>
                                     </div>
-                                    <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold rounded-xl text-xs border border-emerald-200 transition cursor-pointer active:scale-95" id="btn-add-program">
+                                    <button type="button" class="inline-flex items-center gap-1.5 h-[32px] px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold rounded-lg text-xs border border-emerald-200 transition cursor-pointer active:scale-95" id="btn-add-program">
                                         <i class="ti ti-plus text-sm"></i>
                                         <span>Tambah Program</span>
                                     </button>
@@ -616,7 +618,7 @@
                                         <div class="dynamic-item-card p-4 sm:p-5 program-item space-y-4" data-index="{{ $pIdx }}">
                                             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                                                 <div class="flex items-center gap-2.5">
-                                                    <span class="w-6 h-6 rounded-md bg-emerald-600 text-white font-black text-xs flex items-center justify-center font-mono item-number">{{ $pIdx + 1 }}</span>
+                                                    <span class="w-6 h-6 rounded-md text-white font-black text-xs flex items-center justify-center font-mono item-number" style="background-color: {{ $themeColor1 }};">{{ $pIdx + 1 }}</span>
                                                     <h5 class="font-extrabold text-xs text-slate-800 item-title">Program {{ $pIdx + 1 }}: {{ $pVal['title'] ?? '' }}</h5>
                                                 </div>
                                                 <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 text-rose-600 hover:bg-rose-50 border border-rose-200 rounded-lg text-xs font-bold transition btn-remove-program cursor-pointer" title="Hapus Program">
@@ -630,12 +632,12 @@
                                             <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
                                                 <div class="sm:col-span-5">
                                                     <label class="block text-[11px] font-bold text-slate-700 mb-1">Nama Program</label>
-                                                    <input type="text" class="w-full px-3 py-2 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                                    <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                            name="program_items[{{ $pIdx }}][title]" value="{{ old("program_items.{$pIdx}.title", $pVal['title'] ?? '') }}" placeholder="Contoh: Tahfidz Ceria">
                                                 </div>
                                                 <div class="sm:col-span-3">
                                                     <label class="block text-[11px] font-bold text-slate-700 mb-1">Badge / Target</label>
-                                                    <input type="text" class="w-full px-3 py-2 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                                    <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                            name="program_items[{{ $pIdx }}][badge]" value="{{ old("program_items.{$pIdx}.badge", $pVal['badge'] ?? '') }}" placeholder="Contoh: Target: Juz 30">
                                                 </div>
                                                 <div class="sm:col-span-4">
@@ -684,8 +686,8 @@
 
                     <!-- ================= TAB 5: FASILITAS & FOTO ================= -->
                     <div class="tab-pane fade" id="tab-fasilitas" role="tabpanel">
-                        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                            <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
+                        <div class="bg-white rounded-xl border border-slate-200/80 shadow-2xs overflow-hidden">
+                            <div class="px-4 py-2.5 flex items-center justify-between text-white" style="background-color: {{ $themeColor1 }};">
                                 <div class="flex items-center gap-2.5">
                                     <i class="ti ti-building text-lg"></i>
                                     <h3 class="font-extrabold text-sm tracking-tight text-white">Fasilitas Belajar & Upload Foto Sarana</h3>
@@ -695,24 +697,24 @@
                                 </span>
                             </div>
 
-                            <div class="p-5 sm:p-6 space-y-5 text-xs">
+                            <div class="p-3.5 sm:p-4 space-y-3.5 text-xs">
                                 <!-- Header Fasilitas -->
                                 <div class="space-y-4 pb-4 border-b border-slate-200">
                                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                         <div>
-                                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Tag Seksi Fasilitas</label>
-                                            <input type="text" class="w-full px-3.5 py-2.5 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Tag Seksi Fasilitas</label>
+                                            <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                    name="fasilitas_tag" value="{{ old('fasilitas_tag', $setting->fasilitas_tag) }}" placeholder="Contoh: Lingkungan & Sarana">
                                         </div>
                                         <div class="sm:col-span-2">
-                                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Judul Seksi Fasilitas</label>
-                                            <input type="text" class="w-full px-3.5 py-2.5 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Judul Seksi Fasilitas</label>
+                                            <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                    name="fasilitas_title" value="{{ old('fasilitas_title', $setting->fasilitas_title) }}" placeholder="Contoh: Fasilitas Ramah Anak">
                                         </div>
                                     </div>
                                     <div>
-                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Deskripsi Pengantar</label>
-                                        <textarea class="w-full p-3 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-medium text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Deskripsi Pengantar</label>
+                                        <textarea class="w-full p-2.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                   name="fasilitas_description" rows="2" placeholder="Deskripsi sarana belajar...">{{ old('fasilitas_description', $setting->fasilitas_description) }}</textarea>
                                     </div>
                                 </div>
@@ -720,10 +722,10 @@
                                 <!-- Repeater Header -->
                                 <div class="flex items-center justify-between pt-1">
                                     <div class="flex items-center gap-2">
-                                        <i class="ti ti-photo-plus text-emerald-600 text-lg"></i>
+                                        <i class="ti ti-photo-plus text-base" style="color: {{ $themeColor1 }};"></i>
                                         <h4 class="font-extrabold text-xs text-slate-800 uppercase tracking-wide">Item Kartu Fasilitas (Foto & Deskripsi)</h4>
                                     </div>
-                                    <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold rounded-xl text-xs border border-emerald-200 transition cursor-pointer active:scale-95" id="btn-add-fasilitas">
+                                    <button type="button" class="inline-flex items-center gap-1.5 h-[32px] px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold rounded-lg text-xs border border-emerald-200 transition cursor-pointer active:scale-95" id="btn-add-fasilitas">
                                         <i class="ti ti-plus text-sm"></i>
                                         <span>Tambah Fasilitas</span>
                                     </button>
@@ -742,7 +744,7 @@
                                         <div class="dynamic-item-card p-4 sm:p-5 fasilitas-item space-y-4" data-index="{{ $fIdx }}">
                                             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                                                 <div class="flex items-center gap-2.5">
-                                                    <span class="w-6 h-6 rounded-md bg-emerald-600 text-white font-black text-xs flex items-center justify-center font-mono item-number">{{ $fIdx + 1 }}</span>
+                                                    <span class="w-6 h-6 rounded-md text-white font-black text-xs flex items-center justify-center font-mono item-number" style="background-color: {{ $themeColor1 }};">{{ $fIdx + 1 }}</span>
                                                     <h5 class="font-extrabold text-xs text-slate-800 item-title">Fasilitas {{ $fIdx + 1 }}: {{ $fVal['name'] ?? '' }}</h5>
                                                 </div>
                                                 <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 text-rose-600 hover:bg-rose-50 border border-rose-200 rounded-lg text-xs font-bold transition btn-remove-fasilitas cursor-pointer" title="Hapus Fasilitas">
@@ -756,12 +758,12 @@
                                             <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
                                                 <div class="sm:col-span-3">
                                                     <label class="block text-[11px] font-bold text-slate-700 mb-1">Tag Stiker Atas</label>
-                                                    <input type="text" class="w-full px-3 py-2 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                                    <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                            name="fasilitas_items[{{ $fIdx }}][tag]" value="{{ old("fasilitas_items.{$fIdx}.tag", $fVal['tag'] ?? '') }}" placeholder="Contoh: RUANG KELAS">
                                                 </div>
                                                 <div class="sm:col-span-5">
                                                     <label class="block text-[11px] font-bold text-slate-700 mb-1">Nama Fasilitas</label>
-                                                    <input type="text" class="w-full px-3 py-2 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                                    <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                            name="fasilitas_items[{{ $fIdx }}][name]" value="{{ old("fasilitas_items.{$fIdx}.name", $fVal['name'] ?? '') }}" placeholder="Contoh: Ruang Belajar Nyaman">
                                                 </div>
                                                 <div class="sm:col-span-4">
@@ -794,8 +796,8 @@
 
                     <!-- ================= TAB 6: TESTIMONI & AVATAR ================= -->
                     <div class="tab-pane fade" id="tab-testimoni" role="tabpanel">
-                        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                            <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
+                        <div class="bg-white rounded-xl border border-slate-200/80 shadow-2xs overflow-hidden">
+                            <div class="px-4 py-2.5 flex items-center justify-between text-white" style="background-color: {{ $themeColor1 }};">
                                 <div class="flex items-center gap-2.5">
                                     <i class="ti ti-message-2-heart text-lg"></i>
                                     <h3 class="font-extrabold text-sm tracking-tight text-white">Testimoni Wali Santri & Foto Profil</h3>
@@ -805,32 +807,32 @@
                                 </span>
                             </div>
 
-                            <div class="p-5 sm:p-6 space-y-5 text-xs">
+                            <div class="p-3.5 sm:p-4 space-y-3.5 text-xs">
                                 <!-- Header Testimoni -->
                                 <div class="space-y-4 pb-4 border-b border-slate-200">
                                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                         <div>
-                                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Tag Seksi Testimoni</label>
-                                            <input type="text" class="w-full px-3.5 py-2.5 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Tag Seksi Testimoni</label>
+                                            <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                    name="testimoni_tag" value="{{ old('testimoni_tag', $setting->testimoni_tag) }}" placeholder="Contoh: Testimoni & Pengalaman">
                                         </div>
                                         <div class="sm:col-span-2">
-                                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Judul Seksi Testimoni</label>
-                                            <input type="text" class="w-full px-3.5 py-2.5 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Judul Seksi Testimoni</label>
+                                            <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                    name="testimoni_title" value="{{ old('testimoni_title', $setting->testimoni_title) }}" placeholder="Contoh: Apa Kata Orang Tua Santri?">
                                         </div>
                                     </div>
                                     <div>
-                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Deskripsi Pengantar</label>
-                                        <textarea class="w-full p-3 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-medium text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Deskripsi Pengantar</label>
+                                        <textarea class="w-full p-2.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                   name="testimoni_description" rows="2" placeholder="Deskripsi kata orang tua...">{{ old('testimoni_description', $setting->testimoni_description) }}</textarea>
                                     </div>
                                 </div>
 
                                 <!-- 3 Foto Galeri Kegiatan Samping Testimoni -->
-                                <div class="bg-slate-50/80 rounded-2xl p-4 sm:p-5 border border-slate-200 space-y-3">
+                                <div class="bg-slate-50/60 rounded-xl p-3.5 border border-slate-200/80 space-y-3">
                                     <div class="flex items-center gap-2 pb-2 border-b border-slate-200">
-                                        <i class="ti ti-photo-plus text-emerald-600 text-lg"></i>
+                                        <i class="ti ti-photo-plus text-base" style="color: {{ $themeColor1 }};"></i>
                                         <h4 class="font-extrabold text-xs text-slate-800 uppercase tracking-wide">3 Foto Dokumentasi Kegiatan (Samping Testimoni)</h4>
                                     </div>
                                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -878,10 +880,10 @@
                                 <!-- Repeater Header -->
                                 <div class="flex items-center justify-between pt-1">
                                     <div class="flex items-center gap-2">
-                                        <i class="ti ti-user-circle text-emerald-600 text-lg"></i>
+                                        <i class="ti ti-user-circle text-base" style="color: {{ $themeColor1 }};"></i>
                                         <h4 class="font-extrabold text-xs text-slate-800 uppercase tracking-wide">Item Kartu Testimoni (Foto Orang Tua & Ulasan)</h4>
                                     </div>
-                                    <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold rounded-xl text-xs border border-emerald-200 transition cursor-pointer active:scale-95" id="btn-add-testimoni">
+                                    <button type="button" class="inline-flex items-center gap-1.5 h-[32px] px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold rounded-lg text-xs border border-emerald-200 transition cursor-pointer active:scale-95" id="btn-add-testimoni">
                                         <i class="ti ti-plus text-sm"></i>
                                         <span>Tambah Testimoni</span>
                                     </button>
@@ -900,7 +902,7 @@
                                         <div class="dynamic-item-card p-4 sm:p-5 testimoni-item space-y-4" data-index="{{ $tIdx }}">
                                             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                                                 <div class="flex items-center gap-2.5">
-                                                    <span class="w-6 h-6 rounded-md bg-emerald-600 text-white font-black text-xs flex items-center justify-center font-mono item-number">{{ $tIdx + 1 }}</span>
+                                                    <span class="w-6 h-6 rounded-md text-white font-black text-xs flex items-center justify-center font-mono item-number" style="background-color: {{ $themeColor1 }};">{{ $tIdx + 1 }}</span>
                                                     <h5 class="font-extrabold text-xs text-slate-800 item-title">Testimoni {{ $tIdx + 1 }}: {{ $tVal['nama'] ?? '' }}</h5>
                                                 </div>
                                                 <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 text-rose-600 hover:bg-rose-50 border border-rose-200 rounded-lg text-xs font-bold transition btn-remove-testimoni cursor-pointer" title="Hapus Testimoni">
@@ -914,12 +916,12 @@
                                             <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
                                                 <div class="sm:col-span-4">
                                                     <label class="block text-[11px] font-bold text-slate-700 mb-1">Nama Orang Tua / Wali</label>
-                                                    <input type="text" class="w-full px-3 py-2 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                                    <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                            name="testimoni_items[{{ $tIdx }}][nama]" value="{{ old("testimoni_items.{$tIdx}.nama", $tVal['nama'] ?? '') }}" placeholder="Contoh: Bunda Faris">
                                                 </div>
                                                 <div class="sm:col-span-4">
                                                     <label class="block text-[11px] font-bold text-slate-700 mb-1">Status / Keterangan</label>
-                                                    <input type="text" class="w-full px-3 py-2 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                                    <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                            name="testimoni_items[{{ $tIdx }}][role]" value="{{ old("testimoni_items.{$tIdx}.role", $tVal['role'] ?? '') }}" placeholder="Contoh: Wali Santri TK B">
                                                 </div>
                                                 <div class="sm:col-span-4">
@@ -952,8 +954,8 @@
 
                     <!-- ================= TAB 7: BANNER CTA & KONTAK ================= -->
                     <div class="tab-pane fade" id="tab-cta" role="tabpanel">
-                        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-                            <div class="bg-emerald-900 px-5 py-3.5 flex items-center justify-between text-white">
+                        <div class="bg-white rounded-xl border border-slate-200/80 shadow-2xs overflow-hidden">
+                            <div class="px-4 py-2.5 flex items-center justify-between text-white" style="background-color: {{ $themeColor1 }};">
                                 <div class="flex items-center gap-2.5">
                                     <i class="ti ti-speakerphone text-lg"></i>
                                     <h3 class="font-extrabold text-sm tracking-tight text-white">Banner Call-to-Action & Kontak Unit</h3>
@@ -963,70 +965,70 @@
                                 </span>
                             </div>
 
-                            <div class="p-5 sm:p-6 space-y-5 text-xs">
+                            <div class="p-3.5 sm:p-4 space-y-3.5 text-xs">
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                     <div>
-                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Tag Banner</label>
-                                        <input type="text" class="w-full px-3.5 py-2.5 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Tag Banner</label>
+                                        <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                name="cta_tag" value="{{ old('cta_tag', $setting->cta_tag) }}" placeholder="Contoh: Buka Pendaftaran Siswa Baru">
                                     </div>
                                     <div class="sm:col-span-2">
-                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Judul Utama Banner</label>
-                                        <input type="text" class="w-full px-3.5 py-2.5 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Judul Utama Banner</label>
+                                        <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                name="cta_title" value="{{ old('cta_title', $setting->cta_title) }}" placeholder="Contoh: Butuh Bantuan / Skema Pembayaran Bertahap?">
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Deskripsi Banner</label>
-                                    <textarea class="w-full p-3.5 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-medium text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Deskripsi Banner</label>
+                                    <textarea class="w-full p-2.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                               name="cta_description" rows="3" placeholder="Deskripsi konsultasi & ajakan pendaftaran...">{{ old('cta_description', $setting->cta_description) }}</textarea>
                                 </div>
 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
-                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Teks Tombol Aksi Utama</label>
-                                        <input type="text" class="w-full px-3.5 py-2.5 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Teks Tombol Aksi Utama</label>
+                                        <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                name="cta_button_text" value="{{ old('cta_button_text', $setting->cta_button_text) }}" placeholder="Contoh: Daftar Santri Baru">
                                     </div>
                                     <div>
-                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">URL / Link Tombol Aksi</label>
-                                        <input type="text" class="w-full px-3.5 py-2.5 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                        <label class="block text-[11px] font-bold text-slate-700 mb-1">URL / Link Tombol Aksi</label>
+                                        <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                name="cta_button_url" value="{{ old('cta_button_url', $setting->cta_button_url) }}" placeholder="Contoh: /register">
                                     </div>
                                 </div>
 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
-                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Pesan Otomatis WhatsApp</label>
-                                        <input type="text" class="w-full px-3.5 py-2.5 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Pesan Otomatis WhatsApp</label>
+                                        <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                name="cta_wa_text" value="{{ old('cta_wa_text', $setting->cta_wa_text) }}" placeholder="Contoh: Halo Admin, saya ingin tanya rincian pendaftaran...">
                                     </div>
                                     <div>
-                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Nomor WhatsApp CS Khusus Unit</label>
-                                        <input type="text" class="w-full px-3.5 py-2.5 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Nomor WhatsApp CS Khusus Unit</label>
+                                        <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                name="unit_whatsapp" value="{{ old('unit_whatsapp', $setting->unit_whatsapp) }}" placeholder="08xxxxxxxxxx">
                                     </div>
                                 </div>
 
                                 <!-- Foto Model Banner CTA -->
-                                <div class="bg-slate-50/80 rounded-2xl p-4 sm:p-5 border border-slate-200">
+                                <div class="bg-slate-50/60 rounded-xl p-3.5 border border-slate-200/80">
                                     <div class="flex items-center gap-2 pb-3 mb-4 border-b border-slate-200">
-                                        <i class="ti ti-camera text-emerald-600 text-lg"></i>
+                                        <i class="ti ti-camera text-base" style="color: {{ $themeColor1 }};"></i>
                                         <h4 class="font-extrabold text-xs text-slate-800 uppercase tracking-wide">Foto Model Banner CTA (Ajakan Daftar)</h4>
                                     </div>
                                     <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
                                         <div class="md:col-span-7 space-y-2">
                                             <label class="block text-xs font-bold text-slate-700">Upload Foto Model Banner Baru (Transparan PNG / WebP)</label>
-                                            <input type="file" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-medium text-slate-700 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 cursor-pointer" name="cta_model_image" accept="image/*">
+                                            <input type="file" class="w-full h-[36px] px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-700 file:mr-2.5 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-bold file:bg-emerald-50 file:text-[#064e3b] hover:file:bg-emerald-100 cursor-pointer" name="cta_model_image" accept="image/*">
                                             <div class="flex items-center gap-2 p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200/80 text-emerald-800 text-[11px]">
                                                 <i class="ti ti-info-circle text-base shrink-0 text-emerald-600"></i>
                                                 <span>Foto model/maskot santri ceria untuk Banner CTA penutup. Otomatis dikompresi ke <b>WebP</b>.</span>
                                             </div>
                                         </div>
                                         <div class="md:col-span-5">
-                                            <label class="block text-xs font-bold text-slate-700 mb-1.5 text-center md:text-left">Foto Model CTA Aktif</label>
-                                            <div class="w-full h-28 rounded-xl bg-white border-2 border-dashed border-slate-200 flex items-center justify-center p-1.5 overflow-hidden">
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1 text-center md:text-left">Foto Model CTA Aktif</label>
+                                            <div class="w-full h-24 rounded-xl bg-white border border-dashed border-slate-300 flex items-center justify-center p-1.5 overflow-hidden">
                                                 @if ($setting->cta_model_image && Storage::disk('public')->exists($setting->cta_model_image))
                                                     <img src="{{ asset('storage/' . $setting->cta_model_image) }}" alt="CTA Model" class="h-full max-w-full object-contain">
                                                 @else
@@ -1038,35 +1040,35 @@
                                 </div>
 
                                 <!-- Media Sosial & Kontak -->
-                                <div class="bg-slate-50/80 rounded-2xl p-4 sm:p-5 border border-slate-200 space-y-4">
+                                <div class="bg-slate-50/60 rounded-xl p-3.5 border border-slate-200/80 space-y-4">
                                     <div class="flex items-center gap-2 pb-2 border-b border-slate-200">
                                         <i class="ti ti-brand-instagram text-rose-500 text-lg"></i>
                                         <h4 class="font-extrabold text-xs text-slate-800 uppercase tracking-wide">Media Sosial & Kontak Tambahan</h4>
                                     </div>
                                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                         <div>
-                                            <label class="block text-xs font-bold text-slate-700 mb-1">Telepon Kantor</label>
-                                            <input type="text" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Telepon Kantor</label>
+                                            <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                    name="unit_phone" value="{{ old('unit_phone', $setting->unit_phone) }}" placeholder="(0265) xxxxxx">
                                         </div>
                                         <div>
-                                            <label class="block text-xs font-bold text-slate-700 mb-1">Email Unit</label>
-                                            <input type="email" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Email Unit</label>
+                                            <input type="email" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                    name="unit_email" value="{{ old('unit_email', $setting->unit_email) }}" placeholder="unit@alamin.sch.id">
                                         </div>
                                         <div>
-                                            <label class="block text-xs font-bold text-slate-700 mb-1">Instagram</label>
-                                            <input type="text" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Instagram</label>
+                                            <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                    name="unit_instagram" value="{{ old('unit_instagram', $setting->unit_instagram) }}" placeholder="@tkcalisarabbani">
                                         </div>
                                         <div class="sm:col-span-1">
-                                            <label class="block text-xs font-bold text-slate-700 mb-1">Facebook</label>
-                                            <input type="text" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Facebook</label>
+                                            <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                    name="unit_facebook" value="{{ old('unit_facebook', $setting->unit_facebook) }}" placeholder="facebook.com/tkcalisa">
                                         </div>
                                         <div class="sm:col-span-2">
-                                            <label class="block text-xs font-bold text-slate-700 mb-1">YouTube Channel</label>
-                                            <input type="text" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">YouTube Channel</label>
+                                            <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                                    name="unit_youtube" value="{{ old('unit_youtube', $setting->unit_youtube) }}" placeholder="youtube.com/@channel">
                                         </div>
                                     </div>
@@ -1098,7 +1100,7 @@
                     <div class="dynamic-item-card p-4 sm:p-5 program-item space-y-4" data-index="${newIndex}">
                         <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                             <div class="flex items-center gap-2.5">
-                                <span class="w-6 h-6 rounded-md bg-emerald-600 text-white font-black text-xs flex items-center justify-center font-mono item-number">${num}</span>
+                                <span class="w-6 h-6 rounded-md text-white font-black text-xs flex items-center justify-center font-mono item-number" style="background-color: {{ $themeColor1 }};">${num}</span>
                                 <h5 class="font-extrabold text-xs text-slate-800 item-title">Program Baru ${num}</h5>
                             </div>
                             <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 text-rose-600 hover:bg-rose-50 border border-rose-200 rounded-lg text-xs font-bold transition btn-remove-program cursor-pointer" title="Hapus Program">
@@ -1110,12 +1112,12 @@
                         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
                             <div class="sm:col-span-5">
                                 <label class="block text-[11px] font-bold text-slate-700 mb-1">Nama Program</label>
-                                <input type="text" class="w-full px-3 py-2 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                        name="program_items[${newIndex}][title]" placeholder="Contoh: Tahfidz Ceria">
                             </div>
                             <div class="sm:col-span-3">
                                 <label class="block text-[11px] font-bold text-slate-700 mb-1">Badge / Target</label>
-                                <input type="text" class="w-full px-3 py-2 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                        name="program_items[${newIndex}][badge]" placeholder="Contoh: Target: Juz 30">
                             </div>
                             <div class="sm:col-span-4">
@@ -1181,7 +1183,7 @@
                     <div class="dynamic-item-card p-4 sm:p-5 fasilitas-item space-y-4" data-index="${newIndex}">
                         <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                             <div class="flex items-center gap-2.5">
-                                <span class="w-6 h-6 rounded-md bg-emerald-600 text-white font-black text-xs flex items-center justify-center font-mono item-number">${num}</span>
+                                <span class="w-6 h-6 rounded-md text-white font-black text-xs flex items-center justify-center font-mono item-number" style="background-color: {{ $themeColor1 }};">${num}</span>
                                 <h5 class="font-extrabold text-xs text-slate-800 item-title">Fasilitas Baru ${num}</h5>
                             </div>
                             <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 text-rose-600 hover:bg-rose-50 border border-rose-200 rounded-lg text-xs font-bold transition btn-remove-fasilitas cursor-pointer" title="Hapus Fasilitas">
@@ -1193,12 +1195,12 @@
                         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
                             <div class="sm:col-span-3">
                                 <label class="block text-[11px] font-bold text-slate-700 mb-1">Tag Stiker Atas</label>
-                                <input type="text" class="w-full px-3 py-2 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                        name="fasilitas_items[${newIndex}][tag]" placeholder="Contoh: LAB KOMPUTER">
                             </div>
                             <div class="sm:col-span-5">
                                 <label class="block text-[11px] font-bold text-slate-700 mb-1">Nama Fasilitas</label>
-                                <input type="text" class="w-full px-3 py-2 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                        name="fasilitas_items[${newIndex}][name]" placeholder="Contoh: Laboratorium Digital">
                             </div>
                             <div class="sm:col-span-4">
@@ -1248,7 +1250,7 @@
                     <div class="dynamic-item-card p-4 sm:p-5 testimoni-item space-y-4" data-index="${newIndex}">
                         <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                             <div class="flex items-center gap-2.5">
-                                <span class="w-6 h-6 rounded-md bg-emerald-600 text-white font-black text-xs flex items-center justify-center font-mono item-number">${num}</span>
+                                <span class="w-6 h-6 rounded-md text-white font-black text-xs flex items-center justify-center font-mono item-number" style="background-color: {{ $themeColor1 }};">${num}</span>
                                 <h5 class="font-extrabold text-xs text-slate-800 item-title">Testimoni Baru ${num}</h5>
                             </div>
                             <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 text-rose-600 hover:bg-rose-50 border border-rose-200 rounded-lg text-xs font-bold transition btn-remove-testimoni cursor-pointer" title="Hapus Testimoni">
@@ -1260,12 +1262,12 @@
                         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
                             <div class="sm:col-span-4">
                                 <label class="block text-[11px] font-bold text-slate-700 mb-1">Nama Orang Tua / Wali</label>
-                                <input type="text" class="w-full px-3 py-2 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                        name="testimoni_items[${newIndex}][nama]" placeholder="Contoh: Ibu Zahra">
                             </div>
                             <div class="sm:col-span-4">
                                 <label class="block text-[11px] font-bold text-slate-700 mb-1">Status / Keterangan</label>
-                                <input type="text" class="w-full px-3 py-2 bg-slate-50/70 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
+                                <input type="text" class="w-full h-[36px] px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition" 
                                        name="testimoni_items[${newIndex}][role]" placeholder="Contoh: Wali Santri">
                             </div>
                             <div class="sm:col-span-4">

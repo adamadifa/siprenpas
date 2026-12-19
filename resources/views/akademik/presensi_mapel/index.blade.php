@@ -2,310 +2,334 @@
 @section('titlepage', 'Presensi Mata Pelajaran')
 
 @section('content')
-<div class="space-y-5">
+    @php
+        $themeColor1 = $general_setting->theme_color_1 ?? '#064e3b';
+        $totalPresensi = $presensi->total();
+        $adaMateri = $presensi->filter(fn($p) => !empty($p->materi))->count();
+        $tanpaMateri = $presensi->count() - $adaMateri;
+        $taLabel = $semuaTa->firstWhere('kode_ta', $selectedKodeTa)->tahun_ajaran ?? '-';
+        $hasFilter = request('kode_unit') || request('kode_kelas') || request('tanggal') || (request('kode_ta') && request('kode_ta') != ($semuaTa->firstWhere('status', 1)->kode_ta ?? ''));
+    @endphp
 
-    <!-- ================= 1. PAGE HEADER (NO CARD) WITH RIGHT BREADCRUMB ================= -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1">
-        <!-- Title & Subtitle -->
-        <div>
-            <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
-                <i class="ti ti-checklist text-emerald-600 text-2xl"></i>
-                <span>Presensi Mata Pelajaran</span>
-            </h1>
-            <p class="text-xs text-slate-500 mt-1">
-                Monitoring, rekapitulasi, dan pencatatan presensi siswa per mata pelajaran & jadwal kelas
-            </p>
-        </div>
+    <div class="w-full space-y-3.5" x-data="{ viewMode: localStorage.getItem('presensi_mapel_view_mode') || 'card' }"
+        x-init="$watch('viewMode', val => localStorage.setItem('presensi_mapel_view_mode', val))">
 
-        <!-- Right Side: Breadcrumb & Actions -->
-        <div class="flex flex-col md:items-end gap-2.5">
-            <!-- Breadcrumb Navigation -->
-            <nav class="flex items-center text-xs text-slate-400 font-medium">
-                <a href="{{ route('dashboard.index') }}" class="hover:text-slate-700 transition flex items-center gap-1">
-                    <i class="ti ti-home text-sm"></i>
-                    <span>Dashboard</span>
-                </a>
-                <span class="mx-2 text-slate-300">/</span>
-                <span class="text-slate-500 flex items-center gap-1">
-                    <i class="ti ti-school text-sm"></i>
-                    <span>Akademik</span>
-                </span>
-                <span class="mx-2 text-slate-300">/</span>
-                <span class="font-bold text-slate-800">Presensi Mapel</span>
-            </nav>
+        {{-- 1. Header & Actions --}}
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+                <h1 class="text-lg font-extrabold text-slate-800 tracking-tight leading-none">Presensi Mata Pelajaran</h1>
+                <p class="text-[11px] font-medium text-slate-400 mt-1">
+                    Monitoring, rekapitulasi, &amp; pencatatan presensi siswa per mata pelajaran (TA <strong class="text-slate-600">{{ $taLabel }}</strong>).
+                </p>
+            </div>
 
-            <!-- Action Buttons -->
-            <div class="flex flex-wrap items-center gap-2">
-                <button type="button" id="btnInputPresensi" class="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs shadow-xs transition-all duration-200 active:scale-95 cursor-pointer">
-                    <i class="ti ti-plus text-base"></i>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="btnInputPresensi"
+                    class="h-[34px] px-3.5 rounded-lg text-white text-xs font-bold shadow-sm hover:opacity-90 transition-all inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+                    style="background-color: {{ $themeColor1 }};">
+                    <i class="ti ti-plus text-sm"></i>
                     <span>Input Presensi</span>
                 </button>
             </div>
         </div>
-    </div>
 
-    <!-- ================= 2. FILTER & SEARCH TOOLBAR ================= -->
-    <form action="{{ route('presensi-mapel.index') }}" method="GET" class="w-full">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3 w-full">
-            <!-- Tahun Ajaran Filter -->
-            <div class="relative">
-                <i class="ti ti-calendar-event absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none"></i>
-                <select name="kode_ta" id="filter_kode_ta" class="w-full pl-9 pr-8 py-2.5 text-sm bg-white border border-slate-300/90 rounded-lg text-slate-700 font-medium shadow-xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
-                    @foreach ($semuaTa as $ta)
-                        <option value="{{ $ta->kode_ta }}" {{ $selectedKodeTa == $ta->kode_ta ? 'selected' : '' }}>
-                            {{ $ta->tahun_ajaran }} {{ $ta->status == 1 ? '(Aktif)' : '' }}
-                        </option>
-                    @endforeach
-                </select>
-            </div>
-
-            <!-- Unit Filter (If Super Admin / Multi-Unit) -->
-            @if ((auth()->user()->kode_unit == 'U06' || auth()->user()->hasRole('super admin')) && !auth()->user()->hasRole('guru'))
-                <div class="relative">
-                    <i class="ti ti-building absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none"></i>
-                    <select name="kode_unit" id="filter_kode_unit" class="w-full pl-9 pr-8 py-2.5 text-sm bg-white border border-slate-300/90 rounded-lg text-slate-700 font-medium shadow-xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
-                        <option value="">Semua Unit</option>
-                        @foreach ($units as $unit)
-                            <option value="{{ $unit->kode_unit }}" {{ request('kode_unit') == $unit->kode_unit ? 'selected' : '' }}>
-                                {{ $unit->nama_unit }}
-                            </option>
-                        @endforeach
-                    </select>
+        {{-- 2. Statistic Strip --}}
+        <div class="rounded-xl shadow-sm overflow-hidden text-white" style="background-color: {{ $themeColor1 }};">
+            <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/15">
+                <div class="p-3 sm:px-4 flex items-center justify-between gap-2">
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-white/75">Total Pertemuan</p>
+                        <p class="text-lg font-extrabold leading-tight mt-0.5">{{ number_format($totalPresensi, 0, ',', '.') }}</p>
+                    </div>
+                    <div class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                        <i class="ti ti-checklist text-base text-white"></i>
+                    </div>
                 </div>
-            @endif
-
-            <!-- Kelas Filter -->
-            <div class="relative">
-                <i class="ti ti-door-enter absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none"></i>
-                <select name="kode_kelas" id="filter_kode_kelas" class="w-full pl-9 pr-8 py-2.5 text-sm bg-white border border-slate-300/90 rounded-lg text-slate-700 font-medium shadow-xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
-                    <option value="">Semua Kelas</option>
-                    @foreach ($kelas as $k)
-                        <option value="{{ $k->kode_kelas }}" {{ request('kode_kelas') == $k->kode_kelas ? 'selected' : '' }}>
-                            {{ $k->nama_kelas }} ({{ $k->unit->nama_unit ?? '-' }})
-                        </option>
-                    @endforeach
-                </select>
-            </div>
-
-            <!-- Tanggal Filter -->
-            <div class="relative">
-                <i class="ti ti-calendar absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none"></i>
-                <input type="text" 
-                       name="tanggal" 
-                       id="filter_tanggal"
-                       value="{{ request('tanggal') }}" 
-                       placeholder="Pilih Tanggal..." 
-                       class="w-full pl-9 pr-3.5 py-2.5 text-sm bg-white border border-slate-300/90 rounded-lg text-slate-700 font-medium shadow-xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition flatpickr-date">
-            </div>
-
-            <!-- Filter Buttons -->
-            <div class="flex items-center gap-2">
-                <button type="submit" class="flex-1 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-lg shadow-xs transition inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
-                    <i class="ti ti-search text-base"></i>
-                    <span>Cari Data</span>
-                </button>
-
-                @if(request('kode_unit') || request('kode_kelas') || request('tanggal') || (request('kode_ta') && request('kode_ta') != ($semuaTa->firstWhere('status', 1)->kode_ta ?? '')))
-                    <a href="{{ route('presensi-mapel.index') }}" class="py-2.5 px-3 bg-white hover:bg-slate-100 text-slate-600 border border-slate-300/90 rounded-lg font-semibold text-sm transition inline-flex items-center justify-center shrink-0 shadow-xs" title="Reset Filter">
-                        <i class="ti ti-refresh text-base"></i>
-                    </a>
-                @endif
-            </div>
-        </div>
-    </form>
-
-    <!-- ================= 3. DATA TABLE (SEAMLESS SOLID GREEN HEADER) ================= -->
-    <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-        
-        <!-- Seamless Solid Green Card Header -->
-        <div class="px-5 pt-4 pb-2.5 bg-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white border-0">
-            <div class="flex items-center gap-2.5">
-                <div class="w-7 h-7 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/20 shadow-2xs">
-                    <i class="ti ti-checklist"></i>
+                <div class="p-3 sm:px-4 flex items-center justify-between gap-2">
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-white/75">Dengan Materi</p>
+                        <p class="text-lg font-extrabold leading-tight mt-0.5">{{ number_format($adaMateri, 0, ',', '.') }}</p>
+                    </div>
+                    <div class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                        <i class="ti ti-notes text-base text-white"></i>
+                    </div>
                 </div>
-                <h3 class="text-sm font-extrabold text-white tracking-tight">Daftar Presensi Mata Pelajaran</h3>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white border border-white/30 shadow-2xs backdrop-blur-xs">
-                    {{ $presensi->total() }} data
-                </span>
-            </div>
-            <div class="text-xs text-emerald-100 font-medium">
-                Tahun Ajaran: <span class="font-bold text-white">{{ $semuaTa->firstWhere('kode_ta', $selectedKodeTa)->tahun_ajaran ?? '-' }}</span>
+                <div class="p-3 sm:px-4 flex items-center justify-between gap-2">
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-white/75">Tanpa Materi</p>
+                        <p class="text-lg font-extrabold leading-tight mt-0.5">{{ number_format($tanpaMateri, 0, ',', '.') }}</p>
+                    </div>
+                    <div class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                        <i class="ti ti-notes-off text-base text-white"></i>
+                    </div>
+                </div>
+                <div class="p-3 sm:px-4 flex items-center justify-between gap-2">
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-white/75">Tahun Ajaran</p>
+                        <p class="text-base font-extrabold leading-tight mt-0.5">{{ $taLabel }}</p>
+                    </div>
+                    <div class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                        <i class="ti ti-calendar-event text-base text-white"></i>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <!-- Responsive Table Container -->
-        <div class="overflow-x-auto bg-emerald-900">
-            <table class="w-full min-w-[1050px] text-left text-xs sm:text-sm border-0 border-collapse">
-                <!-- Matching Solid Green Table Header -->
-                <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-t-0 border-b border-emerald-950/80">
-                    <tr class="border-0 border-t-0">
-                        <th class="py-2.5 px-3.5 w-14 text-center text-emerald-100 border-0 border-t-0 whitespace-nowrap">No</th>
-                        <th class="py-2.5 px-3.5 w-52 text-emerald-100 border-0 border-t-0 whitespace-nowrap">Tanggal & Waktu</th>
-                        <th class="py-2.5 px-3.5 min-w-[220px] text-emerald-100 border-0 border-t-0">Mata Pelajaran</th>
-                        <th class="py-2.5 px-3.5 text-center w-36 text-emerald-100 border-0 border-t-0 whitespace-nowrap">Kelas & Unit</th>
-                        <th class="py-2.5 px-3.5 min-w-[200px] text-emerald-100 border-0 border-t-0">Guru Pengampu</th>
-                        <th class="py-2.5 px-3.5 min-w-[240px] text-emerald-100 border-0 border-t-0">Materi / Pembahasan</th>
-                        <th class="py-2.5 px-3.5 text-center w-28 text-emerald-100 border-0 border-t-0 whitespace-nowrap">Aksi</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100 text-slate-700 font-medium bg-white">
-                    @forelse ($presensi as $p)
-                        <tr class="hover:bg-slate-50/80 transition-colors group">
-                            <!-- No Index -->
-                            <td class="py-2.5 px-3.5 text-center text-slate-400 font-bold text-xs whitespace-nowrap">
-                                <span class="w-6 h-6 rounded-md bg-slate-100 group-hover:bg-emerald-50 group-hover:text-emerald-700 group-hover:border group-hover:border-emerald-200 inline-flex items-center justify-center font-bold text-slate-600 transition text-[11px]">
-                                    {{ $loop->iteration + ($presensi->currentPage() - 1) * $presensi->perPage() }}
-                                </span>
-                            </td>
+        {{-- 3. Filter Toolbar & View Switcher --}}
+        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm p-2.5">
+            <form action="{{ route('presensi-mapel.index') }}" method="GET" class="flex flex-col xl:flex-row items-stretch xl:items-center gap-2">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 flex-1 min-w-0">
+                    <div class="relative">
+                        <select name="kode_ta" id="filter_kode_ta"
+                            class="w-full h-[34px] pl-2.5 pr-7 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 bg-white appearance-none focus:outline-none focus:border-emerald-500 transition-colors cursor-pointer">
+                            @foreach ($semuaTa as $ta)
+                                <option value="{{ $ta->kode_ta }}" {{ $selectedKodeTa == $ta->kode_ta ? 'selected' : '' }}>
+                                    {{ $ta->tahun_ajaran }} {{ $ta->status == 1 ? '(Aktif)' : '' }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <i class="ti ti-chevron-down text-slate-400 text-xs absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    </div>
 
-                            <!-- Tanggal & Waktu -->
-                            <td class="py-2.5 px-3.5 whitespace-nowrap">
-                                <div class="flex items-center gap-2">
-                                    <div class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/80 flex items-center justify-center text-xs shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition shadow-2xs">
-                                        <i class="ti ti-calendar-time text-sm"></i>
-                                    </div>
-                                    <div>
-                                        <span class="font-black text-slate-900 text-xs block">
-                                            {{ \Carbon\Carbon::parse($p->tanggal)->translatedFormat('l, d M Y') }}
-                                        </span>
-                                        <span class="text-[11px] font-mono font-bold text-emerald-700 block mt-0.5">
-                                            <i class="ti ti-clock text-[10px] mr-0.5"></i>{{ substr($p->jam_mulai, 0, 5) }} - {{ substr($p->jam_selesai, 0, 5) }}
-                                        </span>
-                                    </div>
-                                </div>
-                            </td>
+                    @if ((auth()->user()->kode_unit == 'U06' || auth()->user()->hasRole('super admin')) && !auth()->user()->hasRole('guru'))
+                        <div class="relative">
+                            <select name="kode_unit" id="filter_kode_unit"
+                                class="w-full h-[34px] pl-2.5 pr-7 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 bg-white appearance-none focus:outline-none focus:border-emerald-500 transition-colors cursor-pointer">
+                                <option value="">Semua Unit</option>
+                                @foreach ($units as $unit)
+                                    <option value="{{ $unit->kode_unit }}" {{ request('kode_unit') == $unit->kode_unit ? 'selected' : '' }}>
+                                        {{ $unit->nama_unit }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            <i class="ti ti-chevron-down text-slate-400 text-xs absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        </div>
+                    @endif
 
-                            <!-- Mata Pelajaran -->
-                            <td class="py-2.5 px-3.5">
-                                <div class="flex items-center gap-2">
-                                    <div class="w-6.5 h-6.5 rounded-md bg-slate-100 text-slate-600 flex items-center justify-center text-xs shrink-0">
-                                        <i class="ti ti-book text-emerald-600"></i>
-                                    </div>
-                                    <div>
-                                        <span class="font-bold text-slate-900 group-hover:text-emerald-800 transition text-xs sm:text-sm block">
-                                            {{ $p->mata_pelajaran->nama_matpel ?? '-' }}
-                                        </span>
-                                        @if(!empty($p->mata_pelajaran->kelompok))
-                                            <span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200 inline-block mt-0.5">
-                                                Kelompok {{ $p->mata_pelajaran->kelompok }}
-                                            </span>
-                                        @endif
-                                    </div>
-                                </div>
-                            </td>
+                    <div class="relative">
+                        <select name="kode_kelas" id="filter_kode_kelas"
+                            class="w-full h-[34px] pl-2.5 pr-7 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 bg-white appearance-none focus:outline-none focus:border-emerald-500 transition-colors cursor-pointer">
+                            <option value="">Semua Kelas</option>
+                            @foreach ($kelas as $k)
+                                <option value="{{ $k->kode_kelas }}" {{ request('kode_kelas') == $k->kode_kelas ? 'selected' : '' }}>
+                                    {{ $k->nama_kelas }} ({{ $k->unit->nama_unit ?? '-' }})
+                                </option>
+                            @endforeach
+                        </select>
+                        <i class="ti ti-chevron-down text-slate-400 text-xs absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    </div>
 
-                            <!-- Kelas & Unit -->
-                            <td class="py-2.5 px-3.5 text-center whitespace-nowrap">
-                                <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/80 shadow-2xs block mb-1">
-                                    Kelas {{ $p->kelas->nama_kelas ?? '-' }}
-                                </span>
-                                <span class="text-[10px] font-semibold text-slate-500 block">
-                                    {{ $p->unit->nama_unit ?? '-' }}
-                                </span>
-                            </td>
+                    <div class="relative">
+                        <i class="ti ti-calendar text-slate-400 text-sm absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input type="text" name="tanggal" id="filter_tanggal" value="{{ request('tanggal') }}" placeholder="Pilih Tanggal..."
+                            class="w-full h-[34px] pl-8 pr-3 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 focus:outline-none focus:border-emerald-500 transition-colors flatpickr-date cursor-pointer">
+                    </div>
+                </div>
 
-                            <!-- Guru Pengampu -->
-                            <td class="py-2.5 px-3.5">
-                                <div class="flex items-center gap-2">
-                                    <div class="w-6.5 h-6.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center text-xs shrink-0">
-                                        <i class="ti ti-user"></i>
-                                    </div>
-                                    <div>
-                                        <span class="font-bold text-slate-800 text-xs block">
-                                            {{ $p->guru->karyawan->nama_lengkap ?? ($p->guru->nama_guru ?? '-') }}
-                                        </span>
-                                        @if(!empty($p->guru->karyawan->npp))
-                                            <span class="text-[10px] text-slate-400 font-mono">NPP: {{ $p->guru->karyawan->npp }}</span>
-                                        @endif
-                                    </div>
-                                </div>
-                            </td>
+                <div class="flex items-center justify-between xl:justify-end gap-2 shrink-0">
+                    <div class="flex items-center gap-1.5">
+                        <button type="submit"
+                            class="h-[34px] px-3.5 rounded-lg text-white text-xs font-bold hover:opacity-90 transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                            style="background-color: {{ $themeColor1 }};">
+                            <i class="ti ti-search text-xs"></i>
+                            <span>Cari</span>
+                        </button>
+                        @if($hasFilter)
+                            <a href="{{ route('presensi-mapel.index') }}" title="Reset semua filter"
+                                class="h-[34px] w-[34px] rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 inline-flex items-center justify-center transition-colors">
+                                <i class="ti ti-refresh text-xs"></i>
+                            </a>
+                        @endif
+                    </div>
 
-                            <!-- Materi / Pembahasan -->
-                            <td class="py-2.5 px-3.5">
-                                @if(!empty($p->materi))
-                                    <div class="space-y-1">
-                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                            <i class="ti ti-check text-[10px]"></i> Ada Materi
-                                        </span>
-                                        <p class="text-xs text-slate-600 line-clamp-2 max-w-xs font-normal">
-                                            {{ $p->materi }}
-                                        </p>
-                                    </div>
-                                @else
-                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200">
-                                        <i class="ti ti-minus text-[10px]"></i> Tanpa Materi
+                    {{-- View Mode Switcher --}}
+                    <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200/80 h-[34px]">
+                        <button type="button" @click="viewMode = 'card'"
+                            :class="viewMode === 'card' ? 'bg-white text-slate-800 shadow-xs' : 'text-slate-500 hover:text-slate-700'"
+                            class="h-[28px] px-2.5 rounded-md text-[11px] font-bold transition-all inline-flex items-center gap-1 cursor-pointer">
+                            <i class="ti ti-layout-grid text-xs"></i>
+                            <span class="hidden sm:inline">Kartu</span>
+                        </button>
+                        <button type="button" @click="viewMode = 'table'"
+                            :class="viewMode === 'table' ? 'bg-white text-slate-800 shadow-xs' : 'text-slate-500 hover:text-slate-700'"
+                            class="h-[28px] px-2.5 rounded-md text-[11px] font-bold transition-all inline-flex items-center gap-1 cursor-pointer">
+                            <i class="ti ti-table text-xs"></i>
+                            <span class="hidden sm:inline">Tabel</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        {{-- 4A. Card View (Compact Full-Width List) --}}
+        <div x-show="viewMode === 'card'" x-cloak class="space-y-2">
+            @forelse ($presensi as $p)
+                <div class="bg-white rounded-xl border border-slate-200/80 shadow-xs hover:border-emerald-300/80 hover:shadow-sm transition-all p-3">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+                        <div class="flex items-center gap-3 min-w-0 flex-1">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/70 flex items-center justify-center shrink-0">
+                                <i class="ti ti-checklist text-lg" style="color: {{ $themeColor1 }};"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <h3 class="text-[13px] font-bold text-slate-800 truncate">{{ $p->mata_pelajaran->nama_matpel ?? '-' }}</h3>
+                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/70">
+                                        Kelas {{ $p->kelas->nama_kelas ?? '-' }}
                                     </span>
+                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200/80">
+                                        {{ $p->unit->nama_unit ?? '-' }}
+                                    </span>
+                                </div>
+                                <div class="flex items-center gap-2 text-[11px] text-slate-500 mt-0.5 flex-wrap">
+                                    <span class="font-semibold text-slate-700">{{ \Carbon\Carbon::parse($p->tanggal)->translatedFormat('l, d M Y') }}</span>
+                                    <span class="font-mono font-semibold text-emerald-700">{{ substr($p->jam_mulai, 0, 5) }} - {{ substr($p->jam_selesai, 0, 5) }}</span>
+                                    <span class="text-slate-300">&bull;</span>
+                                    <span>Guru: <strong class="text-slate-700">{{ $p->guru->karyawan->nama_lengkap ?? ($p->guru->nama_guru ?? '-') }}</strong></span>
+                                </div>
+                                @if(!empty($p->materi))
+                                    <p class="text-[11px] text-slate-500 mt-1 line-clamp-1"><strong class="text-slate-600">Materi:</strong> {{ $p->materi }}</p>
                                 @endif
-                            </td>
+                            </div>
+                        </div>
 
-                            <!-- Aksi -->
-                            <td class="py-2.5 px-3.5 text-center whitespace-nowrap">
-                                <div class="flex items-center justify-center gap-1.5">
-                                    <!-- Edit Presensi -->
-                                    <a href="{{ route('presensi-mapel.edit', Crypt::encrypt($p->id)) }}" 
-                                       class="w-7 h-7 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200/80 flex items-center justify-center transition active:scale-95 shadow-2xs"
-                                       title="Edit Presensi">
-                                        <i class="ti ti-edit text-xs"></i>
-                                    </a>
+                        <div class="flex items-center justify-end gap-1.5 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 lg:pl-3 lg:border-l border-slate-100">
+                            <a href="{{ route('presensi-mapel.edit', Crypt::encrypt($p->id)) }}"
+                                class="h-7 px-2.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200/70 text-[11px] font-bold inline-flex items-center gap-1 transition-colors">
+                                <i class="ti ti-edit text-xs"></i>
+                                <span>Edit</span>
+                            </a>
+                            <form method="POST" action="{{ route('presensi-mapel.delete', Crypt::encrypt($p->id)) }}" class="inline">
+                                @csrf
+                                @method('DELETE')
+                                <button type="button"
+                                    class="btn-delete-presensi h-7 px-2.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/70 text-[11px] font-bold inline-flex items-center gap-1 transition-colors cursor-pointer"
+                                    data-mapel="{{ $p->mata_pelajaran->nama_matpel ?? 'Mata Pelajaran' }}"
+                                    data-kelas="{{ $p->kelas->nama_kelas ?? '' }}"
+                                    data-tanggal="{{ \Carbon\Carbon::parse($p->tanggal)->translatedFormat('l, d M Y') }}">
+                                    <i class="ti ti-trash text-xs"></i>
+                                    <span>Hapus</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <div class="bg-white rounded-xl border border-slate-200/80 p-8 text-center">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-2.5">
+                        <i class="ti ti-calendar-off text-2xl"></i>
+                    </div>
+                    <h3 class="text-sm font-bold text-slate-700">Belum Ada Data Presensi Pembelajaran</h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Silakan lakukan pencatatan presensi siswa dengan menekan tombol Input Presensi.</p>
+                </div>
+            @endforelse
+        </div>
 
-                                    <!-- Delete Presensi -->
-                                    <form method="POST" action="{{ route('presensi-mapel.delete', Crypt::encrypt($p->id)) }}" class="inline-block">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="button" 
-                                                class="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80 flex items-center justify-center transition active:scale-95 btn-delete-presensi cursor-pointer shadow-2xs"
+        {{-- 4B. Table View --}}
+        <div x-show="viewMode === 'table'" x-cloak class="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="text-white" style="background-color: {{ $themeColor1 }};">
+                            <th colspan="7" class="px-3.5 py-2 border-b border-white/15">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <i class="ti ti-checklist text-sm text-white/90"></i>
+                                        <span class="text-xs font-extrabold tracking-wide">Daftar Presensi Mata Pelajaran</span>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-bold">{{ $totalPresensi }} Data</span>
+                                </div>
+                            </th>
+                        </tr>
+                        <tr class="text-white/90 text-[10px] font-bold uppercase tracking-wider" style="background-color: {{ $themeColor1 }};">
+                            <th class="py-1.5 px-3 w-12 text-center">No</th>
+                            <th class="py-1.5 px-3 w-44">Tanggal &amp; Waktu</th>
+                            <th class="py-1.5 px-3">Mata Pelajaran</th>
+                            <th class="py-1.5 px-3 w-36">Kelas &amp; Unit</th>
+                            <th class="py-1.5 px-3">Guru Pengampu</th>
+                            <th class="py-1.5 px-3">Materi</th>
+                            <th class="py-1.5 px-3 w-24 text-center">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-xs">
+                        @forelse ($presensi as $p)
+                            <tr class="hover:bg-slate-50/80 transition-colors">
+                                <td class="py-1.5 px-3 text-center font-semibold text-slate-400">
+                                    {{ $loop->iteration + ($presensi->currentPage() - 1) * $presensi->perPage() }}
+                                </td>
+                                <td class="py-1.5 px-3">
+                                    <div class="font-bold text-slate-800">{{ \Carbon\Carbon::parse($p->tanggal)->translatedFormat('l, d M Y') }}</div>
+                                    <div class="text-[11px] font-mono font-semibold text-emerald-700">{{ substr($p->jam_mulai, 0, 5) }} - {{ substr($p->jam_selesai, 0, 5) }}</div>
+                                </td>
+                                <td class="py-1.5 px-3">
+                                    <div class="font-bold text-slate-800">{{ $p->mata_pelajaran->nama_matpel ?? '-' }}</div>
+                                    @if(!empty($p->mata_pelajaran->kelompok))
+                                        <span class="text-[10px] text-slate-500">Kelompok {{ $p->mata_pelajaran->kelompok }}</span>
+                                    @endif
+                                </td>
+                                <td class="py-1.5 px-3">
+                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/70 inline-block">
+                                        Kelas {{ $p->kelas->nama_kelas ?? '-' }}
+                                    </span>
+                                    <div class="text-[10px] text-slate-500 mt-0.5">{{ $p->unit->nama_unit ?? '-' }}</div>
+                                </td>
+                                <td class="py-1.5 px-3">
+                                    <div class="font-semibold text-slate-700">{{ $p->guru->karyawan->nama_lengkap ?? ($p->guru->nama_guru ?? '-') }}</div>
+                                    @if(!empty($p->guru->karyawan->npp))
+                                        <div class="text-[10px] font-mono text-slate-400">NPP: {{ $p->guru->karyawan->npp }}</div>
+                                    @endif
+                                </td>
+                                <td class="py-1.5 px-3 max-w-xs">
+                                    @if(!empty($p->materi))
+                                        <p class="text-slate-600 line-clamp-2">{{ $p->materi }}</p>
+                                    @else
+                                        <span class="text-[10px] text-slate-400 italic">Tanpa materi</span>
+                                    @endif
+                                </td>
+                                <td class="py-1.5 px-3">
+                                    <div class="flex items-center justify-center gap-1">
+                                        <a href="{{ route('presensi-mapel.edit', Crypt::encrypt($p->id)) }}" title="Edit Presensi"
+                                            class="w-6 h-6 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-600 border border-amber-200/70 inline-flex items-center justify-center transition-colors">
+                                            <i class="ti ti-edit text-xs"></i>
+                                        </a>
+                                        <form method="POST" action="{{ route('presensi-mapel.delete', Crypt::encrypt($p->id)) }}" class="inline">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="button" title="Hapus Presensi"
+                                                class="btn-delete-presensi w-6 h-6 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/70 inline-flex items-center justify-center transition-colors cursor-pointer"
                                                 data-mapel="{{ $p->mata_pelajaran->nama_matpel ?? 'Mata Pelajaran' }}"
                                                 data-kelas="{{ $p->kelas->nama_kelas ?? '' }}"
-                                                data-tanggal="{{ \Carbon\Carbon::parse($p->tanggal)->translatedFormat('l, d M Y') }}"
-                                                title="Hapus Presensi">
-                                            <i class="ti ti-trash text-xs"></i>
-                                        </button>
-                                    </form>
-                                </div>
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="7" class="p-12 text-center text-slate-400">
-                                <div class="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center mx-auto mb-3 text-slate-400 text-2xl">
-                                    <i class="ti ti-calendar-off"></i>
-                                </div>
-                                <h4 class="text-sm font-bold text-slate-800">Belum Ada Data Presensi Pembelajaran</h4>
-                                <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
-                                    Silakan lakukan pencatatan presensi siswa dengan menekan tombol Input Presensi di atas.
-                                </p>
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
+                                                data-tanggal="{{ \Carbon\Carbon::parse($p->tanggal)->translatedFormat('l, d M Y') }}">
+                                                <i class="ti ti-trash text-xs"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="7" class="py-8 text-center text-slate-400">
+                                    <i class="ti ti-calendar-off text-2xl block mb-1"></i>
+                                    <span class="text-xs font-medium">Belum ada data presensi pembelajaran.</span>
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
         </div>
 
-        <!-- Pagination Section -->
-        @if ($presensi->hasPages())
-            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-                <div>
-                    Menampilkan <span class="font-bold text-slate-700">{{ $presensi->firstItem() ?? 0 }}</span> sampai <span class="font-bold text-slate-700">{{ $presensi->lastItem() ?? 0 }}</span> dari <span class="font-bold text-slate-700">{{ $presensi->total() }}</span> data
-                </div>
-                <div>
-                    {{ $presensi->links() }}
-                </div>
-            </div>
-        @endif
+        {{-- Pagination --}}
+        <div class="pt-1">
+            {{ $presensi->links('vendor.pagination.custom-tailwind') }}
+        </div>
     </div>
 
-</div>
-
-<!-- ================= MODAL CONTAINER ================= -->
-<x-modal-form id="mdlInputPresensi" size="modal-lg" show="loadInputPresensi" title="" icon="ti ti-calendar-plus" />
-
+    <x-modal-form id="mdlInputPresensi" size="modal-lg" show="loadInputPresensi" title="" icon="ti ti-calendar-plus" />
 @endsection
 
 @push('myscript')
 <script>
     $(function() {
-        // Initialize Flatpickr for date filter
         if (typeof flatpickr === 'function') {
             $('#filter_tanggal').flatpickr({
                 dateFormat: "Y-m-d",
@@ -316,47 +340,35 @@
         }
 
         const loading = `
-            <div class="p-10 text-center bg-white">
-                <div class="w-9 h-9 border-3 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto mb-2.5"></div>
-                <div class="text-xs font-bold text-slate-700">Memuat Formulir Presensi...</div>
+            <div class="p-8 flex flex-col items-center justify-center text-center">
+                <div class="w-8 h-8 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin mb-2"></div>
+                <p class="text-xs font-semibold text-slate-500">Memuat formulir presensi...</p>
             </div>
         `;
 
-        // Modal Input Presensi Trigger
-        $("#btnInputPresensi").click(function(e) {
-            e.preventDefault();
-            e.stopPropagation();
+        $("#btnInputPresensi").click(function() {
             $('#mdlInputPresensi').modal("show");
             $("#mdlInputPresensi").find("#loadInputPresensi").html(loading);
             $("#mdlInputPresensi").find(".modal-title").text("Pilih Jadwal Presensi Siswa");
             $("#loadInputPresensi").load("{{ route('presensi-mapel.create') }}");
         });
 
-        // Dynamic Filter: Unit -> Kelas
         $("#filter_kode_unit, #filter_kode_ta").change(function() {
-            var kode_unit = $("#filter_kode_unit").val();
-            var kode_ta = $("#filter_kode_ta").val();
-
+            let kode_unit = $("#filter_kode_unit").val();
+            const kode_ta = $("#filter_kode_ta").val();
             if (!$("#filter_kode_unit").length) {
                 kode_unit = "{{ auth()->user()->kode_unit }}";
             }
-
             if (kode_unit) {
-                $("#filter_kode_kelas").html('<option value="">Memuat Kelas...</option>').prop('disabled', true);
+                $("#filter_kode_kelas").html('<option value="">Memuat...</option>').prop('disabled', true);
                 $.ajax({
                     url: "{{ route('jadwal-pelajaran.get-data-by-unit') }}",
                     type: "POST",
-                    data: {
-                        _token: "{{ csrf_token() }}",
-                        kode_unit: kode_unit,
-                        kode_ta: kode_ta
-                    },
+                    data: { _token: "{{ csrf_token() }}", kode_unit: kode_unit, kode_ta: kode_ta },
                     success: function(res) {
-                        var opt = '<option value="">Semua Kelas</option>';
+                        let opt = '<option value="">Semua Kelas</option>';
                         if (res.kelas && res.kelas.length > 0) {
-                            $.each(res.kelas, function(idx, item) {
-                                opt += `<option value="${item.kode_kelas}">${item.nama_kelas}</option>`;
-                            });
+                            $.each(res.kelas, function(idx, item) { opt += `<option value="${item.kode_kelas}">${item.nama_kelas}</option>`; });
                         }
                         $("#filter_kode_kelas").html(opt).prop('disabled', false);
                     },
@@ -367,51 +379,20 @@
             }
         });
 
-        // Delete Confirmation with SweetAlert2
         $(document).on('click', '.btn-delete-presensi', function(e) {
             e.preventDefault();
-            e.stopPropagation();
             const form = $(this).closest('form');
             const mapel = $(this).data('mapel') || 'Mata Pelajaran';
             const kelas = $(this).data('kelas') || '';
             const tanggal = $(this).data('tanggal') || '';
 
-            Swal.fire({
+            window.showDeleteConfirm({
                 title: 'Hapus Data Presensi?',
-                html: `
-                    <div class="text-xs sm:text-sm text-slate-600 mt-2 space-y-2 text-center">
-                        <p>Apakah Anda yakin ingin menghapus catatan presensi:</p>
-                        <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900">
-                            ${mapel} ${kelas ? `- Kelas ${kelas}` : ''}
-                            ${tanggal ? `<span class="text-xs text-slate-500 font-semibold block mt-0.5">${tanggal}</span>` : ''}
-                        </div>
-                        <p class="text-[11px] text-rose-500 font-semibold">Semua data kehadiran siswa pada pertemuan ini akan dihapus permanen.</p>
-                    </div>
-                `,
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#e11d48',
-                cancelButtonColor: '#64748b',
-                confirmButtonText: '<i class="ti ti-trash mr-1"></i> Ya, Hapus Data',
-                cancelButtonText: 'Batal',
-                reverseButtons: true,
-                customClass: {
-                    popup: 'rounded-2xl shadow-2xl p-5',
-                    title: 'text-base font-bold text-slate-900',
-                    confirmButton: 'px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl shadow-xs transition cursor-pointer',
-                    cancelButton: 'px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition cursor-pointer'
-                }
+                html: `Presensi <strong class="text-slate-800">${mapel}</strong>${kelas ? ` (Kelas ${kelas})` : ''}${tanggal ? ` tanggal ${tanggal}` : ''} akan dihapus permanen.`,
+                confirmText: 'Ya, Hapus'
             }).then((result) => {
                 if (result.isConfirmed) {
-                    Swal.fire({
-                        title: 'Menghapus Data...',
-                        text: 'Mohon tunggu sebentar',
-                        allowOutsideClick: false,
-                        allowEscapeKey: false,
-                        showConfirmButton: false,
-                        didOpen: () => { Swal.showLoading(); }
-                    });
-                    form.get(0).submit();
+                    form.submit();
                 }
             });
         });

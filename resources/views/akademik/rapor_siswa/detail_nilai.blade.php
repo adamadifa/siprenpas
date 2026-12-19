@@ -2,310 +2,227 @@
 @section('titlepage', 'Detail Penilaian Siswa')
 
 @section('content')
-<div class="space-y-5">
+    @php
+        $themeColor1 = $general_setting->theme_color_1 ?? '#064e3b';
+        $rencanaSumatif = $rencanaPenilaian->where('kategori_penilaian', 'SUMATIF');
+        $rencanaSas = $rencanaPenilaian->where('kategori_penilaian', 'SAS');
+    @endphp
 
-    <!-- ================= 1. PAGE HEADER (NO CARD) WITH RIGHT BREADCRUMB ================= -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1">
-        <!-- Title & Subtitle with Back Button -->
-        <div class="flex items-center gap-3">
-            <a href="{{ route('rapor-siswa.show', $jadwal->kode_kelas) }}" class="w-10 h-10 rounded-xl bg-white border border-slate-200/90 text-slate-700 hover:text-emerald-700 hover:bg-emerald-50 hover:border-emerald-200 flex items-center justify-center transition shrink-0 shadow-xs" title="Kembali">
-                <i class="ti ti-arrow-left text-lg"></i>
+    <div class="w-full space-y-3.5">
+        {{-- 1. Header --}}
+        <div>
+            <a href="{{ route('rapor-siswa.show', $jadwal->kode_kelas) }}" class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 hover:text-emerald-700 transition mb-1">
+                <i class="ti ti-arrow-left text-xs"></i>
+                <span>Kembali ke Detail Kelas</span>
             </a>
-            <div>
-                <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-                    <span>Detail Penilaian Siswa</span>
-                </h1>
-                <p class="text-xs text-slate-500 mt-0.5">
-                    Pemantauan rincian capaian nilai siswa (Read-Only)
-                </p>
-            </div>
+            <h1 class="text-lg font-extrabold text-slate-800 tracking-tight leading-none">Detail Penilaian Siswa</h1>
+            <p class="text-[11px] font-medium text-slate-400 mt-1">Pemantauan rincian capaian nilai siswa (Read-Only).</p>
         </div>
 
-        <!-- Right Side: Breadcrumb Navigation -->
-        <div class="flex flex-col md:items-end">
-            <nav class="flex items-center text-xs text-slate-400 font-medium">
-                <a href="{{ route('dashboard.index') }}" class="hover:text-slate-700 transition flex items-center gap-1">
-                    <i class="ti ti-home text-sm"></i>
-                    <span>Dashboard</span>
-                </a>
-                <span class="mx-2 text-slate-300">/</span>
-                <a href="{{ route('rapor-siswa.index') }}" class="hover:text-slate-700 transition flex items-center gap-1">
-                    <i class="ti ti-file-analytics text-sm"></i>
-                    <span>Rapor Siswa</span>
-                </a>
-                <span class="mx-2 text-slate-300">/</span>
-                <span class="font-bold text-slate-800">Rincian Nilai</span>
-            </nav>
-        </div>
-    </div>
-
-    <!-- ================= 2. INFO & BOBOT CARDS ================= -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
-        <!-- Info Mapel -->
-        <div class="lg:col-span-8 bg-white border border-slate-200/90 rounded-2xl p-4 shadow-xs flex items-center">
-            <div class="flex items-center gap-3.5 flex-wrap">
-                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center text-2xl shrink-0">
-                    <i class="ti ti-book-2"></i>
+        {{-- 2. Info & Bobot Strip --}}
+        <div class="rounded-xl shadow-sm overflow-hidden text-white" style="background-color: {{ $themeColor1 }};">
+            <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/15">
+                <div class="p-3 sm:px-4">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-white/75">Mata Pelajaran</p>
+                    <p class="text-xs font-extrabold leading-tight mt-0.5 truncate">{{ $jadwal->mapel->nama_matpel ?? '-' }}</p>
+                    <p class="text-[10px] text-white/75 mt-0.5">Kelas {{ $jadwal->kelas->nama_kelas ?? '-' }}</p>
                 </div>
-                <div>
-                    <h3 class="text-base sm:text-lg font-bold text-slate-900">{{ $jadwal->mapel->nama_matpel ?? '-' }}</h3>
-                    <div class="flex items-center gap-2 mt-1 flex-wrap">
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700">
-                            Kelas: {{ $jadwal->kelas->nama_kelas ?? '-' }}
-                        </span>
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200">
-                            Guru: {{ $jadwal->guru->nama_guru ?? '-' }}
-                        </span>
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                            Semester {{ (($activeSemester->semester ?? $jadwal->semester) == 1) ? '1 (Ganjil)' : '2 (Genap)' }}
-                        </span>
-                    </div>
+                <div class="p-3 sm:px-4">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-white/75">Guru Pengampu</p>
+                    <p class="text-xs font-extrabold leading-tight mt-0.5 truncate">{{ $jadwal->guru->nama_guru ?? '-' }}</p>
+                    <p class="text-[10px] text-white/75 mt-0.5">Semester {{ (($activeSemester->semester ?? $jadwal->semester) == 1) ? '1 (Ganjil)' : '2 (Genap)' }}</p>
+                </div>
+                <div class="p-3 sm:px-4">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-white/75">Bobot Sumatif</p>
+                    <p class="text-lg font-extrabold leading-tight mt-0.5">{{ $bobot->bobot_sumatif }}%</p>
+                </div>
+                <div class="p-3 sm:px-4">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-white/75">Bobot SAS</p>
+                    <p class="text-lg font-extrabold leading-tight mt-0.5">{{ $bobot->bobot_sas }}%</p>
                 </div>
             </div>
         </div>
 
-        <!-- Bobot Penilaian (Read-Only) -->
-        <div class="lg:col-span-4 bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden flex flex-col">
-            <div class="px-4 py-2 bg-emerald-600 text-white text-center text-xs font-bold uppercase tracking-wider">
-                Komposisi Bobot Nilai (100%)
+        {{-- 3. Tabbed Content --}}
+        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="px-3 pt-2.5 flex border-b border-white/15 gap-1.5 overflow-x-auto text-white" style="background-color: {{ $themeColor1 }};">
+                <button type="button" id="tabBtnRekap" class="tab-btn-detail px-4 py-2 text-xs font-bold bg-white text-slate-800 rounded-t-lg inline-flex items-center gap-1.5 transition cursor-pointer">
+                    <i class="ti ti-chart-bar text-sm"></i><span>Rekapitulasi Rapor</span>
+                </button>
+                <button type="button" id="tabBtnSumatif" class="tab-btn-detail px-4 py-2 text-xs font-semibold bg-white/15 text-white/90 hover:bg-white/25 rounded-t-lg inline-flex items-center gap-1.5 transition cursor-pointer">
+                    <i class="ti ti-notebook text-sm"></i><span>Rincian Sumatif</span>
+                </button>
+                <button type="button" id="tabBtnSas" class="tab-btn-detail px-4 py-2 text-xs font-semibold bg-white/15 text-white/90 hover:bg-white/25 rounded-t-lg inline-flex items-center gap-1.5 transition cursor-pointer">
+                    <i class="ti ti-file-certificate text-sm"></i><span>Rincian SAS</span>
+                </button>
             </div>
-            <div class="p-4 flex items-center justify-around text-center flex-1">
-                <div>
-                    <span class="text-xs text-slate-400 font-medium block mb-0.5">Bobot Sumatif</span>
-                    <span class="text-xl font-black text-emerald-600">{{ $bobot->bobot_sumatif }}%</span>
+
+            <div class="px-3.5 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white border-b border-white/15" style="background-color: {{ $themeColor1 }};">
+                <span class="text-[11px] font-medium text-white/80">Menampilkan nilai lengkap siswa untuk kelas dan semester aktif.</span>
+                <div class="relative w-full sm:w-56">
+                    <i class="ti ti-search text-slate-400 text-xs absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input type="text" id="searchInput" placeholder="Cari siswa atau NIS..."
+                        class="w-full h-[28px] pl-7 pr-2.5 rounded-lg bg-white text-slate-800 text-[11px] font-medium placeholder:text-slate-400 focus:outline-none">
                 </div>
-                <div class="h-8 border-r border-slate-200"></div>
-                <div>
-                    <span class="text-xs text-slate-400 font-medium block mb-0.5">Bobot SAS</span>
-                    <span class="text-xl font-black text-sky-600">{{ $bobot->bobot_sas }}%</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ================= 3. TABBED CONTENT CONTAINER ================= -->
-    <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-        <!-- Seamless Green Tab Navigation Bar -->
-        <div class="bg-emerald-900 px-4 pt-3 flex border-b border-emerald-600/70 gap-2 overflow-x-auto text-white">
-            <button type="button" id="tabBtnRekap" class="tab-btn-detail px-5 py-3 text-xs sm:text-sm font-bold bg-emerald-600 text-white rounded-t-xl flex items-center gap-2 transition cursor-pointer shadow-xs border-t border-x border-emerald-500/50">
-                <i class="ti ti-chart-bar text-base"></i>
-                <span>Rekapitulasi Rapor</span>
-            </button>
-
-            <button type="button" id="tabBtnSumatif" class="tab-btn-detail px-5 py-3 text-xs sm:text-sm font-semibold bg-emerald-800/40 text-emerald-100 hover:text-white hover:bg-emerald-600/50 rounded-t-xl flex items-center gap-2 transition cursor-pointer">
-                <i class="ti ti-notebook text-base"></i>
-                <span>Rincian Sumatif</span>
-            </button>
-
-            <button type="button" id="tabBtnSas" class="tab-btn-detail px-5 py-3 text-xs sm:text-sm font-semibold bg-emerald-800/40 text-emerald-100 hover:text-white hover:bg-emerald-600/50 rounded-t-xl flex items-center gap-2 transition cursor-pointer">
-                <i class="ti ti-file-certificate text-base"></i>
-                <span>Rincian SAS</span>
-            </button>
-        </div>
-
-        <!-- Toolbar & Search -->
-        <div class="px-5 py-3 bg-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
-            <div class="flex items-center gap-2 text-xs font-semibold text-emerald-100">
-                <i class="ti ti-info-circle text-base"></i>
-                <span>Menampilkan nilai lengkap siswa untuk kelas dan semester aktif.</span>
             </div>
 
-            <div class="relative w-full sm:w-64">
-                <i class="ti ti-search absolute left-3 top-1/2 -translate-y-1/2 text-emerald-200 text-sm pointer-events-none"></i>
-                <input type="text" id="searchInput" placeholder="Cari siswa atau NIS..." class="w-full pl-8 pr-3 py-1.5 text-xs bg-white/15 hover:bg-white/20 focus:bg-white text-white focus:text-slate-900 placeholder-emerald-100 focus:placeholder-slate-400 border border-white/20 rounded-lg outline-none transition">
-            </div>
-        </div>
-
-        <!-- ================= PANEL 1: REKAPITULASI RAPOR ================= -->
-        <div id="tabPanelRekap" class="tab-panel-detail block">
-            <div class="overflow-x-auto bg-emerald-900">
-                <table class="w-full text-left text-xs border-0 border-collapse" id="rekapTable">
-                    <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-b border-emerald-950/80">
-                        <tr>
-                            <th class="py-2 px-3 text-center w-12 text-white">NO</th>
-                            <th class="py-2 px-3 text-white w-28">NIS</th>
-                            <th class="py-2 px-3 text-white">NAMA LENGKAP SISWA</th>
-                            <th class="py-2 px-3 text-center text-white w-28">RATA SUMATIF</th>
-                            <th class="py-2 px-3 text-center text-white w-24">NILAI SAS</th>
-                            <th class="py-2 px-3 text-center text-white w-28">NILAI RAPOR</th>
-                            <th class="py-2 px-3 text-white">DESKRIPSI CAPAIAN</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100 bg-white text-slate-700 font-medium">
-                        @forelse ($students as $index => $student)
-                            <tr class="odd:bg-white even:bg-slate-50/40 hover:bg-emerald-50/50 transition-colors searchable-row">
-                                <td class="py-2 px-3 text-center text-slate-400 font-bold text-xs">{{ $index + 1 }}</td>
-                                <td class="py-2 px-3 font-mono font-bold text-slate-800 text-xs">{{ $student->nis ?? '-' }}</td>
-                                <td class="py-2 px-3 font-bold text-slate-900 text-xs sm:text-sm">{{ $student->nama_lengkap }}</td>
-                                <td class="py-2 px-3 text-center font-bold text-slate-800">{{ $student->rata_sumatif }}</td>
-                                <td class="py-2 px-3 text-center font-bold text-slate-800">{{ $student->nilai_sas }}</td>
-                                <td class="py-2 px-3 text-center">
-                                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-black shadow-2xs {{ $student->nilai_rapor >= 75 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/80' : 'bg-rose-50 text-rose-700 border border-rose-200/80' }}">
-                                        {{ $student->nilai_rapor }}
-                                    </span>
-                                </td>
-                                <td class="py-2 px-3 text-slate-500 text-[11px] leading-snug max-w-sm">
-                                    <span class="line-clamp-2">{{ strip_tags($student->capaian_kompetensi) }}</span>
-                                </td>
+            {{-- PANEL 1: REKAPITULASI --}}
+            <div id="tabPanelRekap" class="tab-panel-detail block">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse" id="rekapTable">
+                        <thead>
+                            <tr class="text-white/90 text-[10px] font-bold uppercase tracking-wider" style="background-color: {{ $themeColor1 }};">
+                                <th class="py-1.5 px-3 w-12 text-center">No</th>
+                                <th class="py-1.5 px-3 w-28">NIS</th>
+                                <th class="py-1.5 px-3">Nama Lengkap Siswa</th>
+                                <th class="py-1.5 px-3 w-24 text-center">Sumatif</th>
+                                <th class="py-1.5 px-3 w-24 text-center">SAS</th>
+                                <th class="py-1.5 px-3 w-28 text-center">Nilai Rapor</th>
+                                <th class="py-1.5 px-3">Deskripsi Capaian</th>
                             </tr>
-                        @empty
-                            <tr>
-                                <td colspan="7" class="text-center py-10 text-slate-400 text-xs">Belum ada data siswa untuk kelas ini.</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- ================= PANEL 2: RINCIAN SUMATIF ================= -->
-        <div id="tabPanelSumatif" class="tab-panel-detail hidden">
-            @php
-                $rencanaSumatif = $rencanaPenilaian->where('kategori_penilaian', 'SUMATIF');
-            @endphp
-            <div class="overflow-x-auto bg-emerald-900">
-                <table class="w-full text-left text-xs border-0 border-collapse" id="sumatifTable">
-                    <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-b border-emerald-950/80">
-                        <tr>
-                            <th class="py-2 px-3 text-center w-12 text-white">NO</th>
-                            <th class="py-2 px-3 text-white w-28">NIS</th>
-                            <th class="py-2 px-3 text-white">NAMA LENGKAP SISWA</th>
-                            @forelse ($rencanaSumatif as $rencana)
-                                <th class="py-1.5 px-3 text-center text-white min-w-20">
-                                    <span class="block font-bold text-[11px]">{{ $rencana->kode_penilaian }}</span>
-                                    <span class="text-[9px] text-emerald-200 font-normal leading-tight block">{{ $rencana->nama_penilaian }}</span>
-                                </th>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-xs">
+                            @forelse ($students as $index => $student)
+                                <tr class="hover:bg-slate-50/80 transition-colors searchable-row">
+                                    <td class="py-1.5 px-3 text-center font-semibold text-slate-400">{{ $index + 1 }}</td>
+                                    <td class="py-1.5 px-3">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200/80 font-mono text-[11px] font-bold">{{ $student->nis ?? '-' }}</span>
+                                    </td>
+                                    <td class="py-1.5 px-3 font-bold text-slate-800">{{ $student->nama_lengkap }}</td>
+                                    <td class="py-1.5 px-3 text-center font-mono font-bold text-slate-700">{{ $student->rata_sumatif }}</td>
+                                    <td class="py-1.5 px-3 text-center font-mono font-bold text-slate-700">{{ $student->nilai_sas }}</td>
+                                    <td class="py-1.5 px-3 text-center">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-md font-mono text-xs font-extrabold {{ $student->nilai_rapor >= 75 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70' : 'bg-rose-50 text-rose-700 border border-rose-200/70' }}">
+                                            {{ $student->nilai_rapor }}
+                                        </span>
+                                    </td>
+                                    <td class="py-1.5 px-3 text-[11px] text-slate-500 max-w-sm">
+                                        <span class="line-clamp-2">{{ strip_tags($student->capaian_kompetensi) }}</span>
+                                    </td>
+                                </tr>
                             @empty
-                                <th class="py-2 px-3 text-center text-white">RENCANA PENILAIAN</th>
+                                <tr><td colspan="7" class="py-8 text-center text-slate-400 text-xs">Belum ada data siswa.</td></tr>
                             @endforelse
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100 bg-white text-slate-700 font-medium">
-                        @forelse ($students as $index => $student)
-                            <tr class="odd:bg-white even:bg-slate-50/40 hover:bg-emerald-50/50 transition-colors searchable-row">
-                                <td class="py-2 px-3 text-center text-slate-400 font-bold text-xs">{{ $index + 1 }}</td>
-                                <td class="py-2 px-3 font-mono font-bold text-slate-800 text-xs">{{ $student->nis ?? '-' }}</td>
-                                <td class="py-2 px-3 font-bold text-slate-900 text-xs sm:text-sm">{{ $student->nama_lengkap }}</td>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            {{-- PANEL 2: RINCIAN SUMATIF --}}
+            <div id="tabPanelSumatif" class="tab-panel-detail hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse" id="sumatifTable">
+                        <thead>
+                            <tr class="text-white/90 text-[10px] font-bold uppercase tracking-wider" style="background-color: {{ $themeColor1 }};">
+                                <th class="py-1.5 px-3 w-12 text-center">No</th>
+                                <th class="py-1.5 px-3 w-28">NIS</th>
+                                <th class="py-1.5 px-3">Nama Lengkap Siswa</th>
                                 @forelse ($rencanaSumatif as $rencana)
-                                    @php
-                                        $score = $mappedGrades[$student->id_siswa][$rencana->id] ?? null;
-                                    @endphp
-                                    <td class="py-2 px-3 text-center font-bold text-xs">
-                                        @if($score !== null)
-                                            <span class="{{ $score < 75 ? 'text-rose-600 font-black' : 'text-emerald-700' }}">{{ number_format($score, 0) }}</span>
-                                        @else
-                                            <span class="text-slate-300">-</span>
-                                        @endif
-                                    </td>
+                                    <th class="py-1.5 px-2 text-center min-w-20">
+                                        <span class="block font-mono text-[11px]">{{ $rencana->kode_penilaian }}</span>
+                                        <span class="text-[9px] font-normal text-white/75 block truncate max-w-[90px]">{{ $rencana->nama_penilaian }}</span>
+                                    </th>
                                 @empty
-                                    <td class="py-2 px-3 text-center text-slate-400 text-xs italic">Belum ada rencana penilaian sumatif.</td>
+                                    <th class="py-1.5 px-3 text-center">Rencana Penilaian</th>
                                 @endforelse
                             </tr>
-                        @empty
-                            <tr>
-                                <td colspan="{{ 3 + max(1, $rencanaSumatif->count()) }}" class="text-center py-10 text-slate-400 text-xs">Belum ada data siswa.</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- ================= PANEL 3: RINCIAN SAS ================= -->
-        <div id="tabPanelSas" class="tab-panel-detail hidden">
-            @php
-                $rencanaSas = $rencanaPenilaian->where('kategori_penilaian', 'SAS');
-            @endphp
-            <div class="overflow-x-auto bg-emerald-900">
-                <table class="w-full text-left text-xs border-0 border-collapse" id="sasTable">
-                    <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-b border-emerald-950/80">
-                        <tr>
-                            <th class="py-2 px-3 text-center w-12 text-white">NO</th>
-                            <th class="py-2 px-3 text-white w-28">NIS</th>
-                            <th class="py-2 px-3 text-white">NAMA LENGKAP SISWA</th>
-                            @forelse ($rencanaSas as $rencana)
-                                <th class="py-1.5 px-3 text-center text-white min-w-20">
-                                    <span class="block font-bold text-[11px]">{{ $rencana->kode_penilaian }}</span>
-                                    <span class="text-[9px] text-emerald-200 font-normal leading-tight block">{{ $rencana->nama_penilaian }}</span>
-                                </th>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-xs">
+                            @forelse ($students as $index => $student)
+                                <tr class="hover:bg-slate-50/80 transition-colors searchable-row">
+                                    <td class="py-1.5 px-3 text-center font-semibold text-slate-400">{{ $index + 1 }}</td>
+                                    <td class="py-1.5 px-3 font-mono font-bold text-slate-700">{{ $student->nis ?? '-' }}</td>
+                                    <td class="py-1.5 px-3 font-bold text-slate-800">{{ $student->nama_lengkap }}</td>
+                                    @forelse ($rencanaSumatif as $rencana)
+                                        @php $score = $mappedGrades[$student->id_siswa][$rencana->id] ?? null; @endphp
+                                        <td class="py-1.5 px-2 text-center font-mono font-bold">
+                                            @if($score !== null)
+                                                <span class="{{ $score < 75 ? 'text-rose-600' : 'text-emerald-700' }}">{{ number_format($score, 0) }}</span>
+                                            @else
+                                                <span class="text-slate-300">-</span>
+                                            @endif
+                                        </td>
+                                    @empty
+                                        <td class="py-1.5 px-3 text-center text-slate-400 italic">Belum ada rencana sumatif.</td>
+                                    @endforelse
+                                </tr>
                             @empty
-                                <th class="py-2 px-3 text-center text-white">RENCANA PENILAIAN</th>
+                                <tr><td colspan="{{ 3 + max(1, $rencanaSumatif->count()) }}" class="py-8 text-center text-slate-400 text-xs">Belum ada data siswa.</td></tr>
                             @endforelse
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100 bg-white text-slate-700 font-medium">
-                        @forelse ($students as $index => $student)
-                            <tr class="odd:bg-white even:bg-slate-50/40 hover:bg-emerald-50/50 transition-colors searchable-row">
-                                <td class="py-2 px-3 text-center text-slate-400 font-bold text-xs">{{ $index + 1 }}</td>
-                                <td class="py-2 px-3 font-mono font-bold text-slate-800 text-xs">{{ $student->nis ?? '-' }}</td>
-                                <td class="py-2 px-3 font-bold text-slate-900 text-xs sm:text-sm">{{ $student->nama_lengkap }}</td>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            {{-- PANEL 3: RINCIAN SAS --}}
+            <div id="tabPanelSas" class="tab-panel-detail hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse" id="sasTable">
+                        <thead>
+                            <tr class="text-white/90 text-[10px] font-bold uppercase tracking-wider" style="background-color: {{ $themeColor1 }};">
+                                <th class="py-1.5 px-3 w-12 text-center">No</th>
+                                <th class="py-1.5 px-3 w-28">NIS</th>
+                                <th class="py-1.5 px-3">Nama Lengkap Siswa</th>
                                 @forelse ($rencanaSas as $rencana)
-                                    @php
-                                        $score = $mappedGrades[$student->id_siswa][$rencana->id] ?? null;
-                                    @endphp
-                                    <td class="py-2 px-3 text-center font-bold text-xs">
-                                        @if($score !== null)
-                                            <span class="{{ $score < 75 ? 'text-rose-600 font-black' : 'text-emerald-700' }}">{{ number_format($score, 0) }}</span>
-                                        @else
-                                            <span class="text-slate-300">-</span>
-                                        @endif
-                                    </td>
+                                    <th class="py-1.5 px-2 text-center min-w-20">
+                                        <span class="block font-mono text-[11px]">{{ $rencana->kode_penilaian }}</span>
+                                        <span class="text-[9px] font-normal text-white/75 block truncate max-w-[90px]">{{ $rencana->nama_penilaian }}</span>
+                                    </th>
                                 @empty
-                                    <td class="py-2 px-3 text-center text-slate-400 text-xs italic">Belum ada rencana penilaian SAS.</td>
+                                    <th class="py-1.5 px-3 text-center">Rencana Penilaian</th>
                                 @endforelse
                             </tr>
-                        @empty
-                            <tr>
-                                <td colspan="{{ 3 + max(1, $rencanaSas->count()) }}" class="text-center py-10 text-slate-400 text-xs">Belum ada data siswa.</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-xs">
+                            @forelse ($students as $index => $student)
+                                <tr class="hover:bg-slate-50/80 transition-colors searchable-row">
+                                    <td class="py-1.5 px-3 text-center font-semibold text-slate-400">{{ $index + 1 }}</td>
+                                    <td class="py-1.5 px-3 font-mono font-bold text-slate-700">{{ $student->nis ?? '-' }}</td>
+                                    <td class="py-1.5 px-3 font-bold text-slate-800">{{ $student->nama_lengkap }}</td>
+                                    @forelse ($rencanaSas as $rencana)
+                                        @php $score = $mappedGrades[$student->id_siswa][$rencana->id] ?? null; @endphp
+                                        <td class="py-1.5 px-2 text-center font-mono font-bold">
+                                            @if($score !== null)
+                                                <span class="{{ $score < 75 ? 'text-rose-600' : 'text-emerald-700' }}">{{ number_format($score, 0) }}</span>
+                                            @else
+                                                <span class="text-slate-300">-</span>
+                                            @endif
+                                        </td>
+                                    @empty
+                                        <td class="py-1.5 px-3 text-center text-slate-400 italic">Belum ada rencana SAS.</td>
+                                    @endforelse
+                                </tr>
+                            @empty
+                                <tr><td colspan="{{ 3 + max(1, $rencanaSas->count()) }}" class="py-8 text-center text-slate-400 text-xs">Belum ada data siswa.</td></tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
-@push('myscript')
-<script>
-    $(function() {
-        // Tab switcher
-        $('#tabBtnRekap').on('click', function() {
-            $('.tab-btn-detail').removeClass('bg-emerald-600 text-white font-bold border-t border-x border-emerald-500/50 shadow-xs')
-                .addClass('bg-emerald-800/40 text-emerald-100 hover:text-white hover:bg-emerald-600/50 font-semibold border-none');
-            $(this).removeClass('bg-emerald-800/40 text-emerald-100 hover:text-white hover:bg-emerald-600/50 font-semibold border-none')
-                .addClass('bg-emerald-600 text-white font-bold border-t border-x border-emerald-500/50 shadow-xs');
-            $('.tab-panel-detail').addClass('hidden').removeClass('block');
-            $('#tabPanelRekap').removeClass('hidden').addClass('block');
-        });
+    @push('myscript')
+    <script>
+        $(function() {
+            function switchDetailTab($btn, $panel) {
+                $('.tab-btn-detail').removeClass('bg-white text-slate-800 font-bold').addClass('bg-white/15 text-white/90 hover:bg-white/25 font-semibold');
+                $btn.removeClass('bg-white/15 text-white/90 hover:bg-white/25 font-semibold').addClass('bg-white text-slate-800 font-bold');
+                $('.tab-panel-detail').addClass('hidden').removeClass('block');
+                $panel.removeClass('hidden').addClass('block');
+            }
 
-        $('#tabBtnSumatif').on('click', function() {
-            $('.tab-btn-detail').removeClass('bg-emerald-600 text-white font-bold border-t border-x border-emerald-500/50 shadow-xs')
-                .addClass('bg-emerald-800/40 text-emerald-100 hover:text-white hover:bg-emerald-600/50 font-semibold border-none');
-            $(this).removeClass('bg-emerald-800/40 text-emerald-100 hover:text-white hover:bg-emerald-600/50 font-semibold border-none')
-                .addClass('bg-emerald-600 text-white font-bold border-t border-x border-emerald-500/50 shadow-xs');
-            $('.tab-panel-detail').addClass('hidden').removeClass('block');
-            $('#tabPanelSumatif').removeClass('hidden').addClass('block');
-        });
+            $('#tabBtnRekap').on('click', () => switchDetailTab($('#tabBtnRekap'), $('#tabPanelRekap')));
+            $('#tabBtnSumatif').on('click', () => switchDetailTab($('#tabBtnSumatif'), $('#tabPanelSumatif')));
+            $('#tabBtnSas').on('click', () => switchDetailTab($('#tabBtnSas'), $('#tabPanelSas')));
 
-        $('#tabBtnSas').on('click', function() {
-            $('.tab-btn-detail').removeClass('bg-emerald-600 text-white font-bold border-t border-x border-emerald-500/50 shadow-xs')
-                .addClass('bg-emerald-800/40 text-emerald-100 hover:text-white hover:bg-emerald-600/50 font-semibold border-none');
-            $(this).removeClass('bg-emerald-800/40 text-emerald-100 hover:text-white hover:bg-emerald-600/50 font-semibold border-none')
-                .addClass('bg-emerald-600 text-white font-bold border-t border-x border-emerald-500/50 shadow-xs');
-            $('.tab-panel-detail').addClass('hidden').removeClass('block');
-            $('#tabPanelSas').removeClass('hidden').addClass('block');
-        });
-
-        // Search in rows
-        $("#searchInput").on("keyup", function() {
-            var value = $(this).val().toLowerCase();
-            $(".searchable-row").filter(function() {
-                var match = $(this).text().toLowerCase().indexOf(value) > -1;
-                $(this).toggle(match);
+            $("#searchInput").on("keyup", function() {
+                const value = $(this).val().toLowerCase();
+                $(".searchable-row").filter(function() {
+                    $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+                });
             });
         });
-    });
-</script>
-@endpush
+    </script>
+    @endpush
 @endsection

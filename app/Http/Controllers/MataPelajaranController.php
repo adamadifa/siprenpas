@@ -23,14 +23,17 @@ class MataPelajaranController extends Controller
         }
 
         // Filter by Unit
-        if (!auth()->user()->hasRole('super admin')) {
-            $query->where('kode_unit', auth()->user()->kode_unit);
-            $units = Unit::where('kode_unit', auth()->user()->kode_unit)->get();
+        $isSuperAdmin = auth()->user()->hasRole('super admin');
+        $selectedUnit = $isSuperAdmin ? $request->kode_unit : auth()->user()->kode_unit;
+
+        if (!$isSuperAdmin) {
+            $query->where('kode_unit', $selectedUnit);
+            $units = Unit::where('kode_unit', $selectedUnit)->get();
         } else {
-            if ($request->has('kode_unit') && $request->kode_unit != '') {
-                $query->where('kode_unit', $request->kode_unit);
-            }
             $units = Unit::all();
+            if (!empty($selectedUnit)) {
+                $query->where('kode_unit', $selectedUnit);
+            }
         }
 
         // Filter by Nama Mapel or Kode Mapel
@@ -47,9 +50,9 @@ class MataPelajaranController extends Controller
 
         $query->orderBy('urutan');
 
-        $matapelajaran = $query->get();
+        $matapelajaran = ($isSuperAdmin && empty($selectedUnit)) ? collect([]) : $query->get();
 
-        return view('akademik.mata_pelajaran.index', compact('matapelajaran', 'units'));
+        return view('akademik.mata_pelajaran.index', compact('matapelajaran', 'units', 'selectedUnit'));
     }
 
     public function create()

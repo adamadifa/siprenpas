@@ -952,6 +952,19 @@
         /* =========================================================
            HANDCRAFTED MICRO-ANIMATED ALERT SYSTEM (Clean & Crisp, No Blur)
            ========================================================= */
+        .swal2-popup.v2-delete-modal {
+            width: 100% !important;
+            max-width: 400px !important;
+            border-radius: 1rem !important;
+            padding: 1.5rem 1.35rem 1.35rem !important;
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(15, 23, 42, 0.04) !important;
+        }
+        .swal2-popup.v2-delete-modal .swal2-actions {
+            margin-top: 1rem !important;
+            gap: 0.5rem !important;
+        }
         .swal2-popup.swal-modern-popup {
             border-radius: 1.25rem !important;
             padding: 1.75rem 1.5rem 1.5rem !important;
@@ -1492,12 +1505,12 @@
                         <p class="text-xs sm:text-sm text-slate-600 font-normal mt-1.5 leading-relaxed max-w-[320px]">${message || 'Gagal memproses permintaan.'}</p>
                     </div>
                 `,
-                confirmButtonColor: '#e11d48',
                 confirmButtonText: 'Tutup',
+                buttonsStyling: false,
                 backdrop: `rgba(15, 23, 42, 0.45)`,
                 customClass: {
                     popup: 'swal-modern-popup',
-                    confirmButton: 'px-6 py-2.5 bg-rose-600 hover:bg-rose-700 active:scale-[0.98] text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer mt-3'
+                    confirmButton: 'inline-flex items-center justify-center h-[34px] px-5 bg-rose-600 hover:bg-rose-700 active:scale-[0.98] text-white font-bold text-xs rounded-lg shadow-xs transition-all cursor-pointer mt-3'
                 }
             });
         };
@@ -1521,12 +1534,12 @@
                         <p class="text-xs sm:text-sm text-slate-600 font-normal mt-1.5 leading-relaxed max-w-[320px]">${message || 'Harap periksa kembali tindakan Anda.'}</p>
                     </div>
                 `,
-                confirmButtonColor: '#d97706',
                 confirmButtonText: 'Mengerti',
+                buttonsStyling: false,
                 backdrop: `rgba(15, 23, 42, 0.45)`,
                 customClass: {
                     popup: 'swal-modern-popup',
-                    confirmButton: 'px-6 py-2.5 bg-amber-600 hover:bg-amber-700 active:scale-[0.98] text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer mt-3'
+                    confirmButton: 'inline-flex items-center justify-center h-[34px] px-5 bg-amber-600 hover:bg-amber-700 active:scale-[0.98] text-white font-bold text-xs rounded-lg shadow-xs transition-all cursor-pointer mt-3'
                 }
             });
         };
@@ -1550,13 +1563,74 @@
                         <p class="text-xs sm:text-sm text-slate-600 font-normal mt-1.5 leading-relaxed max-w-[320px]">${message || ''}</p>
                     </div>
                 `,
-                confirmButtonColor: '#0284c7',
                 confirmButtonText: 'Tutup',
+                buttonsStyling: false,
                 backdrop: `rgba(15, 23, 42, 0.45)`,
                 customClass: {
                     popup: 'swal-modern-popup',
-                    confirmButton: 'px-6 py-2.5 bg-sky-600 hover:bg-sky-700 active:scale-[0.98] text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer mt-3'
+                    confirmButton: 'inline-flex items-center justify-center h-[34px] px-5 bg-sky-600 hover:bg-sky-700 active:scale-[0.98] text-white font-bold text-xs rounded-lg shadow-xs transition-all cursor-pointer mt-3'
                 }
+            });
+        };
+
+        window.showDeleteConfirm = function({
+            title = 'Hapus Data Ini?',
+            message = 'Apakah Anda yakin ingin menghapus data berikut?',
+            itemName = '',
+            itemSub = '',
+            warningNote = 'Data yang telah dihapus tidak dapat dipulihkan kembali.',
+            confirmText = 'Ya, Hapus',
+            cancelText = 'Batal',
+            variant = 'danger',
+            onConfirm = null
+        } = {}) {
+            if (typeof Swal === 'undefined') return;
+            const isDanger = variant === 'danger';
+            const iconBg = isDanger ? 'bg-rose-50 border-rose-200/80 text-rose-600' : 'bg-emerald-50 border-emerald-200/80 text-[#064e3b]';
+            const iconRing = isDanger ? 'ring-rose-500/10' : 'ring-emerald-900/10';
+            const iconClass = isDanger ? 'ti-trash-x' : 'ti-help';
+            const btnConfirmClass = isDanger
+                ? 'inline-flex items-center justify-center gap-1.5 h-[34px] px-4 rounded-lg bg-rose-600 hover:bg-rose-700 active:scale-95 text-white text-xs font-bold transition shadow-xs cursor-pointer'
+                : 'inline-flex items-center justify-center gap-1.5 h-[34px] px-4 rounded-lg bg-[#064e3b] hover:opacity-90 active:scale-95 text-white text-xs font-bold transition shadow-xs cursor-pointer';
+
+            return Swal.fire({
+                html: `
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-12 h-12 rounded-2xl ${iconBg} border ring-4 ${iconRing} flex items-center justify-center text-2xl mb-3">
+                            <i class="ti ${iconClass}"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900 tracking-tight">${title}</h3>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">${message}</p>
+                        ${itemName ? `
+                            <div class="w-full mt-3 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
+                                <div class="text-xs font-bold text-slate-800 truncate">${itemName}</div>
+                                ${itemSub ? `<div class="text-[11px] font-mono text-slate-500 mt-0.5">${itemSub}</div>` : ''}
+                            </div>
+                        ` : ''}
+                        ${warningNote ? `
+                            <p class="text-[11px] font-semibold ${isDanger ? 'text-rose-600' : 'text-emerald-700'} mt-2.5 flex items-center justify-center gap-1">
+                                <i class="ti ti-alert-circle text-xs shrink-0"></i>
+                                <span>${warningNote}</span>
+                            </p>
+                        ` : ''}
+                    </div>
+                `,
+                showCancelButton: true,
+                confirmButtonText: `<i class="ti ${isDanger ? 'ti-trash' : 'ti-check'} text-sm"></i><span>${confirmText}</span>`,
+                cancelButtonText: cancelText,
+                reverseButtons: true,
+                buttonsStyling: false,
+                backdrop: 'rgba(15, 23, 42, 0.45)',
+                customClass: {
+                    popup: 'v2-delete-modal',
+                    confirmButton: btnConfirmClass,
+                    cancelButton: 'inline-flex items-center justify-center h-[34px] px-4 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs font-bold transition shadow-2xs cursor-pointer'
+                }
+            }).then((result) => {
+                if (result.isConfirmed && typeof onConfirm === 'function') {
+                    onConfirm();
+                }
+                return result;
             });
         };
     </script>
@@ -1625,12 +1699,12 @@
                             </div>
                         </div>
                     `,
-                    confirmButtonColor: '#e11d48',
                     confirmButtonText: 'Tutup',
+                    buttonsStyling: false,
                     backdrop: `rgba(15, 23, 42, 0.45)`,
                     customClass: {
                         popup: 'swal-modern-popup',
-                        confirmButton: 'px-6 py-2.5 bg-rose-600 hover:bg-rose-700 active:scale-[0.98] text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer mt-3'
+                        confirmButton: 'inline-flex items-center justify-center h-[34px] px-5 bg-rose-600 hover:bg-rose-700 active:scale-[0.98] text-white font-bold text-xs rounded-lg shadow-xs transition-all cursor-pointer mt-3'
                     }
                 });
             });

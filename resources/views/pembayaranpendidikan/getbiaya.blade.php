@@ -184,7 +184,10 @@
 @endif
 
 <!-- Grand Total Row -->
-<tr class="bg-emerald-900 text-white font-bold border-t-2 border-emerald-950/60 text-xs shadow-xs">
+@php
+    $themeColor1 = $general_setting->theme_color_1 ?? '#064e3b';
+@endphp
+<tr class="text-white font-bold border-t border-white/15 text-xs shadow-xs" style="background-color: {{ $themeColor1 }};">
     <td colspan="2" class="py-2 px-3 uppercase tracking-wider text-emerald-100 font-extrabold">
         <span class="inline-flex items-center gap-1.5">
             <i class="ti ti-sum text-sm"></i>

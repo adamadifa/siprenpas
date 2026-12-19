@@ -2,388 +2,434 @@
 @section('titlepage', 'Jadwal Pelajaran')
 
 @section('content')
-<div class="space-y-5">
+    @php
+        $themeColor1 = $general_setting->theme_color_1 ?? '#064e3b';
+        $totalJadwal = count($jadwal);
+        $totalMapelUnik = $jadwal->pluck('mata_pelajaran_id')->unique()->count();
+        $totalKelasUnik = $jadwal->pluck('kode_kelas')->unique()->count();
+        $totalGuruUnik = $jadwal->pluck('guru_id')->unique()->count();
+        $hasFilter = request('kode_unit') || request('kode_kelas') || request('guru_id') || request('hari') || request('semester') || (request('kode_ta') && request('kode_ta') != ($activeTa->kode_ta ?? ''));
+    @endphp
 
-    <!-- ================= 1. PAGE HEADER (NO CARD) WITH RIGHT BREADCRUMB ================= -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1">
-        <!-- Title & Subtitle -->
-        <div>
-            <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
-                <i class="ti ti-calendar-time text-emerald-600 text-2xl"></i>
-                <span>Jadwal Pelajaran</span>
-            </h1>
-            <p class="text-xs text-slate-500 mt-1">
-                Manajemen alokasi waktu mata pelajaran, ruang kelas, guru pengampu, dan presensi pembelajaran
-            </p>
-        </div>
+    <div class="w-full space-y-3.5" x-data="{ viewMode: localStorage.getItem('jadwal_pelajaran_view_mode') || 'card' }"
+        x-init="$watch('viewMode', val => localStorage.setItem('jadwal_pelajaran_view_mode', val))">
 
-        <!-- Right Side: Breadcrumb & Actions -->
-        <div class="flex flex-col md:items-end gap-2.5">
-            <!-- Breadcrumb Navigation -->
-            <nav class="flex items-center text-xs text-slate-400 font-medium">
-                <a href="{{ route('dashboard.index') }}" class="hover:text-slate-700 transition flex items-center gap-1">
-                    <i class="ti ti-home text-sm"></i>
-                    <span>Dashboard</span>
-                </a>
-                <span class="mx-2 text-slate-300">/</span>
-                <span class="text-slate-500 flex items-center gap-1">
-                    <i class="ti ti-school text-sm"></i>
-                    <span>Akademik</span>
-                </span>
-                <span class="mx-2 text-slate-300">/</span>
-                <span class="font-bold text-slate-800">Jadwal Pelajaran</span>
-            </nav>
+        {{-- 1. Header & Actions --}}
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+                <h1 class="text-lg font-extrabold text-slate-800 tracking-tight leading-none">Jadwal Pelajaran</h1>
+                <p class="text-[11px] font-medium text-slate-400 mt-1">
+                    TA <strong class="text-slate-600">{{ $activeTa->tahun_ajaran ?? '-' }}</strong> &bull; Semester <strong class="text-slate-600">{{ $selectedSemester == 1 ? 'Ganjil' : 'Genap' }}</strong>
+                </p>
+            </div>
 
-            <!-- Action Buttons -->
-            <div class="flex flex-wrap items-center gap-2">
-                <a href="{{ route('presensi-mapel.create') }}" id="btnInputPresensiQuick" class="inline-flex items-center gap-2 px-3.5 py-2.5 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-emerald-700 font-bold rounded-lg text-xs shadow-xs transition-all duration-200 active:scale-95 cursor-pointer">
-                    <i class="ti ti-checklist text-emerald-600 text-base"></i>
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="{{ route('presensi-mapel.create') }}" id="btnInputPresensiQuick"
+                    class="h-[34px] px-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold shadow-xs transition-all inline-flex items-center gap-1.5 cursor-pointer">
+                    <i class="ti ti-checklist text-sm" style="color: {{ $themeColor1 }};"></i>
                     <span>Input Presensi</span>
                 </a>
                 @can('jadwalpelajaran.create')
-                    <button type="button" id="btnCreateJadwal" class="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs shadow-xs transition-all duration-200 active:scale-95 cursor-pointer">
-                        <i class="ti ti-plus text-base"></i>
+                    <button type="button" id="btnCreateJadwal"
+                        class="h-[34px] px-3.5 rounded-lg text-white text-xs font-bold shadow-sm hover:opacity-90 transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                        style="background-color: {{ $themeColor1 }};">
+                        <i class="ti ti-plus text-sm"></i>
                         <span>Tambah Jadwal</span>
                     </button>
                 @endcan
             </div>
         </div>
-    </div>
 
-    <!-- ================= 2. FILTER & SEARCH TOOLBAR ================= -->
-    <form action="{{ route('jadwal-pelajaran.index') }}" method="GET" class="w-full">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 sm:gap-3 w-full">
-            <!-- Tahun Ajaran Filter -->
-            <div class="relative">
-                <i class="ti ti-calendar-event absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none"></i>
-                <select name="kode_ta" class="w-full pl-9 pr-8 py-2.5 text-sm bg-white border border-slate-300/90 rounded-lg text-slate-700 font-medium shadow-xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
-                    @foreach ($semuaTa as $ta)
-                        <option value="{{ $ta->kode_ta }}" {{ $selectedKodeTa == $ta->kode_ta ? 'selected' : '' }}>
-                            {{ $ta->tahun_ajaran }} {{ $ta->status == 1 ? '(Aktif)' : '' }}
-                        </option>
-                    @endforeach
-                </select>
-            </div>
-
-            <!-- Unit Filter (If Super Admin) -->
-            @if (auth()->user()->kode_unit == 'U06' && !auth()->user()->hasRole('guru'))
-                <div class="relative">
-                    <i class="ti ti-building absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none"></i>
-                    <select name="kode_unit" id="filter_kode_unit" class="w-full pl-9 pr-8 py-2.5 text-sm bg-white border border-slate-300/90 rounded-lg text-slate-700 font-medium shadow-xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
-                        <option value="">Semua Unit</option>
-                        @foreach ($units as $unit)
-                            <option value="{{ $unit->kode_unit }}" {{ request('kode_unit') == $unit->kode_unit ? 'selected' : '' }}>
-                                {{ $unit->nama_unit }}
-                            </option>
-                        @endforeach
-                    </select>
+        {{-- 2. Statistic Strip --}}
+        <div class="rounded-xl shadow-sm overflow-hidden text-white" style="background-color: {{ $themeColor1 }};">
+            <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/15">
+                <div class="p-3 sm:px-4 flex items-center justify-between gap-2">
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-white/75">Total Jadwal</p>
+                        <p class="text-lg font-extrabold leading-tight mt-0.5">{{ number_format($totalJadwal, 0, ',', '.') }}</p>
+                    </div>
+                    <div class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                        <i class="ti ti-calendar-time text-base text-white"></i>
+                    </div>
                 </div>
-            @endif
-
-            <!-- Kelas Filter -->
-            <div class="relative">
-                <i class="ti ti-door-enter absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none"></i>
-                <select name="kode_kelas" id="filter_kode_kelas" class="w-full pl-9 pr-8 py-2.5 text-sm bg-white border border-slate-300/90 rounded-lg text-slate-700 font-medium shadow-xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
-                    <option value="">Semua Kelas</option>
-                    @foreach ($kelas as $k)
-                        <option value="{{ $k->kode_kelas }}" {{ request('kode_kelas') == $k->kode_kelas ? 'selected' : '' }}>
-                            {{ $k->nama_kelas }} ({{ $k->unit->nama_unit ?? '-' }})
-                        </option>
-                    @endforeach
-                </select>
-            </div>
-
-            <!-- Guru Filter (If not guru role) -->
-            @if (!auth()->user()->hasRole('guru'))
-                <div class="relative">
-                    <i class="ti ti-user-check absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none"></i>
-                    <select name="guru_id" id="filter_guru_id" class="w-full pl-9 pr-8 py-2.5 text-sm bg-white border border-slate-300/90 rounded-lg text-slate-700 font-medium shadow-xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
-                        <option value="">Semua Guru</option>
-                        @foreach ($gurus as $guru)
-                            <option value="{{ $guru->id }}" {{ request('guru_id') == $guru->id ? 'selected' : '' }}>
-                                {{ $guru->nama_guru }}
-                            </option>
-                        @endforeach
-                    </select>
+                <div class="p-3 sm:px-4 flex items-center justify-between gap-2">
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-white/75">Mata Pelajaran</p>
+                        <p class="text-lg font-extrabold leading-tight mt-0.5">{{ number_format($totalMapelUnik, 0, ',', '.') }}</p>
+                    </div>
+                    <div class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                        <i class="ti ti-book text-base text-white"></i>
+                    </div>
                 </div>
-            @endif
-
-            <!-- Hari Filter -->
-            <div class="relative">
-                <i class="ti ti-calendar absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none"></i>
-                <select name="hari" id="filter_hari" class="w-full pl-9 pr-8 py-2.5 text-sm bg-white border border-slate-300/90 rounded-lg text-slate-700 font-medium shadow-xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
-                    <option value="">Semua Hari</option>
-                    @foreach ($days as $day)
-                        <option value="{{ $day }}" {{ request('hari') == $day ? 'selected' : '' }}>
-                            {{ $day }}
-                        </option>
-                    @endforeach
-                </select>
-            </div>
-
-            <!-- Semester Filter & Action Buttons -->
-            <div class="flex items-center gap-2">
-                <div class="relative flex-1">
-                    <i class="ti ti-clock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none"></i>
-                    <select name="semester" id="filter_semester" class="w-full pl-9 pr-7 py-2.5 text-sm bg-white border border-slate-300/90 rounded-lg text-slate-700 font-medium shadow-xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
-                        <option value="">Semester</option>
-                        @foreach ($semesters as $sem)
-                            <option value="{{ $sem }}" {{ $selectedSemester == $sem ? 'selected' : '' }}>
-                                {{ $sem == 1 ? 'Ganjil' : 'Genap' }}
-                            </option>
-                        @endforeach
-                    </select>
+                <div class="p-3 sm:px-4 flex items-center justify-between gap-2">
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-white/75">Kelas Terjadwal</p>
+                        <p class="text-lg font-extrabold leading-tight mt-0.5">{{ number_format($totalKelasUnik, 0, ',', '.') }}</p>
+                    </div>
+                    <div class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                        <i class="ti ti-door-enter text-base text-white"></i>
+                    </div>
                 </div>
-
-                <button type="submit" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-lg shadow-xs transition inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 whitespace-nowrap">
-                    <i class="ti ti-search text-base"></i>
-                    <span class="hidden sm:inline">Cari</span>
-                </button>
-
-                @if(request('kode_unit') || request('kode_kelas') || request('guru_id') || request('hari') || request('semester') || (request('kode_ta') && request('kode_ta') != ($activeTa->kode_ta ?? '')))
-                    <a href="{{ route('jadwal-pelajaran.index') }}" class="py-2.5 px-3 bg-white hover:bg-slate-100 text-slate-600 border border-slate-300/90 rounded-lg font-semibold text-sm transition inline-flex items-center justify-center shrink-0 shadow-xs" title="Reset Filter">
-                        <i class="ti ti-refresh text-base"></i>
-                    </a>
-                @endif
-            </div>
-        </div>
-    </form>
-
-    <!-- ================= 3. DATA TABLE (SEAMLESS SOLID GREEN HEADER) ================= -->
-    <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-        
-        <!-- Seamless Solid Green Card Header -->
-        <div class="px-5 pt-4 pb-2.5 bg-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white border-0">
-            <div class="flex items-center gap-2.5">
-                <div class="w-7 h-7 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/20 shadow-2xs">
-                    <i class="ti ti-calendar-time"></i>
+                <div class="p-3 sm:px-4 flex items-center justify-between gap-2">
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-white/75">Guru Pengampu</p>
+                        <p class="text-lg font-extrabold leading-tight mt-0.5">{{ number_format($totalGuruUnik, 0, ',', '.') }}</p>
+                    </div>
+                    <div class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                        <i class="ti ti-users text-base text-white"></i>
+                    </div>
                 </div>
-                <h3 class="text-sm font-extrabold text-white tracking-tight">Daftar Jadwal Pelajaran</h3>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white border border-white/30 shadow-2xs backdrop-blur-xs">
-                    {{ count($jadwal) }} data
-                </span>
-            </div>
-            <div class="text-xs text-emerald-100 font-medium">
-                Tahun Ajaran: <span class="font-bold text-white">{{ $activeTa->tahun_ajaran ?? '-' }}</span> | Semester: <span class="font-bold text-white">{{ $selectedSemester == 1 ? 'Ganjil' : 'Genap' }}</span>
             </div>
         </div>
 
-        <!-- Responsive Table Container -->
-        <div class="overflow-x-auto bg-emerald-900">
-            <table class="w-full min-w-[1050px] text-left text-xs sm:text-sm border-0 border-collapse">
-                <!-- Matching Solid Green Table Header -->
-                <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-t-0 border-b border-emerald-950/80">
-                    <tr class="border-0 border-t-0">
-                        <th class="py-2.5 px-3.5 w-14 text-center text-emerald-100 border-0 border-t-0 whitespace-nowrap">No</th>
-                        <th class="py-2.5 px-3.5 w-52 text-emerald-100 border-0 border-t-0 whitespace-nowrap">Hari & Waktu</th>
-                        <th class="py-2.5 px-3.5 min-w-[240px] text-emerald-100 border-0 border-t-0">Mata Pelajaran</th>
-                        <th class="py-2.5 px-3.5 text-center w-36 text-emerald-100 border-0 border-t-0 whitespace-nowrap">Kelas & Unit</th>
-                        <th class="py-2.5 px-3.5 min-w-[220px] text-emerald-100 border-0 border-t-0">Guru Pengampu</th>
-                        <th class="py-2.5 px-3.5 text-center w-36 text-emerald-100 border-0 border-t-0 whitespace-nowrap">Semester & TA</th>
-                        <th class="py-2.5 px-3.5 text-center w-48 text-emerald-100 border-0 border-t-0 whitespace-nowrap">Aksi</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100 text-slate-700 font-medium bg-white">
-                    @forelse ($jadwal as $item)
-                        <tr class="hover:bg-slate-50/80 transition-colors group">
-                            <!-- No Index -->
-                            <td class="py-2.5 px-3.5 text-center text-slate-400 font-bold text-xs whitespace-nowrap">
-                                <span class="w-6 h-6 rounded-md bg-slate-100 group-hover:bg-emerald-50 group-hover:text-emerald-700 group-hover:border group-hover:border-emerald-200 inline-flex items-center justify-center font-bold text-slate-600 transition text-[11px]">
-                                    {{ $loop->iteration }}
-                                </span>
-                            </td>
+        {{-- 3. Filter Toolbar & View Switcher --}}
+        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm p-2.5">
+            <form action="{{ route('jadwal-pelajaran.index') }}" method="GET" class="flex flex-col xl:flex-row items-stretch xl:items-center gap-2">
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 flex-1 min-w-0">
+                    <div class="relative">
+                        <select name="kode_ta"
+                            class="w-full h-[34px] pl-2.5 pr-7 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 bg-white appearance-none focus:outline-none focus:border-emerald-500 transition-colors cursor-pointer">
+                            @foreach ($semuaTa as $ta)
+                                <option value="{{ $ta->kode_ta }}" {{ $selectedKodeTa == $ta->kode_ta ? 'selected' : '' }}>
+                                    {{ $ta->tahun_ajaran }} {{ $ta->status == 1 ? '(Aktif)' : '' }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <i class="ti ti-chevron-down text-slate-400 text-xs absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    </div>
 
-                            <!-- Hari & Waktu -->
-                            <td class="py-2.5 px-3.5 whitespace-nowrap">
-                                <div class="flex items-center gap-2">
-                                    <div class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/80 flex items-center justify-center text-xs shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition shadow-2xs">
-                                        <i class="ti ti-calendar-time text-sm"></i>
-                                    </div>
-                                    <div>
-                                        <div class="flex items-center gap-1.5">
-                                            <span class="font-black text-slate-900 text-xs">{{ $item->hari }}</span>
-                                            <span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200">
-                                                Jam ke-{{ $item->jam_ke }}
-                                            </span>
-                                        </div>
-                                        <span class="text-[11px] font-mono font-bold text-emerald-700 block mt-0.5">
-                                            {{ date('H:i', strtotime($item->jam_mulai)) }} - {{ date('H:i', strtotime($item->jam_selesai)) }}
+                    @if (auth()->user()->kode_unit == 'U06' && !auth()->user()->hasRole('guru'))
+                        <div class="relative">
+                            <select name="kode_unit" id="filter_kode_unit"
+                                class="w-full h-[34px] pl-2.5 pr-7 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 bg-white appearance-none focus:outline-none focus:border-emerald-500 transition-colors cursor-pointer">
+                                <option value="">Semua Unit</option>
+                                @foreach ($units as $unit)
+                                    <option value="{{ $unit->kode_unit }}" {{ request('kode_unit') == $unit->kode_unit ? 'selected' : '' }}>
+                                        {{ $unit->nama_unit }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            <i class="ti ti-chevron-down text-slate-400 text-xs absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        </div>
+                    @endif
+
+                    <div class="relative">
+                        <select name="kode_kelas" id="filter_kode_kelas"
+                            class="w-full h-[34px] pl-2.5 pr-7 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 bg-white appearance-none focus:outline-none focus:border-emerald-500 transition-colors cursor-pointer">
+                            <option value="">Semua Kelas</option>
+                            @foreach ($kelas as $k)
+                                <option value="{{ $k->kode_kelas }}" {{ request('kode_kelas') == $k->kode_kelas ? 'selected' : '' }}>
+                                    {{ $k->nama_kelas }} ({{ $k->unit->nama_unit ?? '-' }})
+                                </option>
+                            @endforeach
+                        </select>
+                        <i class="ti ti-chevron-down text-slate-400 text-xs absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    </div>
+
+                    @if (!auth()->user()->hasRole('guru'))
+                        <div class="relative">
+                            <select name="guru_id" id="filter_guru_id"
+                                class="w-full h-[34px] pl-2.5 pr-7 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 bg-white appearance-none focus:outline-none focus:border-emerald-500 transition-colors cursor-pointer">
+                                <option value="">Semua Guru</option>
+                                @foreach ($gurus as $guru)
+                                    <option value="{{ $guru->id }}" {{ request('guru_id') == $guru->id ? 'selected' : '' }}>
+                                        {{ $guru->nama_guru }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            <i class="ti ti-chevron-down text-slate-400 text-xs absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        </div>
+                    @endif
+
+                    <div class="relative">
+                        <select name="hari" id="filter_hari"
+                            class="w-full h-[34px] pl-2.5 pr-7 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 bg-white appearance-none focus:outline-none focus:border-emerald-500 transition-colors cursor-pointer">
+                            <option value="">Semua Hari</option>
+                            @foreach ($days as $day)
+                                <option value="{{ $day }}" {{ request('hari') == $day ? 'selected' : '' }}>
+                                    {{ $day }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <i class="ti ti-chevron-down text-slate-400 text-xs absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    </div>
+
+                    <div class="relative">
+                        <select name="semester" id="filter_semester"
+                            class="w-full h-[34px] pl-2.5 pr-7 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 bg-white appearance-none focus:outline-none focus:border-emerald-500 transition-colors cursor-pointer">
+                            <option value="">Semester</option>
+                            @foreach ($semesters as $sem)
+                                <option value="{{ $sem }}" {{ $selectedSemester == $sem ? 'selected' : '' }}>
+                                    {{ $sem == 1 ? 'Ganjil' : 'Genap' }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <i class="ti ti-chevron-down text-slate-400 text-xs absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between xl:justify-end gap-2 shrink-0">
+                    <div class="flex items-center gap-1.5">
+                        <button type="submit"
+                            class="h-[34px] px-3.5 rounded-lg text-white text-xs font-bold hover:opacity-90 transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                            style="background-color: {{ $themeColor1 }};">
+                            <i class="ti ti-search text-xs"></i>
+                            <span>Cari</span>
+                        </button>
+                        @if($hasFilter)
+                            <a href="{{ route('jadwal-pelajaran.index') }}" title="Reset semua filter"
+                                class="h-[34px] w-[34px] rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 inline-flex items-center justify-center transition-colors">
+                                <i class="ti ti-refresh text-xs"></i>
+                            </a>
+                        @endif
+                    </div>
+
+                    {{-- View Mode Switcher --}}
+                    <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200/80 h-[34px]">
+                        <button type="button" @click="viewMode = 'card'"
+                            :class="viewMode === 'card' ? 'bg-white text-slate-800 shadow-xs' : 'text-slate-500 hover:text-slate-700'"
+                            class="h-[28px] px-2.5 rounded-md text-[11px] font-bold transition-all inline-flex items-center gap-1 cursor-pointer">
+                            <i class="ti ti-layout-grid text-xs"></i>
+                            <span class="hidden sm:inline">Kartu</span>
+                        </button>
+                        <button type="button" @click="viewMode = 'table'"
+                            :class="viewMode === 'table' ? 'bg-white text-slate-800 shadow-xs' : 'text-slate-500 hover:text-slate-700'"
+                            class="h-[28px] px-2.5 rounded-md text-[11px] font-bold transition-all inline-flex items-center gap-1 cursor-pointer">
+                            <i class="ti ti-table text-xs"></i>
+                            <span class="hidden sm:inline">Tabel</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        {{-- 4A. Card View (Compact Full-Width List) --}}
+        <div x-show="viewMode === 'card'" x-cloak class="space-y-2">
+            @forelse ($jadwal as $item)
+                <div class="bg-white rounded-xl border border-slate-200/80 shadow-xs hover:border-emerald-300/80 hover:shadow-sm transition-all p-3">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+                        <div class="flex items-center gap-3 min-w-0 flex-1">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/70 flex items-center justify-center shrink-0">
+                                <i class="ti ti-calendar-time text-lg" style="color: {{ $themeColor1 }};"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <h3 class="text-[13px] font-bold text-slate-800 truncate">{{ $item->mapel->nama_matpel ?? '-' }}</h3>
+                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/70">
+                                        Kelas {{ $item->kelas->nama_kelas ?? '-' }}
+                                    </span>
+                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200/80">
+                                        {{ $item->unit->nama_unit ?? '-' }}
+                                    </span>
+                                    @if(!empty($item->mapel->kelompok))
+                                        <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+                                            Kel. {{ $item->mapel->kelompok }}
                                         </span>
-                                    </div>
-                                </div>
-                            </td>
-
-                            <!-- Mata Pelajaran -->
-                            <td class="py-2.5 px-3.5">
-                                <div class="flex items-center gap-2">
-                                    <div class="w-6.5 h-6.5 rounded-md bg-slate-100 text-slate-600 flex items-center justify-center text-xs shrink-0">
-                                        <i class="ti ti-book text-emerald-600"></i>
-                                    </div>
-                                    <div class="flex flex-wrap items-center gap-1.5">
-                                        <span class="font-bold text-slate-900 group-hover:text-emerald-800 transition text-xs sm:text-sm">
-                                            {{ $item->mapel->nama_matpel ?? '-' }}
-                                        </span>
-                                        @if(!empty($item->mapel->kelompok))
-                                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap">
-                                                Kelompok {{ $item->mapel->kelompok }}
-                                            </span>
-                                        @endif
-                                    </div>
-                                </div>
-                            </td>
-
-                            <!-- Kelas & Unit -->
-                            <td class="py-2.5 px-3.5 text-center whitespace-nowrap">
-                                <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/80 shadow-2xs block mb-1">
-                                    Kelas {{ $item->kelas->nama_kelas ?? '-' }}
-                                </span>
-                                <span class="text-[10px] font-semibold text-slate-500 block">
-                                    {{ $item->unit->nama_unit ?? '-' }}
-                                </span>
-                            </td>
-
-                            <!-- Guru Pengampu -->
-                            <td class="py-2.5 px-3.5">
-                                <div class="flex items-center gap-2">
-                                    <div class="w-6.5 h-6.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center text-xs shrink-0">
-                                        <i class="ti ti-user"></i>
-                                    </div>
-                                    <div>
-                                        <span class="font-bold text-slate-800 text-xs block">
-                                            {{ $item->guru->nama_guru ?? '-' }}
-                                        </span>
-                                        @if(!empty($item->guru->karyawan->npp))
-                                            <span class="text-[10px] text-slate-400 font-mono">NPP: {{ $item->guru->karyawan->npp }}</span>
-                                        @endif
-                                    </div>
-                                </div>
-                            </td>
-
-                            <!-- Semester & TA -->
-                            <td class="py-2.5 px-3.5 text-center whitespace-nowrap">
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200 block mb-1">
-                                    Semester {{ $item->semester == 1 ? 'Ganjil' : 'Genap' }}
-                                </span>
-                                <span class="text-[11px] font-mono font-medium text-slate-500">
-                                    {{ $item->tahunAjaran->tahun_ajaran ?? '-' }}
-                                </span>
-                            </td>
-
-                            <!-- Aksi -->
-                            <td class="py-2.5 px-3.5 text-center whitespace-nowrap">
-                                <div class="flex items-center justify-center gap-1.5">
-                                    @if (auth()->check() && (auth()->user()->can('jadwalpelajaran.index') || auth()->user()->hasRole('guru') || ($isGuru ?? false)))
-                                        <!-- Presensi Mapel -->
-                                        <a href="{{ route('presensi-mapel.input', [Crypt::encrypt($item->id), date('Y-m-d')]) }}" 
-                                           class="w-7 h-7 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/80 flex items-center justify-center transition active:scale-95 shadow-2xs"
-                                           title="Input Presensi Pelajaran">
-                                            <i class="ti ti-checklist text-xs"></i>
-                                        </a>
-
-                                        <!-- Cetak Presensi -->
-                                        <a href="{{ route('jadwal-pelajaran.cetak-presensi', Crypt::encrypt($item->id)) }}" 
-                                           target="_blank"
-                                           class="w-7 h-7 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200/80 flex items-center justify-center transition active:scale-95 shadow-2xs"
-                                           title="Cetak Presensi Siswa">
-                                            <i class="ti ti-printer text-xs"></i>
-                                        </a>
-
-                                        <!-- Penilaian -->
-                                        <a href="{{ route('penilaian.index', $item->id) }}" 
-                                           class="w-7 h-7 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 flex items-center justify-center transition active:scale-95 shadow-2xs"
-                                           title="Input Penilaian & Rapor">
-                                            <i class="ti ti-chart-bar text-xs"></i>
-                                        </a>
                                     @endif
+                                </div>
+                                <div class="flex items-center gap-2 text-[11px] text-slate-500 mt-0.5 flex-wrap">
+                                    <span class="font-bold text-slate-700">{{ $item->hari }} (Jam ke-{{ $item->jam_ke }})</span>
+                                    <span class="font-mono font-semibold text-emerald-700">{{ date('H:i', strtotime($item->jam_mulai)) }} - {{ date('H:i', strtotime($item->jam_selesai)) }}</span>
+                                    <span class="text-slate-300">&bull;</span>
+                                    <span>Guru: <strong class="text-slate-700">{{ $item->guru->nama_guru ?? '-' }}</strong></span>
+                                </div>
+                            </div>
+                        </div>
 
-                                    @can('jadwalpelajaran.edit')
-                                        <button type="button" 
-                                                class="w-7 h-7 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200/80 flex items-center justify-center transition active:scale-95 btnEditJadwal cursor-pointer shadow-2xs"
-                                                data-id="{{ Crypt::encrypt($item->id) }}"
-                                                title="Edit Jadwal">
-                                            <i class="ti ti-edit text-xs"></i>
-                                        </button>
-                                    @endcan
+                        <div class="flex items-center justify-end gap-1 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 lg:pl-3 lg:border-l border-slate-100">
+                            @if (auth()->check() && (auth()->user()->can('jadwalpelajaran.index') || auth()->user()->hasRole('guru') || ($isGuru ?? false)))
+                                <a href="{{ route('presensi-mapel.input', [Crypt::encrypt($item->id), date('Y-m-d')]) }}" title="Input Presensi"
+                                    class="h-7 px-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/70 text-[11px] font-bold inline-flex items-center gap-1 transition-colors">
+                                    <i class="ti ti-checklist text-xs"></i>
+                                    <span class="hidden sm:inline">Presensi</span>
+                                </a>
+                                <a href="{{ route('jadwal-pelajaran.cetak-presensi', Crypt::encrypt($item->id)) }}" target="_blank" title="Cetak Presensi"
+                                    class="w-7 h-7 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200/70 inline-flex items-center justify-center transition-colors">
+                                    <i class="ti ti-printer text-xs"></i>
+                                </a>
+                                <a href="{{ route('penilaian.index', $item->id) }}" title="Input Penilaian"
+                                    class="w-7 h-7 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 border border-indigo-200/70 inline-flex items-center justify-center transition-colors">
+                                    <i class="ti ti-chart-bar text-xs"></i>
+                                </a>
+                            @endif
+                            @can('jadwalpelajaran.edit')
+                                <button type="button" title="Edit Jadwal"
+                                    class="btnEditJadwal w-7 h-7 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-600 border border-amber-200/70 inline-flex items-center justify-center transition-colors cursor-pointer"
+                                    data-id="{{ Crypt::encrypt($item->id) }}">
+                                    <i class="ti ti-edit text-xs"></i>
+                                </button>
+                            @endcan
+                            @can('jadwalpelajaran.delete')
+                                <form method="POST" action="{{ route('jadwal-pelajaran.delete', Crypt::encrypt($item->id)) }}" class="inline">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="button" title="Hapus Jadwal"
+                                        class="btn-delete-jadwal w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/70 inline-flex items-center justify-center transition-colors cursor-pointer"
+                                        data-mapel="{{ $item->mapel->nama_matpel ?? 'Mata Pelajaran' }}"
+                                        data-kelas="{{ $item->kelas->nama_kelas ?? '' }}"
+                                        data-hari="{{ $item->hari }}">
+                                        <i class="ti ti-trash text-xs"></i>
+                                    </button>
+                                </form>
+                            @endcan
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <div class="bg-white rounded-xl border border-slate-200/80 p-8 text-center">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-2.5">
+                        <i class="ti ti-calendar-off text-2xl"></i>
+                    </div>
+                    <h3 class="text-sm font-bold text-slate-700">Belum Ada Data Jadwal Pelajaran</h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Silakan tambahkan jadwal pelajaran baru atau sesuaikan filter pencarian.</p>
+                </div>
+            @endforelse
+        </div>
 
-                                    @can('jadwalpelajaran.delete')
-                                        <form method="POST" action="{{ route('jadwal-pelajaran.delete', Crypt::encrypt($item->id)) }}" class="inline-block">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="button" 
-                                                    class="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80 flex items-center justify-center transition active:scale-95 btn-delete-jadwal cursor-pointer shadow-2xs"
+        {{-- 4B. Table View --}}
+        <div x-show="viewMode === 'table'" x-cloak class="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="text-white" style="background-color: {{ $themeColor1 }};">
+                            <th colspan="7" class="px-3.5 py-2 border-b border-white/15">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <i class="ti ti-calendar-time text-sm text-white/90"></i>
+                                        <span class="text-xs font-extrabold tracking-wide">Daftar Jadwal Pelajaran</span>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-bold">{{ $totalJadwal }} Data</span>
+                                </div>
+                            </th>
+                        </tr>
+                        <tr class="text-white/90 text-[10px] font-bold uppercase tracking-wider" style="background-color: {{ $themeColor1 }};">
+                            <th class="py-1.5 px-3 w-12 text-center">No</th>
+                            <th class="py-1.5 px-3 w-40">Hari &amp; Waktu</th>
+                            <th class="py-1.5 px-3">Mata Pelajaran</th>
+                            <th class="py-1.5 px-3 w-36">Kelas &amp; Unit</th>
+                            <th class="py-1.5 px-3">Guru Pengampu</th>
+                            <th class="py-1.5 px-3 w-28 text-center">Semester &amp; TA</th>
+                            <th class="py-1.5 px-3 w-36 text-center">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-xs">
+                        @forelse ($jadwal as $item)
+                            <tr class="hover:bg-slate-50/80 transition-colors">
+                                <td class="py-1.5 px-3 text-center font-semibold text-slate-400">{{ $loop->iteration }}</td>
+                                <td class="py-1.5 px-3">
+                                    <div class="font-bold text-slate-800">{{ $item->hari }} <span class="text-[10px] font-medium text-slate-500">(Jam ke-{{ $item->jam_ke }})</span></div>
+                                    <div class="text-[11px] font-mono font-semibold text-emerald-700">{{ date('H:i', strtotime($item->jam_mulai)) }} - {{ date('H:i', strtotime($item->jam_selesai)) }}</div>
+                                </td>
+                                <td class="py-1.5 px-3">
+                                    <div class="font-bold text-slate-800">{{ $item->mapel->nama_matpel ?? '-' }}</div>
+                                    @if(!empty($item->mapel->kelompok))
+                                        <span class="text-[10px] text-slate-500">Kelompok {{ $item->mapel->kelompok }}</span>
+                                    @endif
+                                </td>
+                                <td class="py-1.5 px-3">
+                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/70 inline-block">
+                                        Kelas {{ $item->kelas->nama_kelas ?? '-' }}
+                                    </span>
+                                    <div class="text-[10px] text-slate-500 mt-0.5">{{ $item->unit->nama_unit ?? '-' }}</div>
+                                </td>
+                                <td class="py-1.5 px-3">
+                                    <div class="font-semibold text-slate-700">{{ $item->guru->nama_guru ?? '-' }}</div>
+                                    @if(!empty($item->guru->karyawan->npp))
+                                        <div class="text-[10px] font-mono text-slate-400">NPP: {{ $item->guru->karyawan->npp }}</div>
+                                    @endif
+                                </td>
+                                <td class="py-1.5 px-3 text-center">
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200/80">
+                                        {{ $item->semester == 1 ? 'Ganjil' : 'Genap' }}
+                                    </span>
+                                    <div class="text-[10px] font-mono text-slate-500 mt-0.5">{{ $item->tahunAjaran->tahun_ajaran ?? '-' }}</div>
+                                </td>
+                                <td class="py-1.5 px-3">
+                                    <div class="flex items-center justify-center gap-1">
+                                        @if (auth()->check() && (auth()->user()->can('jadwalpelajaran.index') || auth()->user()->hasRole('guru') || ($isGuru ?? false)))
+                                            <a href="{{ route('presensi-mapel.input', [Crypt::encrypt($item->id), date('Y-m-d')]) }}" title="Input Presensi"
+                                                class="w-6 h-6 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-600 border border-emerald-200/70 inline-flex items-center justify-center transition-colors">
+                                                <i class="ti ti-checklist text-xs"></i>
+                                            </a>
+                                            <a href="{{ route('jadwal-pelajaran.cetak-presensi', Crypt::encrypt($item->id)) }}" target="_blank" title="Cetak Presensi"
+                                                class="w-6 h-6 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200/70 inline-flex items-center justify-center transition-colors">
+                                                <i class="ti ti-printer text-xs"></i>
+                                            </a>
+                                            <a href="{{ route('penilaian.index', $item->id) }}" title="Input Penilaian"
+                                                class="w-6 h-6 rounded-md bg-indigo-50 hover:bg-indigo-100 text-indigo-600 border border-indigo-200/70 inline-flex items-center justify-center transition-colors">
+                                                <i class="ti ti-chart-bar text-xs"></i>
+                                            </a>
+                                        @endif
+                                        @can('jadwalpelajaran.edit')
+                                            <button type="button" title="Edit Jadwal"
+                                                class="btnEditJadwal w-6 h-6 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-600 border border-amber-200/70 inline-flex items-center justify-center transition-colors cursor-pointer"
+                                                data-id="{{ Crypt::encrypt($item->id) }}">
+                                                <i class="ti ti-edit text-xs"></i>
+                                            </button>
+                                        @endcan
+                                        @can('jadwalpelajaran.delete')
+                                            <form method="POST" action="{{ route('jadwal-pelajaran.delete', Crypt::encrypt($item->id)) }}" class="inline">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="button" title="Hapus Jadwal"
+                                                    class="btn-delete-jadwal w-6 h-6 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/70 inline-flex items-center justify-center transition-colors cursor-pointer"
                                                     data-mapel="{{ $item->mapel->nama_matpel ?? 'Mata Pelajaran' }}"
                                                     data-kelas="{{ $item->kelas->nama_kelas ?? '' }}"
-                                                    data-hari="{{ $item->hari }}"
-                                                    title="Hapus Jadwal">
-                                                <i class="ti ti-trash text-xs"></i>
-                                            </button>
-                                        </form>
-                                    @endcan
-                                </div>
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="7" class="p-12 text-center text-slate-400">
-                                <div class="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center mx-auto mb-3 text-slate-400 text-2xl">
-                                    <i class="ti ti-calendar-off"></i>
-                                </div>
-                                <h4 class="text-sm font-bold text-slate-800">Belum Ada Data Jadwal Pelajaran</h4>
-                                <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
-                                    Silakan tambahkan jadwal pelajaran baru melalui tombol Tambah Jadwal di atas atau sesuaikan filter pencarian.
-                                </p>
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
+                                                    data-hari="{{ $item->hari }}">
+                                                    <i class="ti ti-trash text-xs"></i>
+                                                </button>
+                                            </form>
+                                        @endcan
+                                    </div>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="7" class="py-8 text-center text-slate-400">
+                                    <i class="ti ti-calendar-off text-2xl block mb-1"></i>
+                                    <span class="text-xs font-medium">Belum ada data jadwal pelajaran.</span>
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 
-</div>
-
-<!-- ================= MODAL CONTAINER ================= -->
-<x-modal-form id="modalJadwal" size="modal-lg" show="loadmodalJadwal" title="" icon="ti ti-calendar-event" />
-
+    <x-modal-form id="modalJadwal" size="modal-md" show="loadmodalJadwal" title="" icon="ti ti-calendar-event" />
 @endsection
 
 @push('myscript')
 <script>
     $(function() {
-        const loading = `
-            <div class="p-10 text-center bg-white">
-                <div class="w-9 h-9 border-3 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto mb-2.5"></div>
-                <div class="text-xs font-bold text-slate-700">Memuat Data Jadwal...</div>
-            </div>
-        `;
+        function loadingModal() {
+            $("#loadmodalJadwal").html(`
+                <div class="p-8 flex flex-col items-center justify-center text-center">
+                    <div class="w-8 h-8 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin mb-2"></div>
+                    <p class="text-xs font-semibold text-slate-500">Memuat formulir...</p>
+                </div>
+            `);
+        }
 
-        // Dynamic Filter: Unit -> Kelas & Guru
         $("#filter_kode_unit").change(function() {
             const kode_unit = $(this).val();
-            if(kode_unit) {
+            if (kode_unit) {
                 $("#filter_kode_kelas").html('<option value="">Memuat...</option>').prop('disabled', true);
                 $("#filter_guru_id").html('<option value="">Memuat...</option>').prop('disabled', true);
-                
                 $.ajax({
                     url: "{{ route('jadwal-pelajaran.get-data-by-unit') }}",
                     type: "POST",
-                    data: {
-                        _token: "{{ csrf_token() }}",
-                        kode_unit: kode_unit
-                    },
+                    data: { _token: "{{ csrf_token() }}", kode_unit: kode_unit },
                     dataType: "json",
                     success: function(data) {
-                        if(data.status === 'success') {
+                        if (data.status === 'success') {
                             let kelasOptions = '<option value="">Semua Kelas</option>';
-                            $.each(data.kelas, function(key, value) {
-                                kelasOptions += `<option value="${value.kode_kelas}">${value.nama_kelas}</option>`;
-                            });
+                            $.each(data.kelas, function(k, v) { kelasOptions += `<option value="${v.kode_kelas}">${v.nama_kelas}</option>`; });
                             $("#filter_kode_kelas").html(kelasOptions).prop('disabled', false);
 
                             let guruOptions = '<option value="">Semua Guru</option>';
-                            $.each(data.guru, function(key, value) {
-                                guruOptions += `<option value="${value.id}">${value.nama_guru}</option>`;
-                            });
+                            $.each(data.guru, function(k, v) { guruOptions += `<option value="${v.id}">${v.nama_guru}</option>`; });
                             $("#filter_guru_id").html(guruOptions).prop('disabled', false);
                         }
                     },
@@ -397,82 +443,43 @@
             }
         });
 
-        // Input Presensi Quick Modal
         $("#btnInputPresensiQuick").click(function(e) {
             e.preventDefault();
-            e.stopPropagation();
+            loadingModal();
             $('#modalJadwal').modal("show");
-            $("#modalJadwal").find("#loadmodalJadwal").html(loading);
             $("#modalJadwal").find(".modal-title").text("Pilih Jadwal Presensi Siswa");
             $("#loadmodalJadwal").load("{{ route('presensi-mapel.create') }}");
         });
 
-        // Tambah Jadwal Modal
-        $("#btnCreateJadwal").click(function(e) {
-            e.preventDefault();
-            e.stopPropagation();
+        $("#btnCreateJadwal").click(function() {
+            loadingModal();
             $('#modalJadwal').modal("show");
-            $("#modalJadwal").find("#loadmodalJadwal").html(loading);
-            $("#modalJadwal").find(".modal-title").text("Tambah Jadwal Pelajaran Baru");
+            $("#modalJadwal").find(".modal-title").text("Tambah Jadwal Pelajaran");
             $("#loadmodalJadwal").load("{{ route('jadwal-pelajaran.create') }}");
         });
 
-        // Edit Jadwal Modal
-        $(document).on('click', '.btnEditJadwal', function(e) {
-            e.preventDefault();
-            e.stopPropagation();
+        $(document).on('click', '.btnEditJadwal', function() {
             const id = $(this).data('id');
+            loadingModal();
             $('#modalJadwal').modal("show");
-            $("#modalJadwal").find("#loadmodalJadwal").html(loading);
             $("#modalJadwal").find(".modal-title").text("Edit Jadwal Pelajaran");
             $("#loadmodalJadwal").load(`/jadwal-pelajaran/${id}/edit`);
         });
 
-        // Delete Jadwal with SweetAlert2
         $(document).on('click', '.btn-delete-jadwal', function(e) {
             e.preventDefault();
-            e.stopPropagation();
             const form = $(this).closest('form');
             const mapel = $(this).data('mapel') || 'Mata Pelajaran';
             const kelas = $(this).data('kelas') || '';
             const hari = $(this).data('hari') || '';
 
-            Swal.fire({
+            window.showDeleteConfirm({
                 title: 'Hapus Jadwal Pelajaran?',
-                html: `
-                    <div class="text-xs sm:text-sm text-slate-600 mt-2 space-y-2 text-center">
-                        <p>Apakah Anda yakin ingin menghapus jadwal pelajaran:</p>
-                        <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900">
-                            ${mapel} ${kelas ? `- Kelas ${kelas}` : ''}
-                            ${hari ? `<span class="text-xs text-slate-500 font-semibold block mt-0.5">Hari ${hari}</span>` : ''}
-                        </div>
-                        <p class="text-[11px] text-rose-500 font-semibold">Tindakan ini tidak dapat dibatalkan.</p>
-                    </div>
-                `,
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#e11d48',
-                cancelButtonColor: '#64748b',
-                confirmButtonText: '<i class="ti ti-trash mr-1"></i> Ya, Hapus Data',
-                cancelButtonText: 'Batal',
-                reverseButtons: true,
-                customClass: {
-                    popup: 'rounded-2xl shadow-2xl p-5',
-                    title: 'text-base font-bold text-slate-900',
-                    confirmButton: 'px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl shadow-xs transition cursor-pointer',
-                    cancelButton: 'px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition cursor-pointer'
-                }
+                html: `Jadwal <strong class="text-slate-800">${mapel}</strong>${kelas ? ` (Kelas ${kelas})` : ''}${hari ? ` hari ${hari}` : ''} akan dihapus permanen.`,
+                confirmText: 'Ya, Hapus'
             }).then((result) => {
                 if (result.isConfirmed) {
-                    Swal.fire({
-                        title: 'Menghapus Data...',
-                        text: 'Mohon tunggu sebentar',
-                        allowOutsideClick: false,
-                        allowEscapeKey: false,
-                        showConfirmButton: false,
-                        didOpen: () => { Swal.showLoading(); }
-                    });
-                    form.get(0).submit();
+                    form.submit();
                 }
             });
         });

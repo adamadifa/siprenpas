@@ -1,25 +1,25 @@
-<div class="space-y-5">
+<div class="space-y-3.5">
 
     <!-- ================= 1. INFORMASI PEGAWAI ================= -->
-    <div class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-4 sm:p-5">
-        <div class="flex items-center gap-3.5">
-            <div class="w-11 h-14 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg border border-emerald-200 shrink-0">
+    <div class="bg-white border border-slate-200/80 rounded-xl p-3.5 shadow-2xs">
+        <div class="flex items-center gap-3">
+            <div class="w-11 h-12 rounded-lg bg-emerald-50 text-[#064e3b] flex items-center justify-center font-bold text-base border border-emerald-200/70 shrink-0 overflow-hidden">
                 @if (!empty($karyawan->foto) && Storage::disk('public')->exists('photos/karyawan/' . $karyawan->foto))
-                    <img src="{{ getfotoKaryawan($karyawan->foto) }}" alt="{{ $karyawan->nama_lengkap }}" class="w-full h-full object-cover rounded-lg">
+                    <img src="{{ getfotoKaryawan($karyawan->foto) }}" alt="{{ $karyawan->nama_lengkap }}" class="w-full h-full object-cover">
                 @else
                     {{ strtoupper(substr($karyawan->nama_lengkap, 0, 1)) }}
                 @endif
             </div>
             <div class="flex-1 min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
-                    <h4 class="text-sm sm:text-base font-bold text-slate-900 truncate">
+                    <h4 class="text-sm font-bold text-slate-900 truncate">
                         {{ textCamelCase($karyawan->nama_lengkap) }}
                     </h4>
-                    <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-200 text-slate-700">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200 font-mono">
                         {{ $karyawan->npp }}
                     </span>
                 </div>
-                <p class="text-xs text-slate-500 mt-0.5">
+                <p class="text-[11px] text-slate-500 mt-0.5">
                     Konfigurasi jam masuk, jam pulang, dan shift kerja harian maupun tanggal khusus.
                 </p>
             </div>
@@ -30,24 +30,24 @@
     <div class="flex border-b border-slate-200 gap-2">
         <button type="button" 
                 id="tabBtnDay" 
-                class="tab-btn pb-3 px-3 text-xs sm:text-sm font-bold border-b-2 border-emerald-600 text-emerald-700 flex items-center gap-2 transition cursor-pointer">
-            <i class="ti ti-calendar-event text-base"></i>
+                class="tab-btn pb-2.5 px-3 text-xs font-bold border-b-2 border-[#064e3b] text-[#064e3b] flex items-center gap-1.5 transition cursor-pointer">
+            <i class="ti ti-calendar-event text-sm"></i>
             <span>Jadwal Harian (Reguler)</span>
         </button>
         <button type="button" 
                 id="tabBtnDate" 
-                class="tab-btn pb-3 px-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-700 flex items-center gap-2 transition cursor-pointer">
-            <i class="ti ti-calendar-time text-base"></i>
+                class="tab-btn pb-2.5 px-3 text-xs font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-700 flex items-center gap-1.5 transition cursor-pointer">
+            <i class="ti ti-calendar-time text-sm"></i>
             <span>Jadwal Khusus (By Date)</span>
         </button>
     </div>
 
     <!-- ================= TAB CONTENT 1: REGULER BY DAY ================= -->
-    <div id="tabContentDay" class="space-y-4">
-        <form action="{{ route('karyawan.storejamkerjabyday', Crypt::encrypt($karyawan->npp)) }}" id="formSetJamkerja" method="POST" class="space-y-4" novalidate>
+    <div id="tabContentDay" class="space-y-3.5">
+        <form action="{{ route('karyawan.storejamkerjabyday', Crypt::encrypt($karyawan->npp)) }}" id="formSetJamkerja" method="POST" class="space-y-3.5" novalidate>
             @csrf
 
-            <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs divide-y divide-slate-100">
+            <div class="bg-white border border-slate-200/80 rounded-xl overflow-hidden shadow-2xs divide-y divide-slate-100">
                 @php
                     $nama_hari = [
                         ['day' => 'Senin', 'icon' => 'ti-calendar'],
@@ -65,14 +65,14 @@
                         $hari = $item['day'];
                         $currentJam = array_key_exists($hari, $jamkerjabyday) ? $jamkerjabyday[$hari] : '';
                     @endphp
-                    <div class="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/60 transition">
+                    <div class="p-2.5 sm:px-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-slate-50/60 transition">
                         <!-- Day Label -->
-                        <div class="flex items-center gap-2.5 sm:w-44 shrink-0">
+                        <div class="flex items-center gap-2.5 sm:w-36 shrink-0">
                             <input type="hidden" name="hari[]" value="{{ $hari }}">
-                            <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center text-sm font-bold border border-slate-200/80">
+                            <div class="w-7 h-7 rounded-lg bg-emerald-50 text-[#064e3b] flex items-center justify-center text-xs font-bold border border-emerald-200/70">
                                 <i class="ti {{ $item['icon'] }}"></i>
                             </div>
-                            <span class="text-sm font-bold text-slate-800">{{ $hari }}</span>
+                            <span class="text-xs font-bold text-slate-800">{{ $hari }}</span>
                         </div>
 
                         <!-- Jam Kerja Select -->
@@ -82,7 +82,7 @@
                                     <i class="ti ti-clock text-base"></i>
                                 </div>
                                 <select name="kode_jam_kerja[]" 
-                                        class="w-full appearance-none pl-9 pr-9 py-2 text-xs sm:text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition cursor-pointer">
+                                        class="w-full h-[36px] appearance-none pl-9 pr-8 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition cursor-pointer">
                                     <option value="">-- Libur / Tidak Ada Jadwal --</option>
                                     @foreach ($jamkerja as $d)
                                         <option value="{{ $d->kode_jam_kerja }}" {{ $currentJam == $d->kode_jam_kerja ? 'selected' : '' }}>
@@ -100,12 +100,12 @@
             </div>
 
             <!-- Submit Button -->
-            <div class="pt-4 border-t border-slate-200/90 flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2.5">
-                <button type="button" class="w-full sm:w-auto px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition cursor-pointer active:scale-95" data-bs-dismiss="modal">
+            <div class="pt-3 border-t border-slate-200/80 flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2">
+                <button type="button" class="w-full sm:w-auto h-[34px] px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-lg transition cursor-pointer active:scale-95" data-bs-dismiss="modal">
                     Batal
                 </button>
-                <button type="submit" id="btnSimpanJamKerja" class="w-full sm:w-auto px-6 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-2 cursor-pointer active:scale-95">
-                    <i class="ti ti-device-floppy text-base"></i>
+                <button type="submit" id="btnSimpan" class="w-full sm:w-auto h-[34px] px-4 bg-[#064e3b] hover:bg-[#053e2f] text-white font-bold text-xs rounded-lg shadow-xs transition inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
+                    <i class="ti ti-device-floppy text-sm"></i>
                     <span>Simpan Jadwal Harian</span>
                 </button>
             </div>
@@ -113,13 +113,13 @@
     </div>
 
     <!-- ================= TAB CONTENT 2: BY DATE ================= -->
-    <div id="tabContentDate" class="space-y-4 hidden">
+    <div id="tabContentDate" class="space-y-3.5 hidden">
         <!-- Month & Year Filter Strip -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 bg-slate-50/80 border border-slate-200 rounded-xl">
-            <div class="space-y-1">
-                <label class="block text-xs font-semibold text-slate-600">Pilih Bulan</label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-slate-50/70 border border-slate-200 rounded-xl">
+            <div class="field-group">
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Pilih Bulan</label>
                 <div class="relative">
-                    <select name="bulan" id="bulan" class="w-full appearance-none pl-3 pr-8 py-2 text-xs sm:text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition cursor-pointer">
+                    <select name="bulan" id="bulan" class="w-full h-[36px] appearance-none pl-3 pr-8 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition cursor-pointer">
                         <option value="">-- Pilih Bulan --</option>
                         @foreach ($list_bulan as $d)
                             <option {{ $d['kode_bulan'] == date('m') ? 'selected' : '' }} value="{{ $d['kode_bulan'] }}">
@@ -133,10 +133,10 @@
                 </div>
             </div>
 
-            <div class="space-y-1">
-                <label class="block text-xs font-semibold text-slate-600">Pilih Tahun</label>
+            <div class="field-group">
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Pilih Tahun</label>
                 <div class="relative">
-                    <select name="tahun" id="tahun" class="w-full appearance-none pl-3 pr-8 py-2 text-xs sm:text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition cursor-pointer">
+                    <select name="tahun" id="tahun" class="w-full h-[36px] appearance-none pl-3 pr-8 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition cursor-pointer">
                         <option value="">-- Pilih Tahun --</option>
                         @for ($t = $start_year; $t <= date('Y') + 1; $t++)
                             <option {{ $t == date('Y') ? 'selected' : '' }} value="{{ $t }}">{{ $t }}</option>
@@ -150,14 +150,14 @@
         </div>
 
         <!-- Add Shift By Date Form -->
-        <div class="p-4 bg-emerald-50/40 border border-emerald-200/80 rounded-xl space-y-3">
+        <div class="p-3.5 bg-emerald-50/40 border border-emerald-200/80 rounded-xl space-y-2.5">
             <h5 class="text-xs font-bold text-emerald-950 flex items-center gap-1.5">
-                <i class="ti ti-calendar-plus text-emerald-600 text-sm"></i>
+                <i class="ti ti-calendar-plus text-[#064e3b] text-sm"></i>
                 <span>Tambah Jadwal Khusus Tanggal</span>
             </h5>
             <form action="#" id="formJamkerjabydate" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
-                <div class="sm:col-span-5 space-y-1">
-                    <label class="block text-[11px] font-semibold text-slate-600">Tanggal <span class="text-rose-500">*</span></label>
+                <div class="sm:col-span-5 field-group">
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Tanggal <span class="text-rose-500">*</span></label>
                     <div class="relative">
                         <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                             <i class="ti ti-calendar text-base"></i>
@@ -167,17 +167,17 @@
                                name="tanggal" 
                                placeholder="Pilih tanggal..." 
                                autocomplete="off"
-                               class="flatpickr-date w-full pl-9 pr-3.5 py-2 text-xs sm:text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition cursor-pointer">
+                               class="flatpickr-date w-full h-[36px] pl-9 pr-3 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition cursor-pointer">
                     </div>
                 </div>
 
-                <div class="sm:col-span-5 space-y-1">
-                    <label class="block text-[11px] font-semibold text-slate-600">Shift Jam Kerja <span class="text-rose-500">*</span></label>
+                <div class="sm:col-span-5 field-group">
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Shift Jam Kerja <span class="text-rose-500">*</span></label>
                     <div class="relative">
                         <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                             <i class="ti ti-clock text-base"></i>
                         </div>
-                        <select name="kode_jam_kerja" id="kode_jam_kerja_bydate" class="w-full appearance-none pl-9 pr-8 py-2 text-xs sm:text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition cursor-pointer">
+                        <select name="kode_jam_kerja" id="kode_jam_kerja_bydate" class="w-full h-[36px] appearance-none pl-9 pr-8 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition cursor-pointer">
                             <option value="">-- Pilih Jam Kerja --</option>
                             @foreach ($jamkerja as $d)
                                 <option value="{{ $d->kode_jam_kerja }}">{{ $d->nama_jam_kerja }} ({{ $d->jam_masuk }} - {{ $d->jam_pulang }})</option>
@@ -190,7 +190,7 @@
                 </div>
 
                 <div class="sm:col-span-2">
-                    <button type="button" id="btnAddjamkerjabydate" class="w-full py-2 px-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-lg shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
+                    <button type="button" id="btnAddjamkerjabydate" class="w-full h-[36px] px-3 bg-[#064e3b] hover:bg-[#053e2f] text-white font-bold text-xs rounded-lg shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
                         <i class="ti ti-plus text-sm"></i>
                         <span>Tambah</span>
                     </button>
@@ -199,18 +199,18 @@
         </div>
 
         <!-- Table Listing Schedules By Date -->
-        <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
-            <div class="p-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-xs">
+        <div class="bg-white border border-slate-200/80 rounded-xl overflow-hidden shadow-2xs">
+            <div class="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-xs">
                 <span class="font-bold text-slate-800">Daftar Jadwal Khusus Pada Bulan Ini</span>
-                <span id="countByDate" class="text-slate-500 font-medium">0 jadwal</span>
+                <span id="countByDate" class="text-slate-500 font-semibold">0 jadwal</span>
             </div>
             <div class="overflow-x-auto">
                 <table class="w-full text-xs text-left">
-                    <thead class="bg-slate-100/80 text-slate-700 font-bold border-b border-slate-200">
+                    <thead class="bg-[#064e3b] text-white text-[11px] uppercase tracking-wider font-bold">
                         <tr>
-                            <th class="py-2.5 px-4">Tanggal</th>
-                            <th class="py-2.5 px-4">Shift Jam Kerja</th>
-                            <th class="py-2.5 px-4 text-center w-16">Aksi</th>
+                            <th class="py-2.5 px-3.5">Tanggal</th>
+                            <th class="py-2.5 px-3.5">Shift Jam Kerja</th>
+                            <th class="py-2.5 px-3.5 text-center w-16">Aksi</th>
                         </tr>
                     </thead>
                     <tbody id="getjamkerjabydate" class="divide-y divide-slate-100 text-slate-700">
@@ -245,15 +245,15 @@
 
         // Tab Switching
         $("#tabBtnDay").click(function() {
-            $(this).addClass('border-emerald-600 text-emerald-700').removeClass('border-transparent text-slate-500');
-            $("#tabBtnDate").removeClass('border-emerald-600 text-emerald-700').addClass('border-transparent text-slate-500');
+            $(this).addClass('border-[#064e3b] text-[#064e3b]').removeClass('border-transparent text-slate-500');
+            $("#tabBtnDate").removeClass('border-[#064e3b] text-[#064e3b]').addClass('border-transparent text-slate-500');
             $("#tabContentDay").removeClass('hidden');
             $("#tabContentDate").addClass('hidden');
         });
 
         $("#tabBtnDate").click(function() {
-            $(this).addClass('border-emerald-600 text-emerald-700').removeClass('border-transparent text-slate-500');
-            $("#tabBtnDay").removeClass('border-emerald-600 text-emerald-700').addClass('border-transparent text-slate-500');
+            $(this).addClass('border-[#064e3b] text-[#064e3b]').removeClass('border-transparent text-slate-500');
+            $("#tabBtnDay").removeClass('border-[#064e3b] text-[#064e3b]').addClass('border-transparent text-slate-500');
             $("#tabContentDate").removeClass('hidden');
             $("#tabContentDay").addClass('hidden');
             loadjamkerjabydate();
@@ -261,7 +261,7 @@
 
         // Form Set Jam Kerja Reguler Submit
         $("#formSetJamkerja").submit(function() {
-            $("#btnSimpanJamKerja").prop("disabled", true).html(
+            $("#btnSimpan").prop("disabled", true).html(
                 `<div class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></div> <span>Menyimpan...</span>`
             );
         });

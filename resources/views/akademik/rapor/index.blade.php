@@ -2,233 +2,281 @@
 @section('titlepage', 'Penilaian Pembelajaran')
 
 @section('content')
-<div class="space-y-5">
+    @php
+        $themeColor1 = $general_setting->theme_color_1 ?? '#064e3b';
+        $totalRombel = count($jadwalGrouped);
+        $totalTerkirim = $jadwalGrouped->filter(fn($d) => ($d->status_penilaian ?? 'draft') == 'terkirim')->count();
+        $totalDraft = $totalRombel - $totalTerkirim;
+        $taLabel = $semuaTa->firstWhere('kode_ta', $selectedKodeTa)->tahun_ajaran ?? '-';
+        $hasFilter = request('kode_unit') || (request('semester') && request('semester') != '1') || (request('kode_ta') && request('kode_ta') != ($activeTa->kode_ta ?? ''));
+    @endphp
 
-    <!-- ================= 1. PAGE HEADER (NO CARD) WITH RIGHT BREADCRUMB ================= -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1">
-        <!-- Title & Subtitle -->
+    <div class="w-full space-y-3.5" x-data="{ viewMode: localStorage.getItem('rapor_view_mode') || 'card' }"
+        x-init="$watch('viewMode', val => localStorage.setItem('rapor_view_mode', val))">
+
+        {{-- 1. Header --}}
         <div>
-            <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
-                <i class="ti ti-star text-emerald-600 text-2xl"></i>
-                <span>Penilaian Pembelajaran & Rapor</span>
-            </h1>
-            <p class="text-xs text-slate-500 mt-1">
-                Manajemen bobot penilaian, penginputan asesmen sumatif & SAS, serta status sinkronisasi nilai rapor
+            <h1 class="text-lg font-extrabold text-slate-800 tracking-tight leading-none">Penilaian Pembelajaran &amp; Rapor</h1>
+            <p class="text-[11px] font-medium text-slate-400 mt-1">
+                Manajemen bobot, asesmen sumatif &amp; SAS, serta status sinkronisasi rapor (TA <strong class="text-slate-600">{{ $taLabel }}</strong> &bull; Semester <strong class="text-slate-600">{{ $selectedSemester == 1 ? 'Ganjil' : 'Genap' }}</strong>).
             </p>
         </div>
 
-        <!-- Right Side: Breadcrumb Navigation -->
-        <div class="flex flex-col md:items-end">
-            <nav class="flex items-center text-xs text-slate-400 font-medium">
-                <a href="{{ route('dashboard.index') }}" class="hover:text-slate-700 transition flex items-center gap-1">
-                    <i class="ti ti-home text-sm"></i>
-                    <span>Dashboard</span>
-                </a>
-                <span class="mx-2 text-slate-300">/</span>
-                <span class="text-slate-500 flex items-center gap-1">
-                    <i class="ti ti-school text-sm"></i>
-                    <span>Akademik</span>
-                </span>
-                <span class="mx-2 text-slate-300">/</span>
-                <span class="font-bold text-slate-800">Penilaian</span>
-            </nav>
+        {{-- 2. Statistic Strip --}}
+        <div class="rounded-xl shadow-sm overflow-hidden text-white" style="background-color: {{ $themeColor1 }};">
+            <div class="grid grid-cols-3 divide-x divide-white/15">
+                <div class="p-3 sm:px-4 flex items-center justify-between gap-2">
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-white/75">Total Rombel</p>
+                        <p class="text-lg font-extrabold leading-tight mt-0.5">{{ number_format($totalRombel, 0, ',', '.') }}</p>
+                    </div>
+                    <div class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                        <i class="ti ti-clipboard-text text-base text-white"></i>
+                    </div>
+                </div>
+                <div class="p-3 sm:px-4 flex items-center justify-between gap-2">
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-white/75">Terkirim ke Rapor</p>
+                        <p class="text-lg font-extrabold leading-tight mt-0.5">{{ number_format($totalTerkirim, 0, ',', '.') }}</p>
+                    </div>
+                    <div class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                        <i class="ti ti-circle-check text-base text-white"></i>
+                    </div>
+                </div>
+                <div class="p-3 sm:px-4 flex items-center justify-between gap-2">
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-white/75">Draft / Belum Kirim</p>
+                        <p class="text-lg font-extrabold leading-tight mt-0.5">{{ number_format($totalDraft, 0, ',', '.') }}</p>
+                    </div>
+                    <div class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                        <i class="ti ti-clock text-base text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- 3. Filter Toolbar & View Switcher --}}
+        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm p-2.5">
+            <form action="{{ route('rapor.index') }}" method="GET" class="flex flex-col lg:flex-row items-stretch lg:items-center gap-2">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-1 min-w-0">
+                    <div class="relative">
+                        <select name="kode_ta"
+                            class="w-full h-[34px] pl-2.5 pr-7 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 bg-white appearance-none focus:outline-none focus:border-emerald-500 transition-colors cursor-pointer">
+                            @foreach ($semuaTa as $ta)
+                                <option value="{{ $ta->kode_ta }}" {{ $selectedKodeTa == $ta->kode_ta ? 'selected' : '' }}>
+                                    {{ $ta->tahun_ajaran }} {{ $ta->status == 1 ? '(Aktif)' : '' }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <i class="ti ti-chevron-down text-slate-400 text-xs absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    </div>
+
+                    <div class="relative">
+                        <select name="semester"
+                            class="w-full h-[34px] pl-2.5 pr-7 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 bg-white appearance-none focus:outline-none focus:border-emerald-500 transition-colors cursor-pointer">
+                            <option value="1" {{ $selectedSemester == 1 ? 'selected' : '' }}>Semester 1 (Ganjil)</option>
+                            <option value="2" {{ $selectedSemester == 2 ? 'selected' : '' }}>Semester 2 (Genap)</option>
+                        </select>
+                        <i class="ti ti-chevron-down text-slate-400 text-xs absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    </div>
+
+                    @if ((auth()->user()->kode_unit == 'U06' || auth()->user()->hasRole('super admin')) && !auth()->user()->hasRole('guru'))
+                        <div class="relative">
+                            <select name="kode_unit"
+                                class="w-full h-[34px] pl-2.5 pr-7 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 bg-white appearance-none focus:outline-none focus:border-emerald-500 transition-colors cursor-pointer">
+                                <option value="">Semua Unit</option>
+                                @foreach ($units as $u)
+                                    <option value="{{ $u->kode_unit }}" {{ request('kode_unit') == $u->kode_unit ? 'selected' : '' }}>
+                                        {{ $u->nama_unit }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            <i class="ti ti-chevron-down text-slate-400 text-xs absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        </div>
+                    @endif
+                </div>
+
+                <div class="flex items-center justify-between lg:justify-end gap-2 shrink-0">
+                    <div class="flex items-center gap-1.5">
+                        <button type="submit"
+                            class="h-[34px] px-3.5 rounded-lg text-white text-xs font-bold hover:opacity-90 transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                            style="background-color: {{ $themeColor1 }};">
+                            <i class="ti ti-search text-xs"></i>
+                            <span>Terapkan</span>
+                        </button>
+                        @if($hasFilter)
+                            <a href="{{ route('rapor.index') }}" title="Reset semua filter"
+                                class="h-[34px] w-[34px] rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 inline-flex items-center justify-center transition-colors">
+                                <i class="ti ti-refresh text-xs"></i>
+                            </a>
+                        @endif
+                    </div>
+
+                    {{-- View Mode Switcher --}}
+                    <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200/80 h-[34px]">
+                        <button type="button" @click="viewMode = 'card'"
+                            :class="viewMode === 'card' ? 'bg-white text-slate-800 shadow-xs' : 'text-slate-500 hover:text-slate-700'"
+                            class="h-[28px] px-2.5 rounded-md text-[11px] font-bold transition-all inline-flex items-center gap-1 cursor-pointer">
+                            <i class="ti ti-layout-grid text-xs"></i>
+                            <span class="hidden sm:inline">Kartu</span>
+                        </button>
+                        <button type="button" @click="viewMode = 'table'"
+                            :class="viewMode === 'table' ? 'bg-white text-slate-800 shadow-xs' : 'text-slate-500 hover:text-slate-700'"
+                            class="h-[28px] px-2.5 rounded-md text-[11px] font-bold transition-all inline-flex items-center gap-1 cursor-pointer">
+                            <i class="ti ti-table text-xs"></i>
+                            <span class="hidden sm:inline">Tabel</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        {{-- 4A. Card View (Compact Full-Width List) --}}
+        <div x-show="viewMode === 'card'" x-cloak class="space-y-2">
+            @forelse ($jadwalGrouped as $d)
+                <div class="bg-white rounded-xl border border-slate-200/80 shadow-xs hover:border-emerald-300/80 hover:shadow-sm transition-all p-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="flex items-center gap-3 min-w-0 flex-1">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/70 flex items-center justify-center shrink-0">
+                                <i class="ti ti-books text-lg" style="color: {{ $themeColor1 }};"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <h3 class="text-[13px] font-bold text-slate-800 truncate">{{ $d->mapel->nama_matpel ?? '-' }}</h3>
+                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/70">
+                                        Kelas {{ $d->kelas->nama_kelas ?? '-' }}
+                                    </span>
+                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200/80">
+                                        {{ $d->unit->nama_unit ?? '-' }}
+                                    </span>
+                                    @if(($d->status_penilaian ?? 'draft') == 'terkirim')
+                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+                                            <i class="ti ti-circle-check text-[10px]"></i> Terkirim
+                                        </span>
+                                    @else
+                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200/80">
+                                            <i class="ti ti-clock text-[10px]"></i> Draft
+                                        </span>
+                                    @endif
+                                </div>
+                                <div class="flex items-center gap-2 text-[11px] text-slate-500 mt-0.5 flex-wrap">
+                                    <span>Guru: <strong class="text-slate-700">{{ $d->guru->karyawan->nama_lengkap ?? ($d->guru->nama_guru ?? '-') }}</strong></span>
+                                    @if(!empty($d->mapel->kelompok))
+                                        <span class="text-slate-300">&bull;</span>
+                                        <span>Kelompok {{ $d->mapel->kelompok }}</span>
+                                    @endif
+                                    <span class="text-slate-300">&bull;</span>
+                                    <span>TA {{ $d->tahunAjaran->tahun_ajaran ?? '-' }} (Sem. {{ $d->semester == 1 ? 'Ganjil' : 'Genap' }})</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-end shrink-0 sm:pl-3 sm:border-l sm:border-slate-100">
+                            <a href="{{ route('penilaian.index', $d->id) }}"
+                                class="h-7 px-3 rounded-lg text-white text-[11px] font-bold hover:opacity-90 transition-all inline-flex items-center gap-1"
+                                style="background-color: {{ $themeColor1 }};">
+                                <i class="ti ti-chart-bar text-xs"></i>
+                                <span>Kelola Nilai</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <div class="bg-white rounded-xl border border-slate-200/80 p-8 text-center">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-2.5">
+                        <i class="ti ti-clipboard-off text-2xl"></i>
+                    </div>
+                    <h3 class="text-sm font-bold text-slate-700">Belum Ada Rombel Penilaian</h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Tidak ditemukan jadwal mata pelajaran aktif untuk dinilai pada periode ini.</p>
+                </div>
+            @endforelse
+        </div>
+
+        {{-- 4B. Table View --}}
+        <div x-show="viewMode === 'table'" x-cloak class="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="text-white" style="background-color: {{ $themeColor1 }};">
+                            <th colspan="7" class="px-3.5 py-2 border-b border-white/15">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <i class="ti ti-clipboard-text text-sm text-white/90"></i>
+                                        <span class="text-xs font-extrabold tracking-wide">Daftar Rombel Penilaian Mata Pelajaran</span>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-bold">{{ $totalRombel }} Rombel</span>
+                                </div>
+                            </th>
+                        </tr>
+                        <tr class="text-white/90 text-[10px] font-bold uppercase tracking-wider" style="background-color: {{ $themeColor1 }};">
+                            <th class="py-1.5 px-3 w-12 text-center">No</th>
+                            <th class="py-1.5 px-3">Mata Pelajaran</th>
+                            <th class="py-1.5 px-3 w-36">Kelas &amp; Unit</th>
+                            <th class="py-1.5 px-3">Guru Pengampu</th>
+                            <th class="py-1.5 px-3 w-32 text-center">Tahun &amp; Sem.</th>
+                            <th class="py-1.5 px-3 w-32 text-center">Status</th>
+                            <th class="py-1.5 px-3 w-28 text-center">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-xs">
+                        @forelse ($jadwalGrouped as $d)
+                            <tr class="hover:bg-slate-50/80 transition-colors">
+                                <td class="py-1.5 px-3 text-center font-semibold text-slate-400">{{ $loop->iteration }}</td>
+                                <td class="py-1.5 px-3">
+                                    <div class="font-bold text-slate-800">{{ $d->mapel->nama_matpel ?? '-' }}</div>
+                                    @if(!empty($d->mapel->kelompok))
+                                        <span class="text-[10px] text-slate-500">Kelompok {{ $d->mapel->kelompok }}</span>
+                                    @endif
+                                </td>
+                                <td class="py-1.5 px-3">
+                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/70 inline-block">
+                                        Kelas {{ $d->kelas->nama_kelas ?? '-' }}
+                                    </span>
+                                    <div class="text-[10px] text-slate-500 mt-0.5">{{ $d->unit->nama_unit ?? '-' }}</div>
+                                </td>
+                                <td class="py-1.5 px-3">
+                                    <div class="font-semibold text-slate-700">{{ $d->guru->karyawan->nama_lengkap ?? ($d->guru->nama_guru ?? '-') }}</div>
+                                    @if(!empty($d->guru->karyawan->npp))
+                                        <div class="text-[10px] font-mono text-slate-400">NPP: {{ $d->guru->karyawan->npp }}</div>
+                                    @endif
+                                </td>
+                                <td class="py-1.5 px-3 text-center">
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200/80">
+                                        Sem. {{ $d->semester == 1 ? 'Ganjil' : 'Genap' }}
+                                    </span>
+                                    <div class="text-[10px] font-mono text-slate-500 mt-0.5">{{ $d->tahunAjaran->tahun_ajaran ?? '-' }}</div>
+                                </td>
+                                <td class="py-1.5 px-3 text-center">
+                                    @if(($d->status_penilaian ?? 'draft') == 'terkirim')
+                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+                                            <i class="ti ti-circle-check text-[10px]"></i> Terkirim
+                                        </span>
+                                    @else
+                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200/80">
+                                            <i class="ti ti-clock text-[10px]"></i> Draft
+                                        </span>
+                                    @endif
+                                </td>
+                                <td class="py-1.5 px-3 text-center">
+                                    <a href="{{ route('penilaian.index', $d->id) }}"
+                                        class="h-7 px-2.5 rounded-lg text-white text-[11px] font-bold hover:opacity-90 transition-all inline-flex items-center gap-1"
+                                        style="background-color: {{ $themeColor1 }};">
+                                        <i class="ti ti-chart-bar text-xs"></i>
+                                        <span>Kelola</span>
+                                    </a>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="7" class="py-8 text-center text-slate-400">
+                                    <i class="ti ti-clipboard-off text-2xl block mb-1"></i>
+                                    <span class="text-xs font-medium">Belum ada rombel penilaian.</span>
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
-
-    <!-- ================= 2. FILTER & SEARCH TOOLBAR ================= -->
-    <form action="{{ route('rapor.index') }}" method="GET" class="w-full">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 w-full">
-            <!-- Tahun Ajaran Filter -->
-            <div class="relative">
-                <i class="ti ti-calendar-event absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none"></i>
-                <select name="kode_ta" class="w-full pl-9 pr-8 py-2.5 text-sm bg-white border border-slate-300/90 rounded-lg text-slate-700 font-medium shadow-xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
-                    @foreach ($semuaTa as $ta)
-                        <option value="{{ $ta->kode_ta }}" {{ $selectedKodeTa == $ta->kode_ta ? 'selected' : '' }}>
-                            {{ $ta->tahun_ajaran }} {{ $ta->status == 1 ? '(Aktif)' : '' }}
-                        </option>
-                    @endforeach
-                </select>
-            </div>
-
-            <!-- Semester Filter -->
-            <div class="relative">
-                <i class="ti ti-clock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none"></i>
-                <select name="semester" class="w-full pl-9 pr-8 py-2.5 text-sm bg-white border border-slate-300/90 rounded-lg text-slate-700 font-medium shadow-xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
-                    <option value="1" {{ $selectedSemester == 1 ? 'selected' : '' }}>Semester 1 (Ganjil)</option>
-                    <option value="2" {{ $selectedSemester == 2 ? 'selected' : '' }}>Semester 2 (Genap)</option>
-                </select>
-            </div>
-
-            <!-- Unit Filter (If Super Admin / Multi-Unit) -->
-            @if ((auth()->user()->kode_unit == 'U06' || auth()->user()->hasRole('super admin')) && !auth()->user()->hasRole('guru'))
-                <div class="relative">
-                    <i class="ti ti-building absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none"></i>
-                    <select name="kode_unit" class="w-full pl-9 pr-8 py-2.5 text-sm bg-white border border-slate-300/90 rounded-lg text-slate-700 font-medium shadow-xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
-                        <option value="">Semua Unit</option>
-                        @foreach ($units as $u)
-                            <option value="{{ $u->kode_unit }}" {{ request('kode_unit') == $u->kode_unit ? 'selected' : '' }}>
-                                {{ $u->nama_unit }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-            @endif
-
-            <!-- Filter Buttons -->
-            <div class="flex items-center gap-2">
-                <button type="submit" class="flex-1 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-lg shadow-xs transition inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
-                    <i class="ti ti-search text-base"></i>
-                    <span>Terapkan Filter</span>
-                </button>
-
-                @if(request('kode_unit') || (request('semester') && request('semester') != '1') || (request('kode_ta') && request('kode_ta') != ($activeTa->kode_ta ?? '')))
-                    <a href="{{ route('rapor.index') }}" class="py-2.5 px-3 bg-white hover:bg-slate-100 text-slate-600 border border-slate-300/90 rounded-lg font-semibold text-sm transition inline-flex items-center justify-center shrink-0 shadow-xs" title="Reset Filter">
-                        <i class="ti ti-refresh text-base"></i>
-                    </a>
-                @endif
-            </div>
-        </div>
-    </form>
-
-    <!-- ================= 3. DATA TABLE (SEAMLESS SOLID GREEN HEADER) ================= -->
-    <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-        
-        <!-- Seamless Solid Green Card Header -->
-        <div class="px-5 pt-4 pb-2.5 bg-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white border-0">
-            <div class="flex items-center gap-2.5">
-                <div class="w-7 h-7 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/20 shadow-2xs">
-                    <i class="ti ti-clipboard-text"></i>
-                </div>
-                <h3 class="text-sm font-extrabold text-white tracking-tight">Daftar Rombel Penilaian Mata Pelajaran</h3>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white border border-white/30 shadow-2xs backdrop-blur-xs">
-                    {{ count($jadwalGrouped) }} rombel
-                </span>
-            </div>
-            <div class="text-xs text-emerald-100 font-medium">
-                Tahun Ajaran: <span class="font-bold text-white">{{ $semuaTa->firstWhere('kode_ta', $selectedKodeTa)->tahun_ajaran ?? '-' }}</span> | Semester: <span class="font-bold text-white">{{ $selectedSemester == 1 ? 'Ganjil' : 'Genap' }}</span>
-            </div>
-        </div>
-
-        <!-- Responsive Table Container -->
-        <div class="overflow-x-auto bg-emerald-900">
-            <table class="w-full min-w-[1050px] text-left text-xs sm:text-sm border-0 border-collapse">
-                <!-- Matching Solid Green Table Header -->
-                <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-t-0 border-b border-emerald-950/80">
-                    <tr class="border-0 border-t-0">
-                        <th class="py-2.5 px-3.5 w-14 text-center text-emerald-100 border-0 border-t-0 whitespace-nowrap">No</th>
-                        <th class="py-2.5 px-3.5 min-w-[240px] text-emerald-100 border-0 border-t-0">Mata Pelajaran</th>
-                        <th class="py-2.5 px-3.5 text-center w-36 text-emerald-100 border-0 border-t-0 whitespace-nowrap">Kelas & Unit</th>
-                        <th class="py-2.5 px-3.5 min-w-[220px] text-emerald-100 border-0 border-t-0">Guru Pengampu</th>
-                        <th class="py-2.5 px-3.5 text-center w-36 text-emerald-100 border-0 border-t-0 whitespace-nowrap">Tahun & Semester</th>
-                        <th class="py-2.5 px-3.5 text-center w-36 text-emerald-100 border-0 border-t-0 whitespace-nowrap">Status Penilaian</th>
-                        <th class="py-2.5 px-3.5 text-center w-40 text-emerald-100 border-0 border-t-0 whitespace-nowrap">Aksi</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100 text-slate-700 font-medium bg-white">
-                    @forelse ($jadwalGrouped as $d)
-                        <tr class="hover:bg-slate-50/80 transition-colors group">
-                            <!-- No Index -->
-                            <td class="py-3 px-3.5 text-center text-slate-400 font-bold text-xs whitespace-nowrap">
-                                <span class="w-6 h-6 rounded-md bg-slate-100 group-hover:bg-emerald-50 group-hover:text-emerald-700 group-hover:border group-hover:border-emerald-200 inline-flex items-center justify-center font-bold text-slate-600 transition text-[11px]">
-                                    {{ $loop->iteration }}
-                                </span>
-                            </td>
-
-                            <!-- Mata Pelajaran -->
-                            <td class="py-3 px-3.5">
-                                <div class="flex items-center gap-2.5">
-                                    <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/80 flex items-center justify-center text-xs shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition shadow-2xs">
-                                        <i class="ti ti-books text-base"></i>
-                                    </div>
-                                    <div>
-                                        <span class="font-bold text-slate-900 group-hover:text-emerald-800 transition text-xs sm:text-sm block">
-                                            {{ $d->mapel->nama_matpel ?? '-' }}
-                                        </span>
-                                        @if(!empty($d->mapel->kelompok))
-                                            <span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200 inline-block mt-0.5">
-                                                Kelompok {{ $d->mapel->kelompok }}
-                                            </span>
-                                        @endif
-                                    </div>
-                                </div>
-                            </td>
-
-                            <!-- Kelas & Unit -->
-                            <td class="py-3 px-3.5 text-center whitespace-nowrap">
-                                <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/80 shadow-2xs block mb-1">
-                                    Kelas {{ $d->kelas->nama_kelas ?? '-' }}
-                                </span>
-                                <span class="text-[10px] font-semibold text-slate-500 block">
-                                    {{ $d->unit->nama_unit ?? '-' }}
-                                </span>
-                            </td>
-
-                            <!-- Guru Pengampu -->
-                            <td class="py-3 px-3.5">
-                                <div class="flex items-center gap-2">
-                                    <div class="w-6.5 h-6.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center text-xs shrink-0">
-                                        <i class="ti ti-user"></i>
-                                    </div>
-                                    <div>
-                                        <span class="font-bold text-slate-800 text-xs block">
-                                            {{ $d->guru->karyawan->nama_lengkap ?? ($d->guru->nama_guru ?? '-') }}
-                                        </span>
-                                        @if(!empty($d->guru->karyawan->npp))
-                                            <span class="text-[10px] text-slate-400 font-mono">NPP: {{ $d->guru->karyawan->npp }}</span>
-                                        @endif
-                                    </div>
-                                </div>
-                            </td>
-
-                            <!-- Tahun & Semester -->
-                            <td class="py-3 px-3.5 text-center whitespace-nowrap">
-                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200 block mb-1">
-                                    Semester {{ $d->semester == 1 ? 'Ganjil' : 'Genap' }}
-                                </span>
-                                <span class="text-[11px] font-mono font-medium text-slate-500">
-                                    {{ $d->tahunAjaran->tahun_ajaran ?? '-' }}
-                                </span>
-                            </td>
-
-                            <!-- Status Penilaian -->
-                            <td class="py-3 px-3.5 text-center whitespace-nowrap">
-                                @if(($d->status_penilaian ?? 'draft') == 'terkirim')
-                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-2xs">
-                                        <i class="ti ti-circle-check text-xs"></i> Terkirim ke Rapor
-                                    </span>
-                                @else
-                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">
-                                        <i class="ti ti-clock text-xs"></i> Draft / Belum Kirim
-                                    </span>
-                                @endif
-                            </td>
-
-                            <!-- Aksi -->
-                            <td class="py-3 px-3.5 text-center whitespace-nowrap">
-                                <a href="{{ route('penilaian.index', $d->id) }}" 
-                                   class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition active:scale-95 cursor-pointer">
-                                    <i class="ti ti-chart-bar text-sm"></i>
-                                    <span>Kelola Nilai</span>
-                                </a>
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="7" class="p-12 text-center text-slate-400">
-                                <div class="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center mx-auto mb-3 text-slate-400 text-2xl">
-                                    <i class="ti ti-clipboard-off"></i>
-                                </div>
-                                <h4 class="text-sm font-bold text-slate-800">Belum Ada Rombel Penilaian</h4>
-                                <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
-                                    Tidak ditemukan jadwal mata pelajaran aktif yang dapat dinilai pada tahun ajaran dan semester ini.
-                                </p>
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-</div>
 @endsection

@@ -21,14 +21,14 @@
         <div class="flex items-center gap-2">
             <a href="{{ route('pendaftaranonline.cetak', Crypt::encrypt($pendaftaran->no_register)) }}"
                target="_blank"
-               class="px-3.5 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-xs font-bold shadow-2xs transition inline-flex items-center gap-1.5 cursor-pointer active:scale-95">
+               class="inline-flex items-center gap-1.5 h-[34px] px-3.5 bg-white border border-slate-200/80 hover:bg-slate-50 text-slate-700 rounded-lg text-xs font-bold shadow-2xs transition cursor-pointer active:scale-95">
                 <i class="ti ti-printer text-base"></i>
                 <span>Cetak PDF</span>
             </a>
             @if(!empty($pendaftaran->no_pendaftaran))
                 <a href="{{ route('pendaftaran.cetak-id-card', Crypt::encrypt($pendaftaran->no_pendaftaran)) }}"
                    target="_blank"
-                   class="px-3.5 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-xs font-bold shadow-2xs transition inline-flex items-center gap-1.5 cursor-pointer active:scale-95">
+                   class="inline-flex items-center gap-1.5 h-[34px] px-4 bg-[#064e3b] hover:opacity-90 text-white rounded-lg text-xs font-bold shadow-xs transition cursor-pointer active:scale-95">
                     <i class="ti ti-id-badge text-base"></i>
                     <span>Cetak ID Card</span>
                 </a>
@@ -101,11 +101,11 @@
 
         <!-- ================= A. DATA PRIBADI CALON SANTRI ================= -->
         <div class="space-y-3">
-            <div class="bg-slate-100 border-l-4 border-emerald-700 px-3.5 py-1.5 rounded-r flex items-center justify-between">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900">
+            <div class="text-white px-3.5 py-2 rounded-t-lg flex items-center justify-between" style="background-color: #064e3b;">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-white">
                     A. Data Pribadi Calon Santri
                 </h3>
-                <span class="text-[10px] font-semibold text-slate-500 uppercase">Biodata Calon Santri</span>
+                <span class="text-[10px] font-semibold text-white/75 uppercase">Biodata Calon Santri</span>
             </div>
 
             <div class="flex flex-col md:flex-row gap-5 items-start">
@@ -114,28 +114,28 @@
                     <table class="w-full text-xs border-collapse">
                         <tbody class="divide-y divide-slate-100">
                             <tr class="hover:bg-slate-50/60 transition">
-                                <td class="py-2.5 px-3 text-slate-400 font-bold w-7 text-center">1.</td>
-                                <td class="py-2.5 px-2 text-slate-600 font-medium w-40 sm:w-48">Nomor Register</td>
-                                <td class="py-2.5 px-1 text-slate-400 font-bold w-3 text-center">:</td>
-                                <td class="py-2.5 px-3 text-slate-900 font-bold">{{ $pendaftaran->no_register }}</td>
+                                <td class="py-1.5 px-3 text-slate-400 font-bold w-7 text-center">1.</td>
+                                <td class="py-1.5 px-2 text-slate-600 font-medium w-40 sm:w-48">Nomor Register</td>
+                                <td class="py-1.5 px-1 text-slate-400 font-bold w-3 text-center">:</td>
+                                <td class="py-1.5 px-3 text-slate-900 font-bold">{{ $pendaftaran->no_register }}</td>
                             </tr>
                             <tr class="hover:bg-slate-50/60 transition bg-slate-50/30">
-                                <td class="py-2.5 px-3 text-slate-400 font-bold text-center">2.</td>
-                                <td class="py-2.5 px-2 text-slate-600 font-medium">NISN (Nomor Induk Siswa Nasional)</td>
-                                <td class="py-2.5 px-1 text-slate-400 font-bold text-center">:</td>
-                                <td class="py-2.5 px-3 text-slate-900 font-semibold">{{ $pendaftaran->nisn ?: '-' }}</td>
+                                <td class="py-1.5 px-3 text-slate-400 font-bold text-center">2.</td>
+                                <td class="py-1.5 px-2 text-slate-600 font-medium">NISN (Nomor Induk Siswa Nasional)</td>
+                                <td class="py-1.5 px-1 text-slate-400 font-bold text-center">:</td>
+                                <td class="py-1.5 px-3 text-slate-900 font-semibold">{{ $pendaftaran->nisn ?: '-' }}</td>
                             </tr>
                             <tr class="hover:bg-slate-50/60 transition">
-                                <td class="py-2.5 px-3 text-slate-400 font-bold text-center">3.</td>
-                                <td class="py-2.5 px-2 text-slate-600 font-medium">Nama Lengkap</td>
-                                <td class="py-2.5 px-1 text-slate-400 font-bold text-center">:</td>
-                                <td class="py-2.5 px-3 text-slate-900 font-bold text-sm">{{ ucwords(strtolower($pendaftaran->nama_lengkap)) }}</td>
+                                <td class="py-1.5 px-3 text-slate-400 font-bold text-center">3.</td>
+                                <td class="py-1.5 px-2 text-slate-600 font-medium">Nama Lengkap</td>
+                                <td class="py-1.5 px-1 text-slate-400 font-bold text-center">:</td>
+                                <td class="py-1.5 px-3 text-slate-900 font-bold text-sm">{{ ucwords(strtolower($pendaftaran->nama_lengkap)) }}</td>
                             </tr>
                             <tr class="hover:bg-slate-50/60 transition bg-slate-50/30">
-                                <td class="py-2.5 px-3 text-slate-400 font-bold text-center">4.</td>
-                                <td class="py-2.5 px-2 text-slate-600 font-medium">Jenis Kelamin</td>
-                                <td class="py-2.5 px-1 text-slate-400 font-bold text-center">:</td>
-                                <td class="py-2.5 px-3 text-slate-900 font-semibold">
+                                <td class="py-1.5 px-3 text-slate-400 font-bold text-center">4.</td>
+                                <td class="py-1.5 px-2 text-slate-600 font-medium">Jenis Kelamin</td>
+                                <td class="py-1.5 px-1 text-slate-400 font-bold text-center">:</td>
+                                <td class="py-1.5 px-3 text-slate-900 font-semibold">
                                     <span class="inline-flex items-center gap-1.5">
                                         <i class="ti {{ $pendaftaran->jenis_kelamin == 'L' ? 'ti-gender-male text-blue-600' : 'ti-gender-female text-rose-500' }} text-sm"></i>
                                         <span>{{ $pendaftaran->jenis_kelamin == 'L' ? 'Laki-laki' : 'Perempuan' }}</span>
@@ -143,37 +143,37 @@
                                 </td>
                             </tr>
                             <tr class="hover:bg-slate-50/60 transition">
-                                <td class="py-2.5 px-3 text-slate-400 font-bold text-center">5.</td>
-                                <td class="py-2.5 px-2 text-slate-600 font-medium">Tempat & Tanggal Lahir</td>
-                                <td class="py-2.5 px-1 text-slate-400 font-bold text-center">:</td>
-                                <td class="py-2.5 px-3 text-slate-900 font-semibold">
+                                <td class="py-1.5 px-3 text-slate-400 font-bold text-center">5.</td>
+                                <td class="py-1.5 px-2 text-slate-600 font-medium">Tempat & Tanggal Lahir</td>
+                                <td class="py-1.5 px-1 text-slate-400 font-bold text-center">:</td>
+                                <td class="py-1.5 px-3 text-slate-900 font-semibold">
                                     {{ !empty($pendaftaran->tempat_lahir) ? textCamelCase($pendaftaran->tempat_lahir) : '-' }}, 
                                     {{ !empty($pendaftaran->tanggal_lahir) ? DateToIndo($pendaftaran->tanggal_lahir) : '-' }}
                                 </td>
                             </tr>
                             <tr class="hover:bg-slate-50/60 transition bg-slate-50/30">
-                                <td class="py-2.5 px-3 text-slate-400 font-bold text-center">6.</td>
-                                <td class="py-2.5 px-2 text-slate-600 font-medium">Urutan Anak</td>
-                                <td class="py-2.5 px-1 text-slate-400 font-bold text-center">:</td>
-                                <td class="py-2.5 px-3 text-slate-900 font-semibold">{{ $pendaftaran->anak_ke ? 'Anak ke-' . $pendaftaran->anak_ke : '-' }}</td>
+                                <td class="py-1.5 px-3 text-slate-400 font-bold text-center">6.</td>
+                                <td class="py-1.5 px-2 text-slate-600 font-medium">Urutan Anak</td>
+                                <td class="py-1.5 px-1 text-slate-400 font-bold text-center">:</td>
+                                <td class="py-1.5 px-3 text-slate-900 font-semibold">{{ $pendaftaran->anak_ke ? 'Anak ke-' . $pendaftaran->anak_ke : '-' }}</td>
                             </tr>
                             <tr class="hover:bg-slate-50/60 transition">
-                                <td class="py-2.5 px-3 text-slate-400 font-bold text-center">7.</td>
-                                <td class="py-2.5 px-2 text-slate-600 font-medium">Jumlah Saudara</td>
-                                <td class="py-2.5 px-1 text-slate-400 font-bold text-center">:</td>
-                                <td class="py-2.5 px-3 text-slate-900 font-semibold">{{ $pendaftaran->jumlah_saudara ? $pendaftaran->jumlah_saudara . ' Bersaudara' : '-' }}</td>
+                                <td class="py-1.5 px-3 text-slate-400 font-bold text-center">7.</td>
+                                <td class="py-1.5 px-2 text-slate-600 font-medium">Jumlah Saudara</td>
+                                <td class="py-1.5 px-1 text-slate-400 font-bold text-center">:</td>
+                                <td class="py-1.5 px-3 text-slate-900 font-semibold">{{ $pendaftaran->jumlah_saudara ? $pendaftaran->jumlah_saudara . ' Bersaudara' : '-' }}</td>
                             </tr>
                             <tr class="hover:bg-slate-50/60 transition bg-slate-50/30">
-                                <td class="py-2.5 px-3 text-slate-400 font-bold text-center">8.</td>
-                                <td class="py-2.5 px-2 text-slate-600 font-medium">No. HP / WhatsApp</td>
-                                <td class="py-2.5 px-1 text-slate-400 font-bold text-center">:</td>
-                                <td class="py-2.5 px-3 text-slate-900 font-semibold">{{ $pendaftaran->no_hp ?: '-' }}</td>
+                                <td class="py-1.5 px-3 text-slate-400 font-bold text-center">8.</td>
+                                <td class="py-1.5 px-2 text-slate-600 font-medium">No. HP / WhatsApp</td>
+                                <td class="py-1.5 px-1 text-slate-400 font-bold text-center">:</td>
+                                <td class="py-1.5 px-3 text-slate-900 font-semibold">{{ $pendaftaran->no_hp ?: '-' }}</td>
                             </tr>
                             <tr class="hover:bg-slate-50/60 transition">
-                                <td class="py-2.5 px-3 text-slate-400 font-bold text-center">9.</td>
-                                <td class="py-2.5 px-2 text-slate-600 font-medium">Email</td>
-                                <td class="py-2.5 px-1 text-slate-400 font-bold text-center">:</td>
-                                <td class="py-2.5 px-3 text-slate-900 font-semibold">{{ $pendaftaran->email ?: '-' }}</td>
+                                <td class="py-1.5 px-3 text-slate-400 font-bold text-center">9.</td>
+                                <td class="py-1.5 px-2 text-slate-600 font-medium">Email</td>
+                                <td class="py-1.5 px-1 text-slate-400 font-bold text-center">:</td>
+                                <td class="py-1.5 px-3 text-slate-900 font-semibold">{{ $pendaftaran->email ?: '-' }}</td>
                             </tr>
                         </tbody>
                     </table>
@@ -203,21 +203,21 @@
 
         <!-- ================= B. ASAL SEKOLAH ================= -->
         <div class="space-y-3">
-            <div class="bg-slate-100 border-l-4 border-emerald-700 px-3.5 py-1.5 rounded-r flex items-center justify-between">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900">
+            <div class="text-white px-3.5 py-2 rounded-t-lg flex items-center justify-between" style="background-color: #064e3b;">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-white">
                     B. Asal Sekolah
                 </h3>
-                <span class="text-[10px] font-semibold text-slate-500 uppercase">Riwayat Pendidikan</span>
+                <span class="text-[10px] font-semibold text-white/75 uppercase">Riwayat Pendidikan</span>
             </div>
 
             <div class="border border-slate-200 rounded-lg overflow-hidden">
                 <table class="w-full text-xs border-collapse">
                     <tbody class="divide-y divide-slate-100">
                         <tr class="hover:bg-slate-50/60 transition">
-                            <td class="py-2.5 px-3 text-slate-400 font-bold w-7 text-center">1.</td>
-                            <td class="py-2.5 px-2 text-slate-600 font-medium w-40 sm:w-48">Nama Asal Sekolah / Madrasah</td>
-                            <td class="py-2.5 px-1 text-slate-400 font-bold w-3 text-center">:</td>
-                            <td class="py-2.5 px-3 text-slate-900 font-semibold">{{ $pendaftaran->asal_sekolah ?: '-' }}</td>
+                            <td class="py-1.5 px-3 text-slate-400 font-bold w-7 text-center">1.</td>
+                            <td class="py-1.5 px-2 text-slate-600 font-medium w-40 sm:w-48">Nama Asal Sekolah / Madrasah</td>
+                            <td class="py-1.5 px-1 text-slate-400 font-bold w-3 text-center">:</td>
+                            <td class="py-1.5 px-3 text-slate-900 font-semibold">{{ $pendaftaran->asal_sekolah ?: '-' }}</td>
                         </tr>
                     </tbody>
                 </table>
@@ -226,51 +226,51 @@
 
         <!-- ================= C. ALAMAT DAN TEMPAT TINGGAL ================= -->
         <div class="space-y-3">
-            <div class="bg-slate-100 border-l-4 border-emerald-700 px-3.5 py-1.5 rounded-r flex items-center justify-between">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900">
+            <div class="text-white px-3.5 py-2 rounded-t-lg flex items-center justify-between" style="background-color: #064e3b;">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-white">
                     C. Alamat dan Domisili
                 </h3>
-                <span class="text-[10px] font-semibold text-slate-500 uppercase">Tempat Tinggal</span>
+                <span class="text-[10px] font-semibold text-white/75 uppercase">Tempat Tinggal</span>
             </div>
 
             <div class="border border-slate-200 rounded-lg overflow-hidden">
                 <table class="w-full text-xs border-collapse">
                     <tbody class="divide-y divide-slate-100">
                         <tr class="hover:bg-slate-50/60 transition">
-                            <td class="py-2.5 px-3 text-slate-400 font-bold w-7 text-center align-top">1.</td>
-                            <td class="py-2.5 px-2 text-slate-600 font-medium w-40 sm:w-48 align-top">Alamat Lengkap / Kp. / Jalan</td>
-                            <td class="py-2.5 px-1 text-slate-400 font-bold w-3 text-center align-top">:</td>
-                            <td class="py-2.5 px-3 text-slate-900 font-semibold align-top leading-relaxed">{{ textCamelCase($pendaftaran->alamat ?: '-') }}</td>
+                            <td class="py-1.5 px-3 text-slate-400 font-bold w-7 text-center align-top">1.</td>
+                            <td class="py-1.5 px-2 text-slate-600 font-medium w-40 sm:w-48 align-top">Alamat Lengkap / Kp. / Jalan</td>
+                            <td class="py-1.5 px-1 text-slate-400 font-bold w-3 text-center align-top">:</td>
+                            <td class="py-1.5 px-3 text-slate-900 font-semibold align-top leading-relaxed">{{ textCamelCase($pendaftaran->alamat ?: '-') }}</td>
                         </tr>
                         <tr class="hover:bg-slate-50/60 transition bg-slate-50/30">
-                            <td class="py-2.5 px-3 text-slate-400 font-bold text-center">2.</td>
-                            <td class="py-2.5 px-2 text-slate-600 font-medium">Desa / Kelurahan</td>
-                            <td class="py-2.5 px-1 text-slate-400 font-bold text-center">:</td>
-                            <td class="py-2.5 px-3 text-slate-900 font-semibold">{{ textCamelCase($pendaftaran->desa ?: '-') }}</td>
+                            <td class="py-1.5 px-3 text-slate-400 font-bold text-center">2.</td>
+                            <td class="py-1.5 px-2 text-slate-600 font-medium">Desa / Kelurahan</td>
+                            <td class="py-1.5 px-1 text-slate-400 font-bold text-center">:</td>
+                            <td class="py-1.5 px-3 text-slate-900 font-semibold">{{ textCamelCase($pendaftaran->desa ?: '-') }}</td>
                         </tr>
                         <tr class="hover:bg-slate-50/60 transition">
-                            <td class="py-2.5 px-3 text-slate-400 font-bold text-center">3.</td>
-                            <td class="py-2.5 px-2 text-slate-600 font-medium">Kecamatan</td>
-                            <td class="py-2.5 px-1 text-slate-400 font-bold text-center">:</td>
-                            <td class="py-2.5 px-3 text-slate-900 font-semibold">{{ textCamelCase($pendaftaran->kecamatan ?: '-') }}</td>
+                            <td class="py-1.5 px-3 text-slate-400 font-bold text-center">3.</td>
+                            <td class="py-1.5 px-2 text-slate-600 font-medium">Kecamatan</td>
+                            <td class="py-1.5 px-1 text-slate-400 font-bold text-center">:</td>
+                            <td class="py-1.5 px-3 text-slate-900 font-semibold">{{ textCamelCase($pendaftaran->kecamatan ?: '-') }}</td>
                         </tr>
                         <tr class="hover:bg-slate-50/60 transition bg-slate-50/30">
-                            <td class="py-2.5 px-3 text-slate-400 font-bold text-center">4.</td>
-                            <td class="py-2.5 px-2 text-slate-600 font-medium">Kabupaten / Kota</td>
-                            <td class="py-2.5 px-1 text-slate-400 font-bold text-center">:</td>
-                            <td class="py-2.5 px-3 text-slate-900 font-semibold">{{ textCamelCase($pendaftaran->kabupaten ?: '-') }}</td>
+                            <td class="py-1.5 px-3 text-slate-400 font-bold text-center">4.</td>
+                            <td class="py-1.5 px-2 text-slate-600 font-medium">Kabupaten / Kota</td>
+                            <td class="py-1.5 px-1 text-slate-400 font-bold text-center">:</td>
+                            <td class="py-1.5 px-3 text-slate-900 font-semibold">{{ textCamelCase($pendaftaran->kabupaten ?: '-') }}</td>
                         </tr>
                         <tr class="hover:bg-slate-50/60 transition">
-                            <td class="py-2.5 px-3 text-slate-400 font-bold text-center">5.</td>
-                            <td class="py-2.5 px-2 text-slate-600 font-medium">Provinsi</td>
-                            <td class="py-2.5 px-1 text-slate-400 font-bold text-center">:</td>
-                            <td class="py-2.5 px-3 text-slate-900 font-semibold">{{ textCamelCase($pendaftaran->provinsi ?: '-') }}</td>
+                            <td class="py-1.5 px-3 text-slate-400 font-bold text-center">5.</td>
+                            <td class="py-1.5 px-2 text-slate-600 font-medium">Provinsi</td>
+                            <td class="py-1.5 px-1 text-slate-400 font-bold text-center">:</td>
+                            <td class="py-1.5 px-3 text-slate-900 font-semibold">{{ textCamelCase($pendaftaran->provinsi ?: '-') }}</td>
                         </tr>
                         <tr class="hover:bg-slate-50/60 transition bg-slate-50/30">
-                            <td class="py-2.5 px-3 text-slate-400 font-bold text-center">6.</td>
-                            <td class="py-2.5 px-2 text-slate-600 font-medium">Kode Pos</td>
-                            <td class="py-2.5 px-1 text-slate-400 font-bold text-center">:</td>
-                            <td class="py-2.5 px-3 text-slate-900 font-semibold">{{ $pendaftaran->kode_pos ?: '-' }}</td>
+                            <td class="py-1.5 px-3 text-slate-400 font-bold text-center">6.</td>
+                            <td class="py-1.5 px-2 text-slate-600 font-medium">Kode Pos</td>
+                            <td class="py-1.5 px-1 text-slate-400 font-bold text-center">:</td>
+                            <td class="py-1.5 px-3 text-slate-900 font-semibold">{{ $pendaftaran->kode_pos ?: '-' }}</td>
                         </tr>
                     </tbody>
                 </table>
@@ -279,75 +279,75 @@
 
         <!-- ================= D. INFORMASI ORANG TUA / WALI ================= -->
         <div class="space-y-3">
-            <div class="bg-slate-100 border-l-4 border-emerald-700 px-3.5 py-1.5 rounded-r flex items-center justify-between">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900">
+            <div class="text-white px-3.5 py-2 rounded-t-lg flex items-center justify-between" style="background-color: #064e3b;">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-white">
                     D. Informasi Orang Tua / Wali
                 </h3>
-                <span class="text-[10px] font-semibold text-slate-500 uppercase">Data Keluarga</span>
+                <span class="text-[10px] font-semibold text-white/75 uppercase">Data Keluarga</span>
             </div>
 
             <div class="border border-slate-200 rounded-lg overflow-hidden">
                 <table class="w-full text-xs border-collapse">
                     <tbody class="divide-y divide-slate-100">
                         <tr class="hover:bg-slate-50/60 transition bg-slate-50/30">
-                            <td class="py-2.5 px-3 text-slate-400 font-bold w-7 text-center">1.</td>
-                            <td class="py-2.5 px-2 text-slate-600 font-medium w-40 sm:w-48">Nomor Kartu Keluarga (KK)</td>
-                            <td class="py-2.5 px-1 text-slate-400 font-bold w-3 text-center">:</td>
-                            <td class="py-2.5 px-3 text-slate-900 font-semibold">{{ $pendaftaran->no_kk ?: '-' }}</td>
+                            <td class="py-1.5 px-3 text-slate-400 font-bold w-7 text-center">1.</td>
+                            <td class="py-1.5 px-2 text-slate-600 font-medium w-40 sm:w-48">Nomor Kartu Keluarga (KK)</td>
+                            <td class="py-1.5 px-1 text-slate-400 font-bold w-3 text-center">:</td>
+                            <td class="py-1.5 px-3 text-slate-900 font-semibold">{{ $pendaftaran->no_kk ?: '-' }}</td>
                         </tr>
                         <tr class="hover:bg-slate-50/60 transition">
-                            <td class="py-2.5 px-3 text-slate-400 font-bold text-center">2.</td>
-                            <td class="py-2.5 px-2 text-slate-600 font-medium">NIK Ayah Kandung</td>
-                            <td class="py-2.5 px-1 text-slate-400 font-bold text-center">:</td>
-                            <td class="py-2.5 px-3 text-slate-900 font-semibold">{{ $pendaftaran->nik_ayah ?: '-' }}</td>
+                            <td class="py-1.5 px-3 text-slate-400 font-bold text-center">2.</td>
+                            <td class="py-1.5 px-2 text-slate-600 font-medium">NIK Ayah Kandung</td>
+                            <td class="py-1.5 px-1 text-slate-400 font-bold text-center">:</td>
+                            <td class="py-1.5 px-3 text-slate-900 font-semibold">{{ $pendaftaran->nik_ayah ?: '-' }}</td>
                         </tr>
                         <tr class="hover:bg-slate-50/60 transition bg-slate-50/30">
-                            <td class="py-2.5 px-3 text-slate-400 font-bold text-center">3.</td>
-                            <td class="py-2.5 px-2 text-slate-600 font-medium">Nama Lengkap Ayah</td>
-                            <td class="py-2.5 px-1 text-slate-400 font-bold text-center">:</td>
-                            <td class="py-2.5 px-3 text-slate-900 font-bold">{{ textCamelCase($pendaftaran->nama_ayah ?: '-') }}</td>
+                            <td class="py-1.5 px-3 text-slate-400 font-bold text-center">3.</td>
+                            <td class="py-1.5 px-2 text-slate-600 font-medium">Nama Lengkap Ayah</td>
+                            <td class="py-1.5 px-1 text-slate-400 font-bold text-center">:</td>
+                            <td class="py-1.5 px-3 text-slate-900 font-bold">{{ textCamelCase($pendaftaran->nama_ayah ?: '-') }}</td>
                         </tr>
                         <tr class="hover:bg-slate-50/60 transition">
-                            <td class="py-2.5 px-3 text-slate-400 font-bold text-center">4.</td>
-                            <td class="py-2.5 px-2 text-slate-600 font-medium">Pendidikan Terakhir Ayah</td>
-                            <td class="py-2.5 px-1 text-slate-400 font-bold text-center">:</td>
-                            <td class="py-2.5 px-3 text-slate-900 font-semibold">{{ $pendaftaran->pendidikan_ayah ?: '-' }}</td>
+                            <td class="py-1.5 px-3 text-slate-400 font-bold text-center">4.</td>
+                            <td class="py-1.5 px-2 text-slate-600 font-medium">Pendidikan Terakhir Ayah</td>
+                            <td class="py-1.5 px-1 text-slate-400 font-bold text-center">:</td>
+                            <td class="py-1.5 px-3 text-slate-900 font-semibold">{{ $pendaftaran->pendidikan_ayah ?: '-' }}</td>
                         </tr>
                         <tr class="hover:bg-slate-50/60 transition bg-slate-50/30">
-                            <td class="py-2.5 px-3 text-slate-400 font-bold text-center">5.</td>
-                            <td class="py-2.5 px-2 text-slate-600 font-medium">Pekerjaan Ayah</td>
-                            <td class="py-2.5 px-1 text-slate-400 font-bold text-center">:</td>
-                            <td class="py-2.5 px-3 text-slate-900 font-semibold">{{ textCamelCase($pendaftaran->pekerjaan_ayah ?: '-') }}</td>
+                            <td class="py-1.5 px-3 text-slate-400 font-bold text-center">5.</td>
+                            <td class="py-1.5 px-2 text-slate-600 font-medium">Pekerjaan Ayah</td>
+                            <td class="py-1.5 px-1 text-slate-400 font-bold text-center">:</td>
+                            <td class="py-1.5 px-3 text-slate-900 font-semibold">{{ textCamelCase($pendaftaran->pekerjaan_ayah ?: '-') }}</td>
                         </tr>
                         <tr class="hover:bg-slate-50/60 transition">
-                            <td class="py-2.5 px-3 text-slate-400 font-bold text-center">6.</td>
-                            <td class="py-2.5 px-2 text-slate-600 font-medium">NIK Ibu Kandung</td>
-                            <td class="py-2.5 px-1 text-slate-400 font-bold text-center">:</td>
-                            <td class="py-2.5 px-3 text-slate-900 font-semibold">{{ $pendaftaran->nik_ibu ?: '-' }}</td>
+                            <td class="py-1.5 px-3 text-slate-400 font-bold text-center">6.</td>
+                            <td class="py-1.5 px-2 text-slate-600 font-medium">NIK Ibu Kandung</td>
+                            <td class="py-1.5 px-1 text-slate-400 font-bold text-center">:</td>
+                            <td class="py-1.5 px-3 text-slate-900 font-semibold">{{ $pendaftaran->nik_ibu ?: '-' }}</td>
                         </tr>
                         <tr class="hover:bg-slate-50/60 transition bg-slate-50/30">
-                            <td class="py-2.5 px-3 text-slate-400 font-bold text-center">7.</td>
-                            <td class="py-2.5 px-2 text-slate-600 font-medium">Nama Lengkap Ibu</td>
-                            <td class="py-2.5 px-1 text-slate-400 font-bold text-center">:</td>
-                            <td class="py-2.5 px-3 text-slate-900 font-bold">{{ textCamelCase($pendaftaran->nama_ibu ?: '-') }}</td>
+                            <td class="py-1.5 px-3 text-slate-400 font-bold text-center">7.</td>
+                            <td class="py-1.5 px-2 text-slate-600 font-medium">Nama Lengkap Ibu</td>
+                            <td class="py-1.5 px-1 text-slate-400 font-bold text-center">:</td>
+                            <td class="py-1.5 px-3 text-slate-900 font-bold">{{ textCamelCase($pendaftaran->nama_ibu ?: '-') }}</td>
                         </tr>
                         <tr class="hover:bg-slate-50/60 transition">
-                            <td class="py-2.5 px-3 text-slate-400 font-bold text-center">8.</td>
-                            <td class="py-2.5 px-2 text-slate-600 font-medium">Pendidikan Terakhir Ibu</td>
-                            <td class="py-2.5 px-1 text-slate-400 font-bold text-center">:</td>
-                            <td class="py-2.5 px-3 text-slate-900 font-semibold">{{ $pendaftaran->pendidikan_ibu ?: '-' }}</td>
+                            <td class="py-1.5 px-3 text-slate-400 font-bold text-center">8.</td>
+                            <td class="py-1.5 px-2 text-slate-600 font-medium">Pendidikan Terakhir Ibu</td>
+                            <td class="py-1.5 px-1 text-slate-400 font-bold text-center">:</td>
+                            <td class="py-1.5 px-3 text-slate-900 font-semibold">{{ $pendaftaran->pendidikan_ibu ?: '-' }}</td>
                         </tr>
                         <tr class="hover:bg-slate-50/60 transition bg-slate-50/30">
-                            <td class="py-2.5 px-3 text-slate-400 font-bold text-center">9.</td>
-                            <td class="py-2.5 px-2 text-slate-600 font-medium">Pekerjaan Ibu</td>
-                            <td class="py-2.5 px-1 text-slate-400 font-bold text-center">:</td>
-                            <td class="py-2.5 px-3 text-slate-900 font-semibold">{{ textCamelCase($pendaftaran->pekerjaan_ibu ?: '-') }}</td>
+                            <td class="py-1.5 px-3 text-slate-400 font-bold text-center">9.</td>
+                            <td class="py-1.5 px-2 text-slate-600 font-medium">Pekerjaan Ibu</td>
+                            <td class="py-1.5 px-1 text-slate-400 font-bold text-center">:</td>
+                            <td class="py-1.5 px-3 text-slate-900 font-semibold">{{ textCamelCase($pendaftaran->pekerjaan_ibu ?: '-') }}</td>
                         </tr>
                         <tr class="hover:bg-slate-50/60 transition">
-                            <td class="py-2.5 px-3 text-slate-400 font-bold text-center">10.</td>
-                            <td class="py-2.5 px-2 text-slate-600 font-medium">No. Telepon / WhatsApp Orang Tua</td>
-                            <td class="py-2.5 px-1 text-slate-400 font-bold text-center">:</td>
-                            <td class="py-2.5 px-3 text-slate-900 font-semibold">{{ $pendaftaran->no_hp ?: '-' }}</td>
+                            <td class="py-1.5 px-3 text-slate-400 font-bold text-center">10.</td>
+                            <td class="py-1.5 px-2 text-slate-600 font-medium">No. Telepon / WhatsApp Orang Tua</td>
+                            <td class="py-1.5 px-1 text-slate-400 font-bold text-center">:</td>
+                            <td class="py-1.5 px-3 text-slate-900 font-semibold">{{ $pendaftaran->no_hp ?: '-' }}</td>
                         </tr>
                     </tbody>
                 </table>
@@ -356,11 +356,11 @@
 
         <!-- ================= E. INFORMASI PEMBAYARAN ONLINE ================= -->
         <div class="space-y-3">
-            <div class="bg-slate-100 border-l-4 border-emerald-700 px-3.5 py-1.5 rounded-r flex items-center justify-between">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900">
+            <div class="text-white px-3.5 py-2 rounded-t-lg flex items-center justify-between" style="background-color: #064e3b;">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-white">
                     E. Informasi Pembayaran Pendaftaran
                 </h3>
-                <span class="text-[10px] font-semibold text-slate-500 uppercase">Status & Bukti Transfer</span>
+                <span class="text-[10px] font-semibold text-white/75 uppercase">Status & Bukti Transfer</span>
             </div>
 
             @if (!$pembayaran)
@@ -378,28 +378,28 @@
                         <table class="w-full text-xs border-collapse">
                             <tbody class="divide-y divide-slate-100">
                                 <tr class="hover:bg-slate-50/60 transition">
-                                    <td class="py-2.5 px-3 text-slate-400 font-bold w-7 text-center">1.</td>
-                                    <td class="py-2.5 px-2 text-slate-600 font-medium w-40 sm:w-48">Tanggal Pembayaran</td>
-                                    <td class="py-2.5 px-1 text-slate-400 font-bold w-3 text-center">:</td>
-                                    <td class="py-2.5 px-3 text-slate-900 font-semibold">{{ !empty($pembayaran->tanggal_pembayaran) ? DateToIndo($pembayaran->tanggal_pembayaran) : '-' }}</td>
+                                    <td class="py-1.5 px-3 text-slate-400 font-bold w-7 text-center">1.</td>
+                                    <td class="py-1.5 px-2 text-slate-600 font-medium w-40 sm:w-48">Tanggal Pembayaran</td>
+                                    <td class="py-1.5 px-1 text-slate-400 font-bold w-3 text-center">:</td>
+                                    <td class="py-1.5 px-3 text-slate-900 font-semibold">{{ !empty($pembayaran->tanggal_pembayaran) ? DateToIndo($pembayaran->tanggal_pembayaran) : '-' }}</td>
                                 </tr>
                                 <tr class="hover:bg-slate-50/60 transition bg-slate-50/30">
-                                    <td class="py-2.5 px-3 text-slate-400 font-bold text-center">2.</td>
-                                    <td class="py-2.5 px-2 text-slate-600 font-medium">Jumlah Pembayaran</td>
-                                    <td class="py-2.5 px-1 text-slate-400 font-bold text-center">:</td>
-                                    <td class="py-2.5 px-3 text-emerald-700 font-bold text-sm">Rp {{ formatRupiah($pembayaran->jumlah_pembayaran) }}</td>
+                                    <td class="py-1.5 px-3 text-slate-400 font-bold text-center">2.</td>
+                                    <td class="py-1.5 px-2 text-slate-600 font-medium">Jumlah Pembayaran</td>
+                                    <td class="py-1.5 px-1 text-slate-400 font-bold text-center">:</td>
+                                    <td class="py-1.5 px-3 text-emerald-700 font-bold text-sm">Rp {{ formatRupiah($pembayaran->jumlah_pembayaran) }}</td>
                                 </tr>
                                 <tr class="hover:bg-slate-50/60 transition">
-                                    <td class="py-2.5 px-3 text-slate-400 font-bold text-center">3.</td>
-                                    <td class="py-2.5 px-2 text-slate-600 font-medium">Metode Pembayaran</td>
-                                    <td class="py-2.5 px-1 text-slate-400 font-bold text-center">:</td>
-                                    <td class="py-2.5 px-3 text-slate-900 font-semibold">{{ ucfirst($pembayaran->metode_pembayaran ?? 'Transfer Bank') }}</td>
+                                    <td class="py-1.5 px-3 text-slate-400 font-bold text-center">3.</td>
+                                    <td class="py-1.5 px-2 text-slate-600 font-medium">Metode Pembayaran</td>
+                                    <td class="py-1.5 px-1 text-slate-400 font-bold text-center">:</td>
+                                    <td class="py-1.5 px-3 text-slate-900 font-semibold">{{ ucfirst($pembayaran->metode_pembayaran ?? 'Transfer Bank') }}</td>
                                 </tr>
                                 <tr class="hover:bg-slate-50/60 transition bg-slate-50/30">
-                                    <td class="py-2.5 px-3 text-slate-400 font-bold text-center">4.</td>
-                                    <td class="py-2.5 px-2 text-slate-600 font-medium">Status Pembayaran</td>
-                                    <td class="py-2.5 px-1 text-slate-400 font-bold text-center">:</td>
-                                    <td class="py-2.5 px-3 font-bold">
+                                    <td class="py-1.5 px-3 text-slate-400 font-bold text-center">4.</td>
+                                    <td class="py-1.5 px-2 text-slate-600 font-medium">Status Pembayaran</td>
+                                    <td class="py-1.5 px-1 text-slate-400 font-bold text-center">:</td>
+                                    <td class="py-1.5 px-3 font-bold">
                                         @if (!empty($pendaftaran->no_pendaftaran))
                                             <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 inline-flex items-center gap-1">
                                                 <i class="ti ti-checks"></i> Sudah Terverifikasi
@@ -420,10 +420,10 @@
                                     </td>
                                 </tr>
                                 <tr class="hover:bg-slate-50/60 transition">
-                                    <td class="py-2.5 px-3 text-slate-400 font-bold text-center">5.</td>
-                                    <td class="py-2.5 px-2 text-slate-600 font-medium">Keterangan Transfer</td>
-                                    <td class="py-2.5 px-1 text-slate-400 font-bold text-center">:</td>
-                                    <td class="py-2.5 px-3 text-slate-700 font-medium leading-relaxed">{{ $pembayaran->keterangan ?: '-' }}</td>
+                                    <td class="py-1.5 px-3 text-slate-400 font-bold text-center">5.</td>
+                                    <td class="py-1.5 px-2 text-slate-600 font-medium">Keterangan Transfer</td>
+                                    <td class="py-1.5 px-1 text-slate-400 font-bold text-center">:</td>
+                                    <td class="py-1.5 px-3 text-slate-700 font-medium leading-relaxed">{{ $pembayaran->keterangan ?: '-' }}</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -547,16 +547,14 @@
             `,
             icon: 'question',
             showCancelButton: true,
-            confirmButtonColor: '#059669',
-            cancelButtonColor: '#64748b',
-            confirmButtonText: '<i class="ti ti-check mr-1"></i> Ya, Terima & Verifikasi',
+            confirmButtonText: 'Ya, Terima & Verifikasi',
             cancelButtonText: 'Batal',
             reverseButtons: true,
+            buttonsStyling: false,
             customClass: {
-                popup: 'rounded-2xl shadow-2xl p-5',
-                title: 'text-base font-bold text-slate-900',
-                confirmButton: 'px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition cursor-pointer',
-                cancelButton: 'px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition cursor-pointer'
+                popup: 'v2-delete-modal rounded-xl p-5',
+                confirmButton: 'inline-flex items-center justify-center h-[34px] px-4 rounded-lg bg-[#064e3b] hover:opacity-90 text-white text-xs font-bold transition shadow-xs cursor-pointer',
+                cancelButton: 'inline-flex items-center justify-center h-[34px] px-4 rounded-lg border border-slate-200 bg-white text-slate-700 text-xs font-bold hover:bg-slate-50 transition shadow-2xs cursor-pointer mr-2'
             }
         }).then((result) => {
             if (result.isConfirmed) {
@@ -587,16 +585,14 @@
             `,
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: '#e11d48',
-            cancelButtonColor: '#64748b',
-            confirmButtonText: '<i class="ti ti-x mr-1"></i> Ya, Tolak Pembayaran',
+            confirmButtonText: 'Ya, Tolak Pembayaran',
             cancelButtonText: 'Batal',
             reverseButtons: true,
+            buttonsStyling: false,
             customClass: {
-                popup: 'rounded-2xl shadow-2xl p-5',
-                title: 'text-base font-bold text-slate-900',
-                confirmButton: 'px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl shadow-xs transition cursor-pointer',
-                cancelButton: 'px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition cursor-pointer'
+                popup: 'v2-delete-modal rounded-xl p-5',
+                confirmButton: 'inline-flex items-center justify-center h-[34px] px-4 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition shadow-xs cursor-pointer',
+                cancelButton: 'inline-flex items-center justify-center h-[34px] px-4 rounded-lg border border-slate-200 bg-white text-slate-700 text-xs font-bold hover:bg-slate-50 transition shadow-2xs cursor-pointer mr-2'
             }
         }).then((result) => {
             if (result.isConfirmed) {
@@ -628,16 +624,14 @@
             `,
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: '#e11d48',
-            cancelButtonColor: '#64748b',
-            confirmButtonText: '<i class="ti ti-arrow-back-up mr-1"></i> Ya, Batalkan Verifikasi',
+            confirmButtonText: 'Ya, Batalkan Verifikasi',
             cancelButtonText: 'Batal',
             reverseButtons: true,
+            buttonsStyling: false,
             customClass: {
-                popup: 'rounded-2xl shadow-2xl p-5',
-                title: 'text-base font-bold text-slate-900',
-                confirmButton: 'px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl shadow-xs transition cursor-pointer',
-                cancelButton: 'px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition cursor-pointer'
+                popup: 'v2-delete-modal rounded-xl p-5',
+                confirmButton: 'inline-flex items-center justify-center h-[34px] px-4 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition shadow-xs cursor-pointer',
+                cancelButton: 'inline-flex items-center justify-center h-[34px] px-4 rounded-lg border border-slate-200 bg-white text-slate-700 text-xs font-bold hover:bg-slate-50 transition shadow-2xs cursor-pointer mr-2'
             }
         }).then((result) => {
             if (result.isConfirmed) {

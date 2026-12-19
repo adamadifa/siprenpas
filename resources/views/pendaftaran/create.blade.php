@@ -3,24 +3,21 @@
     @csrf
 
     <!-- ================= 1. INFORMASI PENDAFTARAN ================= -->
-    <div class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-4 sm:p-5">
-        <div class="flex items-center gap-2.5 mb-3.5 pb-2.5 border-b border-slate-200/80">
-            <div class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-bold shadow-2xs">
+    <div class="bg-white border border-slate-200/80 rounded-xl p-3.5 shadow-2xs">
+        <div class="flex items-center gap-2 pb-2 mb-2.5 border-b border-slate-200/80">
+            <div class="w-7 h-7 rounded-lg bg-emerald-50 text-[#064e3b] border border-emerald-200/70 flex items-center justify-center text-sm font-bold shadow-2xs">
                 <i class="ti ti-clipboard-list"></i>
             </div>
             <div>
-                <h3 class="text-sm font-bold text-slate-900 leading-tight">1. Informasi Pendaftaran</h3>
+                <h3 class="text-xs font-bold text-slate-800 leading-tight">1. Informasi Pendaftaran</h3>
                 <p class="text-[11px] text-slate-500">Nomor registrasi, tanggal, dan jenjang pendidikan santri</p>
             </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
             <!-- No Pendaftaran -->
-            <div class="space-y-1">
-                <label for="no_pendaftaran" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                    <i class="ti ti-barcode text-sm text-slate-400"></i>
-                    <span>No. Pendaftaran (Auto)</span>
-                </label>
+            <div class="field-group">
+                <label for="no_pendaftaran" class="block text-[11px] font-bold text-slate-700 mb-1">No. Pendaftaran (Auto)</label>
                 <div class="relative">
                     <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                         <i class="ti ti-barcode text-base"></i>
@@ -29,16 +26,13 @@
                            id="no_pendaftaran" 
                            name="no_pendaftaran" 
                            placeholder="Otomatis oleh sistem" 
-                           class="w-full pl-9 pr-3.5 py-2 text-sm font-bold text-slate-800 bg-white border border-slate-300 rounded-lg placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                           class="w-full h-[36px] pl-9 pr-3 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition">
                 </div>
             </div>
 
             <!-- Tanggal Pendaftaran -->
-            <div class="space-y-1">
-                <label for="tanggal_pendaftaran" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                    <i class="ti ti-calendar text-sm text-slate-400"></i>
-                    <span>Tanggal Pendaftaran <span class="text-rose-500 font-bold">*</span></span>
-                </label>
+            <div class="field-group">
+                <label for="tanggal_pendaftaran" class="block text-[11px] font-bold text-slate-700 mb-1">Tanggal Pendaftaran <span class="text-rose-500 font-bold">*</span></label>
                 <div class="relative">
                     <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                         <i class="ti ti-calendar text-base"></i>
@@ -48,7 +42,7 @@
                            name="tanggal_pendaftaran" 
                            value="{{ date('Y-m-d') }}"
                            autocomplete="off"
-                           class="flatpickr-date w-full pl-9 pr-9 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition cursor-pointer">
+                           class="flatpickr-date w-full h-[36px] pl-9 pr-8 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition cursor-pointer">
                     <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400">
                         <i class="ti ti-calendar-event text-sm"></i>
                     </div>
@@ -56,18 +50,15 @@
             </div>
 
             <!-- Jenjang Pendidikan (Kode Unit) -->
-            <div class="space-y-1">
-                <label for="kode_unit" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                    <i class="ti ti-school text-sm text-slate-400"></i>
-                    <span>Jenjang Pendidikan <span class="text-rose-500 font-bold">*</span></span>
-                </label>
+            <div class="field-group">
+                <label for="kode_unit" class="block text-[11px] font-bold text-slate-700 mb-1">Jenjang Pendidikan <span class="text-rose-500 font-bold">*</span></label>
                 <div class="relative">
                     <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                         <i class="ti ti-school text-base"></i>
                     </div>
                     <select name="kode_unit" 
                             id="kode_unit" 
-                            class="w-full appearance-none pl-9 pr-9 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition cursor-pointer">
+                            class="w-full h-[36px] appearance-none pl-9 pr-8 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition cursor-pointer">
                         <option value="">-- Pilih Jenjang --</option>
                         @foreach ($unit as $u)
                             <option value="{{ $u->kode_unit }}">{{ $u->nama_unit }}</option>
@@ -80,18 +71,15 @@
             </div>
 
             <!-- Jenis Pendaftaran -->
-            <div class="space-y-1">
-                <label for="jenis_pendaftaran" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                    <i class="ti ti-exchange text-sm text-slate-400"></i>
-                    <span>Jenis Pendaftaran <span class="text-rose-500 font-bold">*</span></span>
-                </label>
+            <div class="field-group">
+                <label for="jenis_pendaftaran" class="block text-[11px] font-bold text-slate-700 mb-1">Jenis Pendaftaran <span class="text-rose-500 font-bold">*</span></label>
                 <div class="relative">
                     <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                         <i class="ti ti-exchange text-base"></i>
                     </div>
                     <select name="jenis_pendaftaran" 
                             id="jenis_pendaftaran" 
-                            class="w-full appearance-none pl-9 pr-9 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition cursor-pointer">
+                            class="w-full h-[36px] appearance-none pl-9 pr-8 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition cursor-pointer">
                         <option value="Baru">Baru</option>
                         <option value="Pindahan">Pindahan</option>
                     </select>
@@ -105,18 +93,15 @@
         <!-- Conditional Pindahan Fields -->
         <div id="pindahan_fields" style="display: none" class="mt-3.5 pt-3.5 border-t border-slate-200">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div class="space-y-1">
-                    <label for="tingkat_masuk" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                        <i class="ti ti-stairs text-sm text-slate-400"></i>
-                        <span>Tingkat Masuk Pindahan <span class="text-rose-500 font-bold">*</span></span>
-                    </label>
+                <div class="field-group">
+                    <label for="tingkat_masuk" class="block text-[11px] font-bold text-slate-700 mb-1">Tingkat Masuk Pindahan <span class="text-rose-500 font-bold">*</span></label>
                     <div class="relative">
                         <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                             <i class="ti ti-stairs text-base"></i>
                         </div>
                         <select name="tingkat_masuk" 
                                 id="tingkat_masuk" 
-                                class="w-full appearance-none pl-9 pr-9 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition cursor-pointer">
+                                class="w-full h-[36px] appearance-none pl-9 pr-8 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition cursor-pointer">
                             <option value="">-- Pilih Tingkat --</option>
                         </select>
                         <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400">
@@ -125,18 +110,15 @@
                     </div>
                 </div>
 
-                <div class="space-y-1">
-                    <label for="kode_biaya_pindahan" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                        <i class="ti ti-receipt text-sm text-slate-400"></i>
-                        <span>Paket Biaya Masuk Pindahan <span class="text-rose-500 font-bold">*</span></span>
-                    </label>
+                <div class="field-group">
+                    <label for="kode_biaya_pindahan" class="block text-[11px] font-bold text-slate-700 mb-1">Paket Biaya Masuk Pindahan <span class="text-rose-500 font-bold">*</span></label>
                     <div class="relative">
                         <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                             <i class="ti ti-receipt text-base"></i>
                         </div>
                         <select name="kode_biaya_pindahan" 
                                 id="kode_biaya_pindahan" 
-                                class="w-full appearance-none pl-9 pr-9 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition cursor-pointer">
+                                class="w-full h-[36px] appearance-none pl-9 pr-8 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition cursor-pointer">
                             <option value="">-- Pilih Paket Biaya --</option>
                             @foreach ($biaya_pindahan as $bp)
                                 <option value="{{ $bp->kode_biaya }}">{{ $bp->kode_biaya }} - {{ $bp->nama_unit }}</option>
@@ -158,23 +140,20 @@
         <div class="space-y-5">
 
             <!-- 2. BIODATA SANTRI -->
-            <div class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-4 sm:p-5 space-y-3.5">
-                <div class="flex items-center gap-2.5 pb-2.5 border-b border-slate-200/80">
-                    <div class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-bold shadow-2xs">
+            <div class="bg-white border border-slate-200/80 rounded-xl p-3.5 shadow-2xs space-y-3.5">
+                <div class="flex items-center gap-2 pb-2 mb-2.5 border-b border-slate-200/80">
+                    <div class="w-7 h-7 rounded-lg bg-emerald-50 text-[#064e3b] border border-emerald-200/70 flex items-center justify-center text-sm font-bold shadow-2xs">
                         <i class="ti ti-user"></i>
                     </div>
                     <div>
-                        <h3 class="text-sm font-bold text-slate-900 leading-tight">2. Biodata Santri</h3>
+                        <h3 class="text-xs font-bold text-slate-800 leading-tight">2. Biodata Santri</h3>
                         <p class="text-[11px] text-slate-500">Identitas pribadi dan data kependudukan santri</p>
                     </div>
                 </div>
 
                 <!-- NISN -->
-                <div class="space-y-1">
-                    <label for="nisn" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                        <i class="ti ti-id text-sm text-slate-400"></i>
-                        <span>NISN (Nomor Induk Siswa Nasional)</span>
-                    </label>
+                <div class="field-group">
+                    <label for="nisn" class="block text-[11px] font-bold text-slate-700 mb-1">NISN (Nomor Induk Siswa Nasional)</label>
                     <div class="relative">
                         <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                             <i class="ti ti-id text-base"></i>
@@ -183,16 +162,13 @@
                                id="nisn" 
                                name="nisn" 
                                placeholder="Masukkan 10 digit NISN (opsional)..." 
-                               class="w-full pl-9 pr-3.5 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                               class="w-full h-[36px] pl-9 pr-3 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition">
                     </div>
                 </div>
 
                 <!-- Nama Lengkap with Search Siswa Button -->
-                <div class="space-y-1">
-                    <label for="nama_lengkap" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                        <i class="ti ti-user text-sm text-slate-400"></i>
-                        <span>Nama Lengkap Santri <span class="text-rose-500 font-bold">*</span></span>
-                    </label>
+                <div class="field-group">
+                    <label for="nama_lengkap" class="block text-[11px] font-bold text-slate-700 mb-1">Nama Lengkap Santri <span class="text-rose-500 font-bold">*</span></label>
                     <div class="flex items-stretch gap-2">
                         <div class="relative flex-1">
                             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
@@ -202,7 +178,7 @@
                                    id="nama_lengkap" 
                                    name="nama_lengkap" 
                                    placeholder="Nama lengkap sesuai akta / ijazah..." 
-                                   class="w-full pl-9 pr-3.5 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                                   class="w-full h-[36px] pl-9 pr-3 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition">
                         </div>
                         <button type="button" 
                                 id="btnCarisiswa" 
@@ -214,18 +190,15 @@
                 </div>
 
                 <!-- Jenis Kelamin -->
-                <div class="space-y-1">
-                    <label for="jenis_kelamin" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                        <i class="ti ti-gender-intergender text-sm text-slate-400"></i>
-                        <span>Jenis Kelamin <span class="text-rose-500 font-bold">*</span></span>
-                    </label>
+                <div class="field-group">
+                    <label for="jenis_kelamin" class="block text-[11px] font-bold text-slate-700 mb-1">Jenis Kelamin <span class="text-rose-500 font-bold">*</span></label>
                     <div class="relative">
                         <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                             <i class="ti ti-gender-intergender text-base"></i>
                         </div>
                         <select name="jenis_kelamin" 
                                 id="jenis_kelamin" 
-                                class="w-full appearance-none pl-9 pr-9 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition cursor-pointer">
+                                class="w-full h-[36px] appearance-none pl-9 pr-8 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition cursor-pointer">
                             <option value="">-- Pilih Jenis Kelamin --</option>
                             <option value="L">Laki - Laki</option>
                             <option value="P">Perempuan</option>
@@ -238,11 +211,8 @@
 
                 <!-- Tempat & Tanggal Lahir -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div class="space-y-1">
-                        <label for="tempat_lahir" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                            <i class="ti ti-map-pin text-sm text-slate-400"></i>
-                            <span>Tempat Lahir <span class="text-rose-500 font-bold">*</span></span>
-                        </label>
+                    <div class="field-group">
+                        <label for="tempat_lahir" class="block text-[11px] font-bold text-slate-700 mb-1">Tempat Lahir <span class="text-rose-500 font-bold">*</span></label>
                         <div class="relative">
                             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                                 <i class="ti ti-map-pin text-base"></i>
@@ -251,15 +221,12 @@
                                    id="tempat_lahir" 
                                    name="tempat_lahir" 
                                    placeholder="Kota kelahiran..." 
-                                   class="w-full pl-9 pr-3.5 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                                   class="w-full h-[36px] pl-9 pr-3 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition">
                         </div>
                     </div>
 
-                    <div class="space-y-1">
-                        <label for="tanggal_lahir" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                            <i class="ti ti-cake text-sm text-slate-400"></i>
-                            <span>Tanggal Lahir <span class="text-rose-500 font-bold">*</span></span>
-                        </label>
+                    <div class="field-group">
+                        <label for="tanggal_lahir" class="block text-[11px] font-bold text-slate-700 mb-1">Tanggal Lahir <span class="text-rose-500 font-bold">*</span></label>
                         <div class="relative">
                             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                                 <i class="ti ti-cake text-base"></i>
@@ -269,7 +236,7 @@
                                    name="tanggal_lahir" 
                                    placeholder="Pilih tanggal..." 
                                    autocomplete="off"
-                                   class="flatpickr-date w-full pl-9 pr-9 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition cursor-pointer">
+                                   class="flatpickr-date w-full h-[36px] pl-9 pr-8 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition cursor-pointer">
                             <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400">
                                 <i class="ti ti-calendar-event text-sm"></i>
                             </div>
@@ -279,11 +246,8 @@
 
                 <!-- Anak Ke & Jumlah Saudara -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div class="space-y-1">
-                        <label for="anak_ke" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                            <i class="ti ti-user-check text-sm text-slate-400"></i>
-                            <span>Anak Ke <span class="text-rose-500 font-bold">*</span></span>
-                        </label>
+                    <div class="field-group">
+                        <label for="anak_ke" class="block text-[11px] font-bold text-slate-700 mb-1">Anak Ke <span class="text-rose-500 font-bold">*</span></label>
                         <div class="relative">
                             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                                 <i class="ti ti-user-check text-base"></i>
@@ -292,15 +256,12 @@
                                    id="anak_ke" 
                                    name="anak_ke" 
                                    placeholder="Contoh: 1" 
-                                   class="w-full pl-9 pr-3.5 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                                   class="w-full h-[36px] pl-9 pr-3 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition">
                         </div>
                     </div>
 
-                    <div class="space-y-1">
-                        <label for="jumlah_saudara" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                            <i class="ti ti-users text-sm text-slate-400"></i>
-                            <span>Dari Jumlah Saudara</span>
-                        </label>
+                    <div class="field-group">
+                        <label for="jumlah_saudara" class="block text-[11px] font-bold text-slate-700 mb-1">Dari Jumlah Saudara</label>
                         <div class="relative">
                             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                                 <i class="ti ti-users text-base"></i>
@@ -309,30 +270,27 @@
                                    id="jumlah_saudara" 
                                    name="jumlah_saudara" 
                                    placeholder="Contoh: 3" 
-                                   class="w-full pl-9 pr-3.5 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                                   class="w-full h-[36px] pl-9 pr-3 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition">
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- 3. ALAMAT DOMISILI -->
-            <div class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-4 sm:p-5 space-y-3.5">
-                <div class="flex items-center gap-2.5 pb-2.5 border-b border-slate-200/80">
-                    <div class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-bold shadow-2xs">
+            <div class="bg-white border border-slate-200/80 rounded-xl p-3.5 shadow-2xs space-y-3.5">
+                <div class="flex items-center gap-2 pb-2 mb-2.5 border-b border-slate-200/80">
+                    <div class="w-7 h-7 rounded-lg bg-emerald-50 text-[#064e3b] border border-emerald-200/70 flex items-center justify-center text-sm font-bold shadow-2xs">
                         <i class="ti ti-map-pin"></i>
                     </div>
                     <div>
-                        <h3 class="text-sm font-bold text-slate-900 leading-tight">3. Alamat Domisili</h3>
+                        <h3 class="text-xs font-bold text-slate-800 leading-tight">3. Alamat Domisili</h3>
                         <p class="text-[11px] text-slate-500">Alamat tempat tinggal lengkap santri</p>
                     </div>
                 </div>
 
                 <!-- Alamat Textarea with Inside Icon -->
-                <div class="space-y-1">
-                    <label for="alamat" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                        <i class="ti ti-home text-sm text-slate-400"></i>
-                        <span>Alamat Lengkap (Jalan, RT/RW, No. Rumah) <span class="text-rose-500 font-bold">*</span></span>
-                    </label>
+                <div class="field-group">
+                    <label for="alamat" class="block text-[11px] font-bold text-slate-700 mb-1">Alamat Lengkap (Jalan, RT/RW, No. Rumah) <span class="text-rose-500 font-bold">*</span></label>
                     <div class="relative">
                         <div class="pointer-events-none absolute top-2.5 left-0 flex items-start pl-3 text-slate-400">
                             <i class="ti ti-home text-base"></i>
@@ -341,24 +299,21 @@
                                   name="alamat" 
                                   rows="2" 
                                   placeholder="Masukkan alamat lengkap santri..." 
-                                  class="w-full pl-9 pr-3.5 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition"></textarea>
+                                  class="w-full h-[36px] pl-9 pr-3 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition"></textarea>
                     </div>
                 </div>
 
                 <!-- Provinsi & Kabupaten -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div class="space-y-1">
-                        <label for="id_province" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                            <i class="ti ti-map text-sm text-slate-400"></i>
-                            <span>Provinsi <span class="text-rose-500 font-bold">*</span></span>
-                        </label>
+                    <div class="field-group">
+                        <label for="id_province" class="block text-[11px] font-bold text-slate-700 mb-1">Provinsi <span class="text-rose-500 font-bold">*</span></label>
                         <div class="relative">
                             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                                 <i class="ti ti-map text-base"></i>
                             </div>
                             <select name="id_province" 
                                     id="id_province" 
-                                    class="w-full appearance-none pl-9 pr-9 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition cursor-pointer">
+                                    class="w-full h-[36px] appearance-none pl-9 pr-8 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition cursor-pointer">
                                 <option value="">-- Pilih Provinsi --</option>
                                 @foreach ($provinsi as $p)
                                     <option value="{{ $p->id }}">{{ $p->name }}</option>
@@ -370,18 +325,15 @@
                         </div>
                     </div>
 
-                    <div class="space-y-1">
-                        <label for="id_regency" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                            <i class="ti ti-building text-sm text-slate-400"></i>
-                            <span>Kabupaten / Kota <span class="text-rose-500 font-bold">*</span></span>
-                        </label>
+                    <div class="field-group">
+                        <label for="id_regency" class="block text-[11px] font-bold text-slate-700 mb-1">Kabupaten / Kota <span class="text-rose-500 font-bold">*</span></label>
                         <div class="relative">
                             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                                 <i class="ti ti-building text-base"></i>
                             </div>
                             <select name="id_regency" 
                                     id="id_regency" 
-                                    class="w-full appearance-none pl-9 pr-9 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition cursor-pointer">
+                                    class="w-full h-[36px] appearance-none pl-9 pr-8 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition cursor-pointer">
                                 <option value="">-- Pilih Kabupaten / Kota --</option>
                             </select>
                             <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400">
@@ -393,18 +345,15 @@
 
                 <!-- Kecamatan & Desa -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div class="space-y-1">
-                        <label for="id_district" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                            <i class="ti ti-map-pins text-sm text-slate-400"></i>
-                            <span>Kecamatan <span class="text-rose-500 font-bold">*</span></span>
-                        </label>
+                    <div class="field-group">
+                        <label for="id_district" class="block text-[11px] font-bold text-slate-700 mb-1">Kecamatan <span class="text-rose-500 font-bold">*</span></label>
                         <div class="relative">
                             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                                 <i class="ti ti-map-pins text-base"></i>
                             </div>
                             <select name="id_district" 
                                     id="id_district" 
-                                    class="w-full appearance-none pl-9 pr-9 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition cursor-pointer">
+                                    class="w-full h-[36px] appearance-none pl-9 pr-8 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition cursor-pointer">
                                 <option value="">-- Pilih Kecamatan --</option>
                             </select>
                             <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400">
@@ -413,18 +362,15 @@
                         </div>
                     </div>
 
-                    <div class="space-y-1">
-                        <label for="id_village" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                            <i class="ti ti-map-pin text-sm text-slate-400"></i>
-                            <span>Desa / Kelurahan <span class="text-rose-500 font-bold">*</span></span>
-                        </label>
+                    <div class="field-group">
+                        <label for="id_village" class="block text-[11px] font-bold text-slate-700 mb-1">Desa / Kelurahan <span class="text-rose-500 font-bold">*</span></label>
                         <div class="relative">
                             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                                 <i class="ti ti-map-pin text-base"></i>
                             </div>
                             <select name="id_village" 
                                     id="id_village" 
-                                    class="w-full appearance-none pl-9 pr-9 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition cursor-pointer">
+                                    class="w-full h-[36px] appearance-none pl-9 pr-8 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition cursor-pointer">
                                 <option value="">-- Pilih Desa / Kelurahan --</option>
                             </select>
                             <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400">
@@ -435,11 +381,8 @@
                 </div>
 
                 <!-- Kode Pos -->
-                <div class="space-y-1">
-                    <label for="kode_pos" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                        <i class="ti ti-mail text-sm text-slate-400"></i>
-                        <span>Kode Pos <span class="text-rose-500 font-bold">*</span></span>
-                    </label>
+                <div class="field-group">
+                    <label for="kode_pos" class="block text-[11px] font-bold text-slate-700 mb-1">Kode Pos <span class="text-rose-500 font-bold">*</span></label>
                     <div class="relative">
                         <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                             <i class="ti ti-mail text-base"></i>
@@ -448,7 +391,7 @@
                                id="kode_pos" 
                                name="kode_pos" 
                                placeholder="Contoh: 45123" 
-                               class="w-full pl-9 pr-3.5 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                               class="w-full h-[36px] pl-9 pr-3 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition">
                     </div>
                 </div>
             </div>
@@ -459,23 +402,20 @@
         <div class="space-y-5">
 
             <!-- 4. ASAL SEKOLAH -->
-            <div class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-4 sm:p-5 space-y-3.5">
-                <div class="flex items-center gap-2.5 pb-2.5 border-b border-slate-200/80">
-                    <div class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-bold shadow-2xs">
+            <div class="bg-white border border-slate-200/80 rounded-xl p-3.5 shadow-2xs space-y-3.5">
+                <div class="flex items-center gap-2 pb-2 mb-2.5 border-b border-slate-200/80">
+                    <div class="w-7 h-7 rounded-lg bg-emerald-50 text-[#064e3b] border border-emerald-200/70 flex items-center justify-center text-sm font-bold shadow-2xs">
                         <i class="ti ti-school"></i>
                     </div>
                     <div>
-                        <h3 class="text-sm font-bold text-slate-900 leading-tight">4. Asal Sekolah</h3>
+                        <h3 class="text-xs font-bold text-slate-800 leading-tight">4. Asal Sekolah</h3>
                         <p class="text-[11px] text-slate-500">Sekolah atau madrasah jenjang sebelumnya</p>
                     </div>
                 </div>
 
                 <!-- Asal Sekolah with Plus Button -->
-                <div class="space-y-1">
-                    <label for="kode_asal_sekolah" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                        <i class="ti ti-building-skyscraper text-sm text-slate-400"></i>
-                        <span>Asal Sekolah <span class="text-rose-500 font-bold">*</span></span>
-                    </label>
+                <div class="field-group">
+                    <label for="kode_asal_sekolah" class="block text-[11px] font-bold text-slate-700 mb-1">Asal Sekolah <span class="text-rose-500 font-bold">*</span></label>
                     <div class="flex items-stretch gap-2">
                         <div class="relative flex-1">
                             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
@@ -483,7 +423,7 @@
                             </div>
                             <select name="kode_asal_sekolah" 
                                     id="kode_asal_sekolah" 
-                                    class="w-full appearance-none pl-9 pr-9 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition cursor-pointer">
+                                    class="w-full h-[36px] appearance-none pl-9 pr-8 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition cursor-pointer">
                                 <option value="">-- Pilih Asal Sekolah --</option>
                             </select>
                             <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400">
@@ -501,23 +441,20 @@
             </div>
 
             <!-- 5. DATA ORANG TUA / WALI -->
-            <div class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-4 sm:p-5 space-y-3.5">
-                <div class="flex items-center gap-2.5 pb-2.5 border-b border-slate-200/80">
-                    <div class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-bold shadow-2xs">
+            <div class="bg-white border border-slate-200/80 rounded-xl p-3.5 shadow-2xs space-y-3.5">
+                <div class="flex items-center gap-2 pb-2 mb-2.5 border-b border-slate-200/80">
+                    <div class="w-7 h-7 rounded-lg bg-emerald-50 text-[#064e3b] border border-emerald-200/70 flex items-center justify-center text-sm font-bold shadow-2xs">
                         <i class="ti ti-users"></i>
                     </div>
                     <div>
-                        <h3 class="text-sm font-bold text-slate-900 leading-tight">5. Data Orang Tua / Wali</h3>
+                        <h3 class="text-xs font-bold text-slate-800 leading-tight">5. Data Orang Tua / Wali</h3>
                         <p class="text-[11px] text-slate-500">Data identitas, pendidikan, pekerjaan, dan kontak orang tua</p>
                     </div>
                 </div>
 
                 <!-- No KK -->
-                <div class="space-y-1">
-                    <label for="no_kk" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                        <i class="ti ti-id-badge-2 text-sm text-slate-400"></i>
-                        <span>Nomor Kartu Keluarga (KK) <span class="text-rose-500 font-bold">*</span></span>
-                    </label>
+                <div class="field-group">
+                    <label for="no_kk" class="block text-[11px] font-bold text-slate-700 mb-1">Nomor Kartu Keluarga (KK) <span class="text-rose-500 font-bold">*</span></label>
                     <div class="relative">
                         <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                             <i class="ti ti-id-badge-2 text-base"></i>
@@ -527,17 +464,14 @@
                                name="no_kk" 
                                maxlength="16"
                                placeholder="16 digit nomor KK..." 
-                               class="w-full pl-9 pr-3.5 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                               class="w-full h-[36px] pl-9 pr-3 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition">
                     </div>
                 </div>
 
                 <!-- Ayah: NIK & Nama -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div class="space-y-1">
-                        <label for="nik_ayah" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                            <i class="ti ti-credit-card text-sm text-slate-400"></i>
-                            <span>NIK Ayah <span class="text-rose-500 font-bold">*</span></span>
-                        </label>
+                    <div class="field-group">
+                        <label for="nik_ayah" class="block text-[11px] font-bold text-slate-700 mb-1">NIK Ayah <span class="text-rose-500 font-bold">*</span></label>
                         <div class="relative">
                             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                                 <i class="ti ti-credit-card text-base"></i>
@@ -547,15 +481,12 @@
                                    name="nik_ayah" 
                                    maxlength="16"
                                    placeholder="16 digit NIK ayah..." 
-                                   class="w-full pl-9 pr-3.5 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                                   class="w-full h-[36px] pl-9 pr-3 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition">
                         </div>
                     </div>
 
-                    <div class="space-y-1">
-                        <label for="nama_ayah" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                            <i class="ti ti-user text-sm text-slate-400"></i>
-                            <span>Nama Lengkap Ayah <span class="text-rose-500 font-bold">*</span></span>
-                        </label>
+                    <div class="field-group">
+                        <label for="nama_ayah" class="block text-[11px] font-bold text-slate-700 mb-1">Nama Lengkap Ayah <span class="text-rose-500 font-bold">*</span></label>
                         <div class="relative">
                             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                                 <i class="ti ti-user text-base"></i>
@@ -564,25 +495,22 @@
                                    id="nama_ayah" 
                                    name="nama_ayah" 
                                    placeholder="Nama ayah kandung..." 
-                                   class="w-full pl-9 pr-3.5 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                                   class="w-full h-[36px] pl-9 pr-3 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition">
                         </div>
                     </div>
                 </div>
 
                 <!-- Ayah: Pendidikan & Pekerjaan -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div class="space-y-1">
-                        <label for="pendidikan_ayah" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                            <i class="ti ti-certificate text-sm text-slate-400"></i>
-                            <span>Pendidikan Ayah <span class="text-rose-500 font-bold">*</span></span>
-                        </label>
+                    <div class="field-group">
+                        <label for="pendidikan_ayah" class="block text-[11px] font-bold text-slate-700 mb-1">Pendidikan Ayah <span class="text-rose-500 font-bold">*</span></label>
                         <div class="relative">
                             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                                 <i class="ti ti-certificate text-base"></i>
                             </div>
                             <select name="pendidikan_ayah" 
                                     id="pendidikan_ayah" 
-                                    class="w-full appearance-none pl-9 pr-9 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition cursor-pointer">
+                                    class="w-full h-[36px] appearance-none pl-9 pr-8 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition cursor-pointer">
                                 <option value="">-- Pilih Pendidikan --</option>
                                 @foreach ($pendidikan as $p)
                                     <option value="{{ $p }}">{{ $p }}</option>
@@ -594,11 +522,8 @@
                         </div>
                     </div>
 
-                    <div class="space-y-1">
-                        <label for="pekerjaan_ayah" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                            <i class="ti ti-briefcase text-sm text-slate-400"></i>
-                            <span>Pekerjaan Ayah <span class="text-rose-500 font-bold">*</span></span>
-                        </label>
+                    <div class="field-group">
+                        <label for="pekerjaan_ayah" class="block text-[11px] font-bold text-slate-700 mb-1">Pekerjaan Ayah <span class="text-rose-500 font-bold">*</span></label>
                         <div class="relative">
                             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                                 <i class="ti ti-briefcase text-base"></i>
@@ -607,7 +532,7 @@
                                    id="pekerjaan_ayah" 
                                    name="pekerjaan_ayah" 
                                    placeholder="Profesi / Pekerjaan ayah..." 
-                                   class="w-full pl-9 pr-3.5 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                                   class="w-full h-[36px] pl-9 pr-3 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition">
                         </div>
                     </div>
                 </div>
@@ -616,11 +541,8 @@
 
                 <!-- Ibu: NIK & Nama -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div class="space-y-1">
-                        <label for="nik_ibu" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                            <i class="ti ti-credit-card text-sm text-slate-400"></i>
-                            <span>NIK Ibu <span class="text-rose-500 font-bold">*</span></span>
-                        </label>
+                    <div class="field-group">
+                        <label for="nik_ibu" class="block text-[11px] font-bold text-slate-700 mb-1">NIK Ibu <span class="text-rose-500 font-bold">*</span></label>
                         <div class="relative">
                             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                                 <i class="ti ti-credit-card text-base"></i>
@@ -630,15 +552,12 @@
                                    name="nik_ibu" 
                                    maxlength="16"
                                    placeholder="16 digit NIK ibu..." 
-                                   class="w-full pl-9 pr-3.5 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                                   class="w-full h-[36px] pl-9 pr-3 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition">
                         </div>
                     </div>
 
-                    <div class="space-y-1">
-                        <label for="nama_ibu" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                            <i class="ti ti-user text-sm text-slate-400"></i>
-                            <span>Nama Lengkap Ibu <span class="text-rose-500 font-bold">*</span></span>
-                        </label>
+                    <div class="field-group">
+                        <label for="nama_ibu" class="block text-[11px] font-bold text-slate-700 mb-1">Nama Lengkap Ibu <span class="text-rose-500 font-bold">*</span></label>
                         <div class="relative">
                             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                                 <i class="ti ti-user text-base"></i>
@@ -647,25 +566,22 @@
                                    id="nama_ibu" 
                                    name="nama_ibu" 
                                    placeholder="Nama ibu kandung..." 
-                                   class="w-full pl-9 pr-3.5 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                                   class="w-full h-[36px] pl-9 pr-3 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition">
                         </div>
                     </div>
                 </div>
 
                 <!-- Ibu: Pendidikan & Pekerjaan -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div class="space-y-1">
-                        <label for="pendidikan_ibu" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                            <i class="ti ti-certificate text-sm text-slate-400"></i>
-                            <span>Pendidikan Ibu <span class="text-rose-500 font-bold">*</span></span>
-                        </label>
+                    <div class="field-group">
+                        <label for="pendidikan_ibu" class="block text-[11px] font-bold text-slate-700 mb-1">Pendidikan Ibu <span class="text-rose-500 font-bold">*</span></label>
                         <div class="relative">
                             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                                 <i class="ti ti-certificate text-base"></i>
                             </div>
                             <select name="pendidikan_ibu" 
                                     id="pendidikan_ibu" 
-                                    class="w-full appearance-none pl-9 pr-9 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition cursor-pointer">
+                                    class="w-full h-[36px] appearance-none pl-9 pr-8 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition cursor-pointer">
                                 <option value="">-- Pilih Pendidikan --</option>
                                 @foreach ($pendidikan as $p)
                                     <option value="{{ $p }}">{{ $p }}</option>
@@ -677,11 +593,8 @@
                         </div>
                     </div>
 
-                    <div class="space-y-1">
-                        <label for="pekerjaan_ibu" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                            <i class="ti ti-briefcase text-sm text-slate-400"></i>
-                            <span>Pekerjaan Ibu <span class="text-rose-500 font-bold">*</span></span>
-                        </label>
+                    <div class="field-group">
+                        <label for="pekerjaan_ibu" class="block text-[11px] font-bold text-slate-700 mb-1">Pekerjaan Ibu <span class="text-rose-500 font-bold">*</span></label>
                         <div class="relative">
                             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                                 <i class="ti ti-briefcase text-base"></i>
@@ -690,7 +603,7 @@
                                    id="pekerjaan_ibu" 
                                    name="pekerjaan_ibu" 
                                    placeholder="Profesi / Pekerjaan ibu..." 
-                                   class="w-full pl-9 pr-3.5 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                                   class="w-full h-[36px] pl-9 pr-3 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition">
                         </div>
                     </div>
                 </div>
@@ -699,11 +612,8 @@
 
                 <!-- Kontak & Penghasilan Orang Tua -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div class="space-y-1">
-                        <label for="no_hp_orang_tua" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                            <i class="ti ti-brand-whatsapp text-sm text-slate-400"></i>
-                            <span>No. WhatsApp / HP Orang Tua <span class="text-rose-500 font-bold">*</span></span>
-                        </label>
+                    <div class="field-group">
+                        <label for="no_hp_orang_tua" class="block text-[11px] font-bold text-slate-700 mb-1">No. WhatsApp / HP Orang Tua <span class="text-rose-500 font-bold">*</span></label>
                         <div class="relative">
                             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                                 <i class="ti ti-brand-whatsapp text-base"></i>
@@ -712,22 +622,19 @@
                                    id="no_hp_orang_tua" 
                                    name="no_hp_orang_tua" 
                                    placeholder="Contoh: 08123456789" 
-                                   class="w-full pl-9 pr-3.5 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                                   class="w-full h-[36px] pl-9 pr-3 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition">
                         </div>
                     </div>
 
-                    <div class="space-y-1">
-                        <label for="kode_penghasilan_ortu" class="block text-xs font-semibold text-slate-600 flex items-center gap-1.5">
-                            <i class="ti ti-wallet text-sm text-slate-400"></i>
-                            <span>Penghasilan Orang Tua</span>
-                        </label>
+                    <div class="field-group">
+                        <label for="kode_penghasilan_ortu" class="block text-[11px] font-bold text-slate-700 mb-1">Penghasilan Orang Tua</label>
                         <div class="relative">
                             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
                                 <i class="ti ti-wallet text-base"></i>
                             </div>
                             <select name="kode_penghasilan_ortu" 
                                     id="kode_penghasilan_ortu" 
-                                    class="w-full appearance-none pl-9 pr-9 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition cursor-pointer">
+                                    class="w-full h-[36px] appearance-none pl-9 pr-8 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition cursor-pointer">
                                 <option value="">-- Pilih Penghasilan --</option>
                                 @foreach ($penghasilan_ortu as $po)
                                     <option value="{{ $po->kode_penghasilan_ortu }}">{{ $po->penghasilan }}</option>
@@ -753,10 +660,8 @@
             <span>Kolom dengan tanda <strong class="text-rose-500 font-bold">*</strong> wajib diisi lengkap</span>
         </div>
         <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
-            <button type="button" data-bs-dismiss="modal" class="w-full sm:w-auto px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm rounded-lg transition active:scale-95 cursor-pointer">
-                Batal
-            </button>
-            <button type="submit" id="btnSimpan" class="w-full sm:w-auto px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-lg shadow-xs transition flex items-center justify-center gap-2 cursor-pointer active:scale-95">
+            <button type="button" data-bs-dismiss="modal" class="h-[34px] px-4 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 font-bold text-xs transition cursor-pointer">Batal</button>
+            <button type="submit" id="btnSimpan" style="background-color: #064e3b;" class="h-[34px] px-4 text-white font-bold text-xs rounded-lg shadow-xs hover:opacity-90 transition inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
                 <i class="ti ti-device-floppy text-base"></i>
                 <span>Simpan Pendaftaran</span>
             </button>
@@ -819,7 +724,7 @@
 
         function showError(element, message) {
             const $el = $(element);
-            const $container = $el.closest('.space-y-1, .space-y-1.5, .space-y-2');
+            const $container = $el.closest('.field-group, .space-y-1, .space-y-1.5, .space-y-2');
             
             $el.addClass('border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/20')
                .removeClass('border-slate-300 focus:ring-emerald-500/20 focus:border-emerald-600');
@@ -841,7 +746,7 @@
 
         function clearError(element) {
             const $el = $(element);
-            const $container = $el.closest('.space-y-1, .space-y-1.5, .space-y-2');
+            const $container = $el.closest('.field-group, .space-y-1, .space-y-1.5, .space-y-2');
             
             $el.removeClass('border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/20')
                .addClass('border-slate-300 focus:ring-emerald-500/20 focus:border-emerald-600');
@@ -1080,14 +985,7 @@
             e.preventDefault();
             const kode_unit = form.find("#kode_unit").val();
             if (!kode_unit) {
-                Swal.fire({
-                    icon: 'warning',
-                    title: 'Peringatan',
-                    text: 'Silakan pilih Jenjang Pendidikan terlebih dahulu!',
-                    didClose: () => {
-                        form.find("#kode_unit").focus();
-                    }
-                });
+                showError(form.find("#kode_unit"), "Pilih jenjang pendidikan terlebih dahulu!"); form.find("#kode_unit").focus();
             } else {
                 $("#modalSekolah").modal("show");
                 $("#modalSekolah").find("#loadmodalSekolah").html(loading);

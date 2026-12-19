@@ -1,78 +1,57 @@
-<form action="#" id="formDetailbayar" method="POST" class="space-y-4">
+@php
+    $themeColor1 = $general_setting->theme_color_1 ?? '#064e3b';
+@endphp
+
+<form action="#" id="formDetailbayar" method="POST" class="space-y-3" autocomplete="off" novalidate>
     @csrf
     <input type="hidden" name="no_pendaftaran" id="no_pendaftaran" value="{{ Crypt::encrypt($no_pendaftaran) }}">
 
-    <!-- ================= 1. TRANSACTION META HEADER ================= -->
+    {{-- 1. Transaction Meta Header --}}
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <!-- No Bukti -->
-        <div class="space-y-1">
-            <label for="no_bukti" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider flex items-center gap-1.5">
-                <i class="ti ti-barcode text-emerald-600 text-sm"></i>
-                <span>Nomor Bukti Transaksi</span>
-            </label>
-            <div class="relative group">
-                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-                    <i class="ti ti-hash text-base"></i>
-                </div>
-                <input type="text" 
-                       id="no_bukti" 
-                       name="no_bukti" 
-                       value="Auto Generate (Otomatis)" 
-                       disabled 
-                       class="w-full pl-9 pr-3.5 py-2 text-xs font-mono font-bold text-slate-500 bg-slate-100/90 border border-slate-200/80 rounded-xl shadow-2xs cursor-not-allowed select-none">
+        <div class="field-group">
+            <label for="no_bukti" class="block text-[11px] font-bold text-slate-700 mb-1">Nomor Bukti Transaksi</label>
+            <div class="relative">
+                <i class="ti ti-hash text-slate-400 text-sm absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input type="text" id="no_bukti" name="no_bukti" value="Auto Generate (Otomatis)" disabled
+                    class="w-full h-[36px] pl-9 pr-3 rounded-lg border border-slate-200 bg-slate-100 text-xs font-mono font-bold text-slate-500 cursor-not-allowed">
             </div>
         </div>
 
-        <!-- Tanggal Pembayaran -->
-        <div class="space-y-1">
-            <label for="tanggal" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider flex items-center gap-1.5">
-                <i class="ti ti-calendar text-emerald-600 text-sm"></i>
-                <span>Tanggal Pembayaran <span class="text-rose-500">*</span></span>
+        <div class="field-group">
+            <label for="tanggal" class="block text-[11px] font-bold text-slate-700 mb-1">
+                Tanggal Pembayaran <span class="text-rose-500">*</span>
             </label>
-            <div class="relative group">
-                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-emerald-600 group-focus-within:text-emerald-700 transition">
-                    <i class="ti ti-calendar-event text-base"></i>
-                </div>
-                <input type="text" 
-                       id="tanggal" 
-                       name="tanggal" 
-                       value="{{ date('Y-m-d') }}" 
-                       required 
-                       placeholder="Pilih Tanggal..." 
-                       class="flatpickr-date w-full pl-9 pr-3.5 py-2 text-xs font-bold text-slate-800 bg-white border border-slate-300/90 rounded-xl placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+            <div class="relative">
+                <i class="ti ti-calendar-event text-slate-400 text-sm absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input type="text" id="tanggal" name="tanggal" value="{{ date('Y-m-d') }}" required placeholder="Pilih Tanggal..."
+                    class="flatpickr-date w-full h-[36px] pl-9 pr-3 rounded-lg border border-slate-200 text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-500 transition-colors cursor-pointer">
             </div>
         </div>
+        <div id="detailbayar-error-slot"></div>
     </div>
 
-    <!-- ================= 2. ITEM BUILDER CARD ================= -->
-    <div class="bg-gradient-to-br from-emerald-50/40 via-white to-slate-50/60 border border-emerald-200/70 rounded-2xl p-4 space-y-3.5 shadow-2xs">
-        <!-- Section Title Badge -->
-        <div class="flex items-center justify-between pb-2.5 border-b border-emerald-100/80">
+    {{-- 2. Item Builder Card --}}
+    <div class="bg-slate-50/70 border border-slate-200/80 rounded-xl p-3.5 space-y-3">
+        <div class="flex items-center justify-between pb-2 border-b border-slate-200/70">
             <div class="flex items-center gap-2">
-                <div class="w-6.5 h-6.5 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs font-bold shadow-2xs">
+                <div class="w-6 h-6 rounded-md text-white flex items-center justify-center text-xs font-bold" style="background-color: {{ $themeColor1 }};">
                     <i class="ti ti-plus"></i>
                 </div>
                 <div>
-                    <h6 class="text-xs font-extrabold text-slate-900 tracking-tight m-0">Tambah Item Pembayaran</h6>
-                    <p class="text-[10px] text-slate-500 font-medium leading-none mt-0.5">Pilih pos biaya dan tentukan jumlah yang dibayarkan</p>
+                    <h6 class="text-xs font-extrabold text-slate-800 m-0">Tambah Item Pembayaran</h6>
+                    <p class="text-[10px] text-slate-400 m-0">Pilih pos biaya &amp; tentukan jumlah bayar</p>
                 </div>
             </div>
-            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100/70 text-emerald-800 border border-emerald-200/60">
-                <i class="ti ti-info-circle text-xs"></i> Multi-item
-            </span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/70">Multi-item</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-            <!-- Pilih Jenis Biaya -->
-            <div class="sm:col-span-6 space-y-1">
-                <label for="kode_biaya" class="block text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
-                    <i class="ti ti-receipt-2 text-slate-400 text-sm"></i>
-                    <span>Pos / Jenis Biaya <span class="text-rose-500 font-bold">*</span></span>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <div class="sm:col-span-6 field-group">
+                <label for="kode_biaya" class="block text-[11px] font-bold text-slate-700 mb-1">
+                    Pos / Jenis Biaya <span class="text-rose-500">*</span>
                 </label>
                 <div class="relative select2-icon-wrapper">
-                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 z-10">
-                        <i class="ti ti-receipt-2 text-base"></i>
-                    </div>
+                    <i class="ti ti-receipt-2 text-slate-400 text-sm absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none z-10"></i>
                     <select name="kode_biaya" id="kode_biaya" class="select2-biaya w-full">
                         <option value="">-- Pilih Pos / Jenis Biaya --</option>
                         @foreach ($biaya as $d)
@@ -84,198 +63,136 @@
                 </div>
             </div>
 
-            <!-- Sisa Tagihan -->
-            <div class="sm:col-span-3 space-y-1">
-                <label for="sisa_tagihan" class="block text-[11px] font-bold text-slate-500 flex items-center gap-1.5">
-                    <i class="ti ti-clock-pause text-slate-400 text-sm"></i>
-                    <span>Sisa Tagihan</span>
-                </label>
+            <div class="sm:col-span-3 field-group">
+                <label for="sisa_tagihan" class="block text-[11px] font-bold text-slate-500 mb-1">Sisa Tagihan</label>
                 <div class="relative">
-                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-xs font-black font-mono text-slate-400">
-                        Rp
-                    </div>
-                    <input type="text" 
-                           id="sisa_tagihan" 
-                           name="sisa_tagihan" 
-                           placeholder="0" 
-                           readonly 
-                           class="w-full pl-9 pr-3.5 py-2 text-xs font-mono font-bold text-right text-slate-600 bg-slate-100/90 border border-slate-200/80 rounded-xl shadow-2xs cursor-not-allowed select-none">
+                    <span class="text-[11px] font-mono font-bold text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">Rp</span>
+                    <input type="text" id="sisa_tagihan" name="sisa_tagihan" placeholder="0" readonly
+                        class="w-full h-[36px] pl-9 pr-3 rounded-lg border border-slate-200 bg-slate-100 text-xs font-mono font-bold text-right text-slate-600 cursor-not-allowed">
                 </div>
             </div>
 
-            <!-- Jumlah Bayar -->
-            <div class="sm:col-span-3 space-y-1">
-                <label for="jumlah" class="block text-[11px] font-bold text-emerald-900 flex items-center gap-1.5">
-                    <i class="ti ti-cash text-emerald-600 text-sm"></i>
-                    <span>Jumlah Bayar <span class="text-rose-500 font-bold">*</span></span>
+            <div class="sm:col-span-3 field-group">
+                <label for="jumlah" class="block text-[11px] font-bold text-slate-700 mb-1">
+                    Jumlah Bayar <span class="text-rose-500">*</span>
                 </label>
                 <div class="relative">
-                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-xs font-black font-mono text-emerald-700">
-                        Rp
-                    </div>
-                    <input type="text" 
-                           id="jumlah" 
-                           name="jumlah" 
-                           placeholder="0" 
-                           class="money w-full pl-9 pr-3.5 py-2 text-xs font-mono font-black text-right text-emerald-950 bg-white border border-emerald-300 rounded-xl placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                    <span class="text-[11px] font-mono font-bold text-emerald-700 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">Rp</span>
+                    <input type="text" id="jumlah" name="jumlah" placeholder="0"
+                        class="money w-full h-[36px] pl-9 pr-3 rounded-lg border border-slate-200 bg-white text-xs font-mono font-extrabold text-right text-slate-800 focus:outline-none focus:border-emerald-500 transition-colors">
                 </div>
             </div>
         </div>
 
-        <!-- Catatan / Keterangan -->
-        <div class="space-y-1">
-            <label for="keterangan" class="block text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
-                <i class="ti ti-notes text-slate-400 text-sm"></i>
-                <span>Catatan / Keterangan Item (Opsional)</span>
-            </label>
-            <div class="relative">
-                <input type="text" 
-                       id="keterangan" 
-                       name="keterangan" 
-                       placeholder="Contoh: Cicilan ke-1 / Pembayaran Tunai..." 
-                       class="w-full px-3.5 py-2 text-xs font-medium text-slate-800 bg-white border border-slate-300 rounded-xl placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+            <div class="sm:col-span-8 field-group">
+                <label for="keterangan" class="block text-[11px] font-bold text-slate-700 mb-1">Catatan Item (Opsional)</label>
+                <input type="text" id="keterangan" name="keterangan" placeholder="Contoh: Cicilan ke-1 / Tunai..."
+                    class="w-full h-[34px] px-3 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 transition-colors">
+            </div>
+            <div class="sm:col-span-4">
+                <button type="button" id="btnTambahdetailbayar"
+                    class="w-full h-[34px] px-3 rounded-lg text-white text-xs font-bold hover:opacity-90 transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    style="background-color: {{ $themeColor1 }};">
+                    <i class="ti ti-plus text-sm"></i>
+                    <span>Tambah ke Keranjang</span>
+                </button>
             </div>
         </div>
-
-        <!-- Tombol Tambah Item -->
-        <div class="pt-1">
-            <button type="button" 
-                    id="btnTambahdetailbayar" 
-                    class="w-full py-2 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-2 cursor-pointer active:scale-95">
-                <i class="ti ti-plus text-sm"></i>
-                <span>Tambahkan ke Keranjang Pembayaran</span>
-            </button>
-        </div>
+        <div id="detailbayar-error-slot"></div>
     </div>
 
     <!-- ================= 3. TABEL ITEM KERANJANG ================= -->
-    <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-        <div class="px-4 py-2.5 bg-emerald-900 flex items-center justify-between text-white">
+    <div class="bg-white border border-slate-200/90 rounded-xl shadow-xs overflow-hidden">
+        <div class="px-3.5 py-2 flex items-center justify-between text-white" style="background-color: {{ $themeColor1 }};">
             <div class="flex items-center gap-2">
-                <div class="w-6 h-6 rounded-md bg-white/20 text-white flex items-center justify-center text-xs font-bold shadow-2xs">
-                    <i class="ti ti-shopping-cart text-sm"></i>
-                </div>
-                <h6 class="text-xs font-extrabold text-white tracking-tight m-0 uppercase">Daftar Item yang Akan Dibayar</h6>
+                <i class="ti ti-shopping-cart text-sm"></i>
+                <h6 class="text-xs font-extrabold text-white tracking-tight m-0">Daftar Item yang Akan Dibayar</h6>
             </div>
-            <span class="text-[11px] font-semibold text-emerald-100">Item Terpilih</span>
+            <span class="text-[10px] font-semibold text-white/80">Item Terpilih</span>
         </div>
 
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs border-collapse" id="tableDetailbayar">
-                <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-b border-emerald-950/80">
+                <thead class="text-white font-bold uppercase tracking-wider text-[10px] border-t border-white/15" style="background-color: {{ $themeColor1 }};">
                     <tr>
-                        <th class="py-2 px-3.5 text-emerald-100">Jenis Biaya</th>
-                        <th class="py-2 px-3.5 text-end w-40 text-emerald-100">Jumlah Bayar</th>
-                        <th class="py-2 px-3.5 text-emerald-100">Keterangan</th>
-                        <th class="py-2 px-3.5 text-center w-16 text-emerald-100">Aksi</th>
+                        <th class="py-1.5 px-3">Jenis Biaya</th>
+                        <th class="py-1.5 px-3 text-end w-40">Jumlah Bayar</th>
+                        <th class="py-1.5 px-3">Keterangan</th>
+                        <th class="py-1.5 px-3 text-center w-16">Aksi</th>
                     </tr>
                 </thead>
                 <tbody id="detailbayar" class="divide-y divide-slate-100 bg-white"></tbody>
-                <tfoot class="bg-emerald-700 text-white font-bold border-t-2 border-emerald-800 text-xs shadow-xs">
+                <tfoot class="text-white font-bold text-xs" style="background-color: {{ $themeColor1 }};">
                     <tr>
-                        <td class="py-2.5 px-3.5 text-end uppercase tracking-wider text-emerald-100 font-extrabold">TOTAL PEMBAYARAN</td>
-                        <td class="py-2.5 px-3.5 text-end font-mono font-black text-amber-300 text-sm" id="totalbayar">Rp 0</td>
+                        <td class="py-2 px-3 text-end uppercase tracking-wider text-white/85 font-extrabold">TOTAL PEMBAYARAN</td>
+                        <td class="py-2 px-3 text-end font-mono font-black text-amber-300 text-sm" id="totalbayar">Rp 0</td>
                         <td colspan="2"></td>
                     </tr>
                 </tfoot>
             </table>
         </div>
+        <div id="detailbayar-error-slot"></div>
     </div>
 
-    <!-- ================= 4. METODE PEMBAYARAN ================= -->
-    <div class="space-y-1.5">
-        <label for="metode_pembayaran" class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-            <i class="ti ti-wallet text-emerald-600 text-sm"></i>
-            <span>Metode Pembayaran <span class="text-rose-500 font-bold">*</span></span>
+    {{-- 4. Metode Pembayaran --}}
+    <div class="field-group">
+        <label for="metode_pembayaran" class="block text-[11px] font-bold text-slate-700 mb-1">
+            Metode Pembayaran <span class="text-rose-500">*</span>
         </label>
         <div class="relative">
-            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-                <i class="ti ti-credit-card text-base"></i>
-            </div>
-            <select name="metode_pembayaran" id="metode_pembayaran" 
-                    class="w-full pl-9 pr-8 py-2 text-xs font-bold text-slate-800 bg-white border border-slate-300 rounded-xl shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition cursor-pointer" required>
+            <i class="ti ti-credit-card text-slate-400 text-sm absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <select name="metode_pembayaran" id="metode_pembayaran" required
+                class="w-full h-[36px] pl-9 pr-8 rounded-lg border border-slate-200 text-xs font-bold text-slate-800 bg-white appearance-none focus:outline-none focus:border-emerald-500 transition-colors cursor-pointer">
                 <option value="">-- Pilih Metode Pembayaran --</option>
                 <option value="TF">TRANSFER BANK</option>
                 <option value="TN">TUNAI / CASH</option>
             </select>
+            <i class="ti ti-chevron-down text-slate-400 text-xs absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
         </div>
+        <div id="detailbayar-error-slot"></div>
     </div>
 
-    <!-- ================= 5. ACTION BUTTONS FOOTER ================= -->
-    <div class="pt-3.5 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2.5">
-        <button type="button" class="w-full sm:w-auto px-5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition cursor-pointer active:scale-95" data-bs-dismiss="modal">
-            Batal
-        </button>
-        <button type="submit" id="btnSimpan" class="w-full sm:w-auto px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-2 cursor-pointer active:scale-95">
-            <i class="ti ti-device-floppy text-base"></i>
+    {{-- 5. Footer --}}
+    <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+        <button type="button" class="h-[34px] px-3.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 text-xs font-bold cursor-pointer" data-bs-dismiss="modal">Batal</button>
+        <button type="submit" id="btnSimpan"
+            class="h-[34px] px-4 rounded-lg text-white text-xs font-bold hover:opacity-90 transition-all inline-flex items-center gap-1.5 cursor-pointer"
+            style="background-color: {{ $themeColor1 }};">
+            <i class="ti ti-device-floppy text-sm"></i>
             <span>Simpan Pembayaran</span>
         </button>
     </div>
 </form>
 
 <style>
-    .flatpickr-calendar {
-        z-index: 9999 !important;
-    }
-    
-    /* Modern Emerald Theme for Select2 inside Modal */
+    .flatpickr-calendar { z-index: 9999 !important; }
     .select2-container--default .select2-selection--single {
         background-color: #ffffff !important;
-        border: 1px solid #cbd5e1 !important;
-        border-radius: 0.75rem !important;
-        height: 38px !important;
-        padding: 4px 8px !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 0.5rem !important;
+        height: 36px !important;
+        padding: 3px 8px !important;
         display: flex !important;
         align-items: center !important;
-        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
-        transition: all 0.2s ease !important;
     }
-    .select2-icon-wrapper .select2-container--default .select2-selection--single {
-        padding-left: 28px !important;
-    }
+    .select2-icon-wrapper .select2-container--default .select2-selection--single { padding-left: 28px !important; }
     .select2-container--default.select2-container--open .select2-selection--single,
     .select2-container--default.select2-container--focus .select2-selection--single {
-        border-color: #059669 !important;
-        box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15) !important;
+        border-color: {{ $themeColor1 }} !important;
         outline: none !important;
     }
     .select2-container--default .select2-selection--single .select2-selection__rendered {
         color: #1e293b !important;
         font-size: 0.75rem !important;
-        font-weight: 700 !important;
+        font-weight: 600 !important;
         padding-left: 4px !important;
         line-height: 28px !important;
     }
-    .select2-container--default .select2-selection--single .select2-selection__arrow {
-        height: 36px !important;
-        right: 8px !important;
-    }
-    .select2-dropdown {
-        border: 1px solid #e2e8f0 !important;
-        border-radius: 0.75rem !important;
-        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
-        z-index: 99999 !important;
-        overflow: hidden !important;
-    }
-    .select2-results__option {
-        font-size: 0.75rem !important;
-        font-weight: 600 !important;
-        padding: 8px 12px !important;
-    }
-    .select2-container--default .select2-results__option--highlighted[aria-selected] {
-        background-color: #059669 !important;
-        color: #ffffff !important;
-    }
-    .select2-search--dropdown .select2-search__field {
-        border: 1px solid #cbd5e1 !important;
-        border-radius: 0.5rem !important;
-        padding: 6px 10px !important;
-        font-size: 0.75rem !important;
-        outline: none !important;
-    }
-    .select2-search--dropdown .select2-search__field:focus {
-        border-color: #059669 !important;
-    }
+    .select2-container--default .select2-selection--single .select2-selection__arrow { height: 34px !important; right: 8px !important; }
+    .select2-dropdown { border: 1px solid #e2e8f0 !important; border-radius: 0.5rem !important; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1) !important; z-index: 99999 !important; }
+    .select2-results__option { font-size: 0.75rem !important; font-weight: 600 !important; padding: 7px 12px !important; }
+    .select2-container--default .select2-results__option--highlighted[aria-selected] { background-color: {{ $themeColor1 }} !important; color: #ffffff !important; }
 </style>
 
 <script>

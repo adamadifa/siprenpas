@@ -2,269 +2,182 @@
 @section('titlepage', 'Input Nilai ' . ($rencana->nama_penilaian ?? 'Asesmen'))
 
 @section('content')
-<div class="space-y-5">
+    @php
+        $themeColor1 = $general_setting->theme_color_1 ?? '#064e3b';
+        $isLocked = ($bobot->status ?? 'draft') == 'terkirim';
+    @endphp
 
-    <!-- ================= 1. PAGE HEADER (NO CARD) WITH RIGHT BREADCRUMB ================= -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1">
-        <!-- Title & Subtitle with Back Button -->
-        <div class="flex items-center gap-3.5">
-            <a href="{{ route('penilaian.index', $bobot->id) }}" 
-               class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 flex items-center justify-center transition shadow-2xs active:scale-95 shrink-0"
-               title="Kembali ke Rekap Nilai">
-                <i class="ti ti-arrow-left text-lg"></i>
+    <div class="w-full space-y-3.5">
+        {{-- 1. Header --}}
+        <div>
+            <a href="{{ route('penilaian.index', $bobot->id) }}" class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 hover:text-emerald-700 transition mb-1">
+                <i class="ti ti-arrow-left text-xs"></i>
+                <span>Kembali ke Rekap Nilai</span>
             </a>
-            <div>
-                <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-                    <span>Input Nilai {{ ucfirst(strtolower($rencana->kategori_penilaian)) }} - {{ $rencana->nama_penilaian }}</span>
-                </h1>
-                <p class="text-xs text-slate-500 mt-0.5">
-                    Mata Pelajaran: <span class="font-bold text-slate-800">{{ $bobot->mapel->nama_matpel ?? '-' }}</span> • Kelas: <span class="font-bold text-slate-800">{{ $kelas->nama_kelas ?? '-' }}</span> ({{ $kelas->unit->nama_unit ?? '-' }})
-                </p>
-            </div>
+            <h1 class="text-lg font-extrabold text-slate-800 tracking-tight leading-none">
+                Input Nilai {{ ucfirst(strtolower($rencana->kategori_penilaian)) }} - {{ $rencana->nama_penilaian }}
+            </h1>
+            <p class="text-[11px] font-medium text-slate-400 mt-1">
+                Mapel: <strong class="text-slate-600">{{ $bobot->mapel->nama_matpel ?? '-' }}</strong> &bull; Kelas <strong class="text-slate-600">{{ $kelas->nama_kelas ?? '-' }}</strong> ({{ $kelas->unit->nama_unit ?? '-' }})
+            </p>
         </div>
 
-        <!-- Right Side: Breadcrumb Navigation -->
-        <div class="flex flex-col md:items-end">
-            <nav class="flex items-center text-xs text-slate-400 font-medium">
-                <a href="{{ route('dashboard.index') }}" class="hover:text-slate-700 transition flex items-center gap-1">
-                    <i class="ti ti-home text-sm"></i>
-                    <span>Dashboard</span>
-                </a>
-                <span class="mx-2 text-slate-300">/</span>
-                <a href="{{ route('rapor.index') }}" class="hover:text-slate-700 transition flex items-center gap-1">
-                    <i class="ti ti-school text-sm"></i>
-                    <span>Penilaian</span>
-                </a>
-                <span class="mx-2 text-slate-300">/</span>
-                <span class="font-bold text-slate-800">{{ $rencana->kode_penilaian }}</span>
-            </nav>
-        </div>
-    </div>
-
-    <!-- Alert if locked -->
-    @if (($bobot->status ?? 'draft') == 'terkirim')
-        <div class="p-4 bg-amber-50 border border-amber-200 rounded-2xl flex items-center gap-3 text-amber-900 shadow-2xs">
-            <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
-                <i class="ti ti-lock text-lg"></i>
+        @if ($isLocked)
+            <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl flex items-center gap-2.5 text-amber-900">
+                <i class="ti ti-lock text-base text-amber-600 shrink-0"></i>
+                <p class="text-xs font-semibold">Nilai Terkunci — Sudah dikirim ke wali kelas untuk rapor.</p>
             </div>
-            <div>
-                <h4 class="text-xs font-bold text-amber-950">Nilai Terkunci (Telah Terkirim ke Rapor)</h4>
-                <p class="text-[11px] text-amber-800 mt-0.5">
-                    Nilai untuk mata pelajaran dan kelas ini telah dikirimkan ke wali kelas. Anda tidak dapat melakukan perubahan data.
-                </p>
-            </div>
-        </div>
-    @endif
+        @endif
 
-    <!-- ================= 2. SCORE ENTRY CARD ================= -->
-    <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-        
-        <!-- Seamless Solid Green Card Header & Search -->
-        <div class="px-5 pt-4 pb-3 bg-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white border-0">
-            <div class="flex items-center gap-2.5">
-                <div class="w-7 h-7 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/20 shadow-2xs">
-                    <i class="ti ti-notebook"></i>
-                </div>
-                <div>
-                    <h3 class="text-sm font-extrabold text-white tracking-tight">Formulir Nilai: {{ $rencana->kode_penilaian }} ({{ $rencana->nama_penilaian }})</h3>
-                    <span class="text-[11px] text-emerald-100 font-medium">{{ count($students) }} Siswa Terdaftar</span>
-                </div>
-            </div>
+        {{-- 2. Score Entry Table --}}
+        <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <form action="{{ route('penilaian.store-nilai') }}" method="POST" id="formSingleNilai" novalidate>
+                @csrf
+                <input type="hidden" name="rencana_penilaian_id" value="{{ $rencana->id }}">
 
-            <!-- Instant Search -->
-            <div class="relative w-full sm:w-72">
-                <i class="ti ti-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none"></i>
-                <input type="text" 
-                       id="searchSingleInput" 
-                       placeholder="Cari nama atau NIS siswa..." 
-                       class="w-full pl-8 pr-3 py-1.5 text-xs bg-white text-slate-800 font-medium rounded-xl border border-white/20 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-300 transition placeholder:text-slate-400">
-            </div>
-        </div>
-
-        <form action="{{ route('penilaian.store-nilai') }}" method="POST" id="formSingleNilai" novalidate>
-            @csrf
-            <input type="hidden" name="rencana_penilaian_id" value="{{ $rencana->id }}">
-            
-            <div class="overflow-x-auto bg-emerald-900">
-                <table class="w-full text-left text-xs border-0 border-collapse" id="singleNilaiTable">
-                    <!-- Matching Solid Green Table Header -->
-                    <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-t-0 border-b border-emerald-950/80">
-                        <tr class="border-0 border-t-0">
-                            <th class="py-2.5 px-3.5 w-14 text-center text-emerald-100 border-0 border-t-0 whitespace-nowrap">No</th>
-                            <th class="py-2.5 px-3.5 w-32 text-center text-emerald-100 border-0 border-t-0 whitespace-nowrap">NIS</th>
-                            <th class="py-2.5 px-3.5 min-w-[280px] text-emerald-100 border-0 border-t-0">Santri / Siswa</th>
-                            <th class="py-2.5 px-3.5 w-16 text-center text-emerald-100 border-0 border-t-0 whitespace-nowrap">L/P</th>
-                            <th class="py-2.5 px-3.5 text-center w-36 text-emerald-100 border-0 border-t-0 whitespace-nowrap">Nilai (0 - 100)</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100 text-slate-700 font-medium bg-white">
-                        @forelse ($students as $index => $student)
-                            @php
-                                $nilai = $grades[$student->id_siswa] ?? '';
-                            @endphp
-                            <tr class="hover:bg-slate-50/80 transition-colors group single-student-row" data-row="{{ $index }}">
-                                <!-- No -->
-                                <td class="py-3 px-3.5 text-center text-slate-400 font-bold text-xs whitespace-nowrap">
-                                    <span class="w-6 h-6 rounded-md bg-slate-100 group-hover:bg-emerald-50 group-hover:text-emerald-700 group-hover:border group-hover:border-emerald-200 inline-flex items-center justify-center font-bold text-slate-600 transition text-[11px]">
-                                        {{ $index + 1 }}
-                                    </span>
-                                </td>
-
-                                <!-- NIS -->
-                                <td class="py-3 px-3.5 text-center font-mono font-bold text-xs text-slate-600 whitespace-nowrap">
-                                    {{ $student->nis ?? $student->id_siswa }}
-                                </td>
-
-                                <!-- Nama Lengkap -->
-                                <td class="py-3 px-3.5 font-bold text-slate-900 group-hover:text-emerald-800 transition text-xs sm:text-sm">
-                                    {{ strtoupper($student->nama_lengkap) }}
-                                </td>
-
-                                <!-- L/P -->
-                                <td class="py-3 px-3.5 text-center whitespace-nowrap">
-                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold {{ $student->jenis_kelamin == 'L' ? 'bg-blue-50 text-blue-700 border border-blue-200' : 'bg-rose-50 text-rose-700 border border-rose-200' }}">
-                                        {{ $student->jenis_kelamin ?? '-' }}
-                                    </span>
-                                </td>
-
-                                <!-- Input Nilai -->
-                                <td class="py-3 px-3.5 text-center whitespace-nowrap">
-                                    <input type="number" 
-                                           step="0.01" 
-                                           min="0" 
-                                           max="100" 
-                                           data-row="{{ $index }}"
-                                           name="nilai[{{ $student->id_siswa }}]" 
-                                           value="{{ $nilai }}" 
-                                           placeholder="-"
-                                           class="w-24 px-3 py-1.5 text-center font-bold font-mono text-sm rounded-xl border transition single-score-input {{ $nilai !== '' ? ($nilai < 75 ? 'bg-rose-50 border-rose-300 text-rose-700' : 'bg-emerald-50 border-emerald-300 text-emerald-800') : 'bg-slate-50 border-slate-200 text-slate-800 focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20' }}"
-                                           {{ ($bobot->status ?? 'draft') == 'terkirim' ? 'disabled' : '' }}>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="5" class="p-12 text-center text-slate-400">
-                                    <div class="w-12 h-12 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center mx-auto mb-2 text-slate-400 text-xl">
-                                        <i class="ti ti-users-minus"></i>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse" id="singleNilaiTable">
+                        <thead>
+                            <tr class="text-white" style="background-color: {{ $themeColor1 }};">
+                                <th colspan="5" class="px-3.5 py-2 border-b border-white/15">
+                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                        <div class="flex items-center gap-2">
+                                            <i class="ti ti-notebook text-sm text-white/90"></i>
+                                            <span class="text-xs font-extrabold tracking-wide">{{ $rencana->kode_penilaian }} ({{ $rencana->nama_penilaian }}) &bull; {{ count($students) }} Siswa</span>
+                                        </div>
+                                        <div class="relative w-full sm:w-64">
+                                            <i class="ti ti-search text-slate-400 text-xs absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                            <input type="text" id="searchSingleInput" placeholder="Cari nama atau NIS siswa..."
+                                                class="w-full h-[30px] pl-7 pr-2.5 rounded-lg bg-white text-slate-800 text-xs font-medium placeholder:text-slate-400 focus:outline-none">
+                                        </div>
                                     </div>
-                                    <h5 class="text-xs font-bold text-slate-700">Tidak Ada Data Siswa</h5>
-                                    <p class="text-[11px] text-slate-400 mt-0.5">Tidak ada santri yang terdaftar di rombel kelas ini.</p>
-                                </td>
+                                </th>
                             </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- Card Actions Footer -->
-            @if (($bobot->status ?? 'draft') != 'terkirim')
-                <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sticky bottom-0 z-10 shadow-lg">
-                    <p class="text-xs text-slate-500 flex items-center gap-1.5">
-                        <i class="ti ti-info-circle text-emerald-600 text-base"></i>
-                        <span>Pastikan rentang nilai berada di antara 0 - 100, lalu tekan Simpan Nilai.</span>
-                    </p>
-                    <button type="submit" id="btnSaveSingle" class="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition inline-flex items-center justify-center gap-2 cursor-pointer active:scale-95">
-                        <i class="ti ti-device-floppy text-base"></i>
-                        <span>Simpan Nilai</span>
-                    </button>
+                            <tr class="text-white/90 text-[10px] font-bold uppercase tracking-wider" style="background-color: {{ $themeColor1 }};">
+                                <th class="py-1.5 px-3 w-12 text-center">No</th>
+                                <th class="py-1.5 px-3 w-28">NIS</th>
+                                <th class="py-1.5 px-3">Santri / Siswa</th>
+                                <th class="py-1.5 px-3 w-16 text-center">L/P</th>
+                                <th class="py-1.5 px-3 w-32 text-center">Nilai (0-100)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-xs">
+                            @forelse ($students as $index => $student)
+                                @php $nilai = $grades[$student->id_siswa] ?? ''; @endphp
+                                <tr class="hover:bg-slate-50/80 transition-colors single-student-row" data-row="{{ $index }}">
+                                    <td class="py-1.5 px-3 text-center font-semibold text-slate-400">{{ $index + 1 }}</td>
+                                    <td class="py-1.5 px-3">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200/80 font-mono text-[11px] font-bold">
+                                            {{ $student->nis ?? $student->id_siswa }}
+                                        </span>
+                                    </td>
+                                    <td class="py-1.5 px-3 font-bold text-slate-800">{{ strtoupper($student->nama_lengkap) }}</td>
+                                    <td class="py-1.5 px-3 text-center">
+                                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold {{ $student->jenis_kelamin == 'L' ? 'bg-blue-50 text-blue-700 border border-blue-200/70' : 'bg-rose-50 text-rose-700 border border-rose-200/70' }}">
+                                            {{ $student->jenis_kelamin ?? '-' }}
+                                        </span>
+                                    </td>
+                                    <td class="py-1.5 px-3 text-center">
+                                        <input type="number" step="0.01" min="0" max="100" data-row="{{ $index }}"
+                                            name="nilai[{{ $student->id_siswa }}]" value="{{ $nilai }}" placeholder="-"
+                                            class="w-24 h-[32px] px-2 text-center font-mono font-bold text-xs rounded-lg border transition single-score-input {{ $nilai !== '' ? ($nilai < 75 ? 'bg-rose-50 border-rose-300 text-rose-700' : 'bg-emerald-50 border-emerald-300 text-emerald-800') : 'bg-slate-50 border-slate-200 text-slate-800 focus:bg-white focus:border-emerald-500' }}"
+                                            {{ $isLocked ? 'disabled' : '' }}>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="5" class="py-8 text-center text-slate-400">
+                                        <i class="ti ti-users-minus text-2xl block mb-1"></i>
+                                        <span class="text-xs font-medium">Tidak ada data siswa.</span>
+                                    </td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
                 </div>
-            @endif
-        </form>
+
+                @if (!$isLocked)
+                    <div class="px-4 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2 sticky bottom-0 z-10">
+                        <p id="singleScoreErr" class="text-[11px] font-medium text-slate-500">Rentang nilai valid: 0 - 100.</p>
+                        <button type="submit" id="btnSaveSingle"
+                            class="h-[34px] px-4 rounded-lg text-white text-xs font-bold hover:opacity-90 transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                            style="background-color: {{ $themeColor1 }};">
+                            <i class="ti ti-device-floppy text-sm"></i>
+                            <span>Simpan Nilai</span>
+                        </button>
+                    </div>
+                @endif
+            </form>
+        </div>
     </div>
 
-</div>
-
-@push('myscript')
-<script>
-    $(function() {
-        // Search Filter
-        $("#searchSingleInput").on("keyup", function() {
-            var val = $(this).val().toLowerCase().trim();
-            $(".single-student-row").filter(function() {
-                $(this).toggle($(this).text().toLowerCase().indexOf(val) > -1);
+    @push('myscript')
+    <script>
+        $(function() {
+            $("#searchSingleInput").on("keyup", function() {
+                const val = $(this).val().toLowerCase().trim();
+                $(".single-student-row").filter(function() {
+                    $(this).toggle($(this).text().toLowerCase().indexOf(val) > -1);
+                });
             });
-        });
 
-        // Single Score Input Formatting
-        function formatSingleCell($input) {
-            const val = $input.val().trim();
-            if (val === '') {
-                $input.removeClass('bg-rose-50 border-rose-400 text-rose-700 bg-emerald-50 border-emerald-300 text-emerald-800 ring-2 ring-rose-400/20')
-                      .addClass('bg-slate-50 border-slate-200 text-slate-800');
-                return true;
+            function formatSingleCell($input) {
+                const val = $input.val().trim();
+                if (val === '') {
+                    $input.removeClass('bg-rose-50 border-rose-300 text-rose-700 bg-emerald-50 border-emerald-300 text-emerald-800 bg-rose-100 border-rose-500 ring-1 ring-rose-500')
+                          .addClass('bg-slate-50 border-slate-200 text-slate-800');
+                    return true;
+                }
+                const num = parseFloat(val);
+                if (isNaN(num) || num < 0 || num > 100) {
+                    $input.addClass('bg-rose-100 border-rose-500 text-rose-800 ring-1 ring-rose-500')
+                          .removeClass('bg-emerald-50 border-emerald-300 text-emerald-800 bg-slate-50 border-slate-200 text-slate-800');
+                    return false;
+                } else if (num < 75) {
+                    $input.addClass('bg-rose-50 border-rose-300 text-rose-700')
+                          .removeClass('bg-emerald-50 border-emerald-300 text-emerald-800 bg-slate-50 border-slate-200 text-slate-800 bg-rose-100 border-rose-500 ring-1 ring-rose-500');
+                    return true;
+                } else {
+                    $input.addClass('bg-emerald-50 border-emerald-300 text-emerald-800')
+                          .removeClass('bg-rose-50 border-rose-300 text-rose-700 bg-slate-50 border-slate-200 text-slate-800 bg-rose-100 border-rose-500 ring-1 ring-rose-500');
+                    return true;
+                }
             }
 
-            const num = parseFloat(val);
-            if (isNaN(num) || num < 0 || num > 100) {
-                $input.addClass('bg-rose-100 border-rose-500 text-rose-800 ring-2 ring-rose-500/30')
-                      .removeClass('bg-emerald-50 border-emerald-300 text-emerald-800 bg-slate-50 border-slate-200 text-slate-800');
-                return false;
-            } else if (num < 75) {
-                $input.addClass('bg-rose-50 border-rose-300 text-rose-700')
-                      .removeClass('bg-emerald-50 border-emerald-300 text-emerald-800 bg-slate-50 border-slate-200 text-slate-800 bg-rose-100 border-rose-500 text-rose-800 ring-2 ring-rose-500/30');
-                return true;
-            } else {
-                $input.addClass('bg-emerald-50 border-emerald-300 text-emerald-800')
-                      .removeClass('bg-rose-50 border-rose-300 text-rose-700 bg-slate-50 border-slate-200 text-slate-800 bg-rose-100 border-rose-500 text-rose-800 ring-2 ring-rose-500/30');
-                return true;
-            }
-        }
+            $('.single-score-input').on('input change', function() {
+                formatSingleCell($(this));
+                $('#singleScoreErr').removeClass('text-rose-600 font-bold').addClass('text-slate-500').text('Rentang nilai valid: 0 - 100.');
+            });
 
-        $('.single-score-input').on('input change', function() {
-            formatSingleCell($(this));
-        });
-
-        // Keyboard Navigation (Enter, Arrow Down, Arrow Up)
-        $('.single-score-input').on('keydown', function(e) {
-            const row = parseInt($(this).data('row'));
-            if (e.key === 'Enter' || e.key === 'ArrowDown') {
-                e.preventDefault();
-                const next = $(`input.single-score-input[data-row="${row + 1}"]`);
-                if (next.length) next.focus().select();
-            } else if (e.key === 'ArrowUp') {
-                e.preventDefault();
-                const prev = $(`input.single-score-input[data-row="${row - 1}"]`);
-                if (prev.length) prev.focus().select();
-            }
-        });
-
-        // Form Submit Validation
-        $('#formSingleNilai').on('submit', function(e) {
-            let hasInvalid = false;
-            let firstInvalid = null;
-
-            $('.single-score-input').each(function() {
-                const val = $(this).val().trim();
-                if (val !== '') {
-                    const num = parseFloat(val);
-                    if (isNaN(num) || num < 0 || num > 100) {
-                        hasInvalid = true;
-                        if (!firstInvalid) firstInvalid = $(this);
-                        formatSingleCell($(this));
-                    }
+            $('.single-score-input').on('keydown', function(e) {
+                const row = parseInt($(this).data('row'));
+                if (e.key === 'Enter' || e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    const next = $(`input.single-score-input[data-row="${row + 1}"]`);
+                    if (next.length) next.focus().select();
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    const prev = $(`input.single-score-input[data-row="${row - 1}"]`);
+                    if (prev.length) prev.focus().select();
                 }
             });
 
-            if (hasInvalid) {
-                e.preventDefault();
-                Swal.fire({
-                    title: 'Nilai Tidak Valid!',
-                    text: 'Terdapat nilai yang berada di luar rentang 0 - 100. Silakan periksa kembali.',
-                    icon: 'warning',
-                    confirmButtonColor: '#e11d48',
-                    confirmButtonText: 'Perbaiki'
+            $('#formSingleNilai').on('submit', function(e) {
+                let firstInvalid = null;
+                $('.single-score-input').each(function() {
+                    if (!formatSingleCell($(this)) && !firstInvalid) {
+                        firstInvalid = $(this);
+                    }
                 });
-                if (firstInvalid) firstInvalid.focus().select();
-                return false;
-            }
-
-            const btn = $('#btnSaveSingle');
-            btn.html('<div class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></div> <span>Menyimpan Nilai...</span>');
-            setTimeout(() => {
-                btn.prop('disabled', true);
-            }, 50);
+                if (firstInvalid) {
+                    e.preventDefault();
+                    $('#singleScoreErr').removeClass('text-slate-500').addClass('text-rose-600 font-bold').text('Terdapat nilai di luar rentang 0 - 100. Periksa kolom bertanda merah.');
+                    firstInvalid.focus().select();
+                    return false;
+                }
+                $('#btnSaveSingle').prop('disabled', true).addClass('opacity-75 cursor-not-allowed pointer-events-none').html('<i class="ti ti-loader animate-spin text-sm"></i><span>Menyimpan...</span>');
+            });
         });
-    });
-</script>
-@endpush
+    </script>
+    @endpush
 @endsection

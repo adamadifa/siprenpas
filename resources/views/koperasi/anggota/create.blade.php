@@ -1,18 +1,43 @@
-<form action="{{ route('anggota.store') }}" aria-autocomplete="false" id="formAnggota" method="POST" class="space-y-5" novalidate>
+@php
+    $themeColor1 = $general_setting->theme_color_1 ?? '#0a5c41';
+@endphp
+<style>
+    #formAnggota input:not([type="checkbox"]):not([type="radio"]),
+    #formAnggota select {
+        height: 34px !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        font-size: 0.75rem !important;
+        border-color: #e2e8f0;
+    }
+    #formAnggota textarea {
+        font-size: 0.75rem !important;
+        border-color: #e2e8f0;
+    }
+    #formAnggota label {
+        font-size: 0.6875rem !important;
+        font-weight: 700 !important;
+        color: #334155 !important;
+    }
+    #formAnggota label > i:first-child {
+        display: none;
+    }
+</style>
+<form action="{{ route('anggota.store') }}" aria-autocomplete="false" id="formAnggota" method="POST" class="space-y-3.5" novalidate>
     @csrf
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
         
         <!-- ================= LEFT COLUMN: DATA PRIBADI & KONTAK ================= -->
-        <div class="space-y-5">
-            <div class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-4 sm:p-5 space-y-3.5">
-                <div class="flex items-center gap-2.5 pb-2.5 border-b border-slate-200/80">
-                    <div class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-bold shadow-2xs">
+        <div class="space-y-3.5">
+            <div class="bg-slate-50/70 border border-slate-200/80 rounded-xl p-3.5 space-y-2.5">
+                <div class="flex items-center gap-2 pb-2 border-b border-slate-200/80">
+                    <div class="w-6 h-6 rounded-md text-white flex items-center justify-center text-xs font-bold shrink-0" style="background-color: {{ $themeColor1 }};">
                         <i class="ti ti-user"></i>
                     </div>
                     <div>
-                        <h3 class="text-sm font-bold text-slate-900 leading-tight">1. Data Pribadi & Kontak Anggota</h3>
-                        <p class="text-[11px] text-slate-500">Informasi identitas kependudukan, biodata, dan kontak aktif</p>
+                        <h3 class="text-xs font-extrabold text-slate-900 leading-tight m-0">1. Data Pribadi & Kontak Anggota</h3>
+                        <p class="text-[10px] text-slate-500 m-0">Informasi identitas kependudukan, biodata, dan kontak aktif</p>
                     </div>
                 </div>
 
@@ -304,15 +329,15 @@
         </div>
 
         <!-- ================= RIGHT COLUMN: DATA ALAMAT & DOMISILI ================= -->
-        <div class="space-y-5">
-            <div class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-4 sm:p-5 space-y-3.5">
-                <div class="flex items-center gap-2.5 pb-2.5 border-b border-slate-200/80">
-                    <div class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-bold shadow-2xs">
+        <div class="space-y-3.5">
+            <div class="bg-slate-50/70 border border-slate-200/80 rounded-xl p-3.5 space-y-2.5">
+                <div class="flex items-center gap-2 pb-2 border-b border-slate-200/80">
+                    <div class="w-6 h-6 rounded-md text-white flex items-center justify-center text-xs font-bold shrink-0" style="background-color: {{ $themeColor1 }};">
                         <i class="ti ti-map-pin"></i>
                     </div>
                     <div>
-                        <h3 class="text-sm font-bold text-slate-900 leading-tight">2. Data Alamat & Domisili</h3>
-                        <p class="text-[11px] text-slate-500">Alamat tempat tinggal, wilayah administratif, dan status kepemilikan rumah</p>
+                        <h3 class="text-xs font-extrabold text-slate-900 leading-tight m-0">2. Data Alamat & Domisili</h3>
+                        <p class="text-[10px] text-slate-500 m-0">Alamat tempat tinggal, wilayah administratif, dan status kepemilikan rumah</p>
                     </div>
                 </div>
 
@@ -465,8 +490,8 @@
                 </div>
 
                 <!-- Info Box -->
-                <div class="p-3 bg-emerald-50/70 border border-emerald-200/80 rounded-xl flex items-start gap-2.5 text-xs text-emerald-900 mt-2">
-                    <i class="ti ti-info-circle text-emerald-600 text-base shrink-0 mt-0.5"></i>
+                <div class="p-2.5 bg-emerald-50/70 border border-emerald-200/80 rounded-lg flex items-start gap-2 text-[11px] text-emerald-900 mt-1">
+                    <i class="ti ti-info-circle text-emerald-700 text-sm shrink-0 mt-0.5"></i>
                     <div class="leading-relaxed">
                         <span>Pastikan Nomor NIK dan Nomor HP/WhatsApp aktif dan sesuai untuk kemudahan verifikasi simpanan dan pembiayaan koperasi.</span>
                     </div>
@@ -478,12 +503,14 @@
     </div>
 
     <!-- ================= MODAL ACTIONS FOOTER ================= -->
-    <div class="pt-4 border-t border-slate-200/90 flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2.5">
-        <button type="button" class="w-full sm:w-auto px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition cursor-pointer active:scale-95" data-bs-dismiss="modal">
+    <div class="pt-3 border-t border-slate-200/90 flex items-center justify-end gap-2">
+        <button type="button" class="h-[34px] px-4 bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 font-bold text-xs rounded-lg transition cursor-pointer active:scale-95" data-bs-dismiss="modal">
             Batal
         </button>
-        <button type="submit" id="btnSubmitAnggota" class="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-2 cursor-pointer active:scale-95">
-            <i class="ti ti-device-floppy text-base"></i>
+        <button type="submit" id="btnSubmitAnggota"
+            class="h-[34px] px-4 text-white font-bold text-xs rounded-lg shadow-xs hover:opacity-90 transition inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+            style="background-color: {{ $themeColor1 }};">
+            <i class="ti ti-device-floppy text-sm"></i>
             <span>Simpan Data Anggota</span>
         </button>
     </div>
@@ -525,21 +552,23 @@
 
         function showError(element, message) {
             const $el = $(element);
-            const $container = $el.closest('.space-y-1, .space-y-1.5, .space-y-2');
-            
-            $el.addClass('border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/20')
+            const $container = $el.closest('.space-y-1, .space-y-1.5, .space-y-2, .field-group');
+
+            $el.addClass('border-rose-500 ring-1 ring-rose-500 focus:border-rose-500 focus:ring-rose-500/20')
                .removeClass('border-slate-300 focus:ring-emerald-500/20 focus:border-emerald-600');
-            
+
             // Left icon highlight
-            $el.siblings('.pointer-events-none').find('i').addClass('text-rose-500').removeClass('text-slate-400');
-            
+            $el.closest('.relative').find('i, svg').first().addClass('text-rose-500').removeClass('text-slate-400');
+
             // Remove existing error msg
-            $container.find('.error-msg').remove();
-            
-            // Append error message
+            $container.find('.field-error-msg, .error-msg').remove();
+
+            // Append error message (UI Guidelines Section 9)
             $container.append(`
-                <p class="error-msg text-[11px] font-semibold text-rose-500 mt-1 flex items-center gap-1 animate-in fade-in duration-200">
-                    <i class="ti ti-alert-circle text-xs shrink-0"></i>
+                <p class="field-error-msg text-[11px] font-semibold text-rose-600 dark:text-rose-400 mt-1 pl-1 flex items-center gap-1 mb-0">
+                    <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
                     <span>${message}</span>
                 </p>
             `);
@@ -547,14 +576,14 @@
 
         function clearError(element) {
             const $el = $(element);
-            const $container = $el.closest('.space-y-1, .space-y-1.5, .space-y-2');
-            
-            $el.removeClass('border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/20')
+            const $container = $el.closest('.space-y-1, .space-y-1.5, .space-y-2, .field-group');
+
+            $el.removeClass('border-rose-500 ring-1 ring-rose-500 focus:border-rose-500 focus:ring-rose-500/20')
                .addClass('border-slate-300 focus:ring-emerald-500/20 focus:border-emerald-600');
-            
-            $el.siblings('.pointer-events-none').find('i').removeClass('text-rose-500').addClass('text-slate-400');
-            
-            $container.find('.error-msg').remove();
+
+            $el.closest('.relative').find('i, svg').first().removeClass('text-rose-500').addClass('text-slate-400');
+
+            $container.find('.field-error-msg, .error-msg').remove();
         }
 
         function validateSingleField(el) {
@@ -704,7 +733,9 @@
 
             // Disable submit button safely
             const submitBtn = form.find('#btnSubmitAnggota');
-            submitBtn.html('<div class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></div> <span>Menyimpan...</span>');
+            submitBtn.addClass('opacity-75 cursor-not-allowed pointer-events-none').html(
+                '<svg class="animate-spin h-3.5 w-3.5 text-white shrink-0 inline-block" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg><span>Menyimpan...</span>'
+            );
             setTimeout(function() {
                 submitBtn.prop('disabled', true);
             }, 50);
