@@ -115,9 +115,9 @@ class UserController extends Controller
             'username' => 'required|unique:users,username,' . $id,
             'email' => 'required|email|unique:users,email,' . $id,
             'role' => 'required',
-            'kode_unit' => $isOrangTua ? 'nullable' : 'required',
-            'kode_dept' => $isOrangTua ? 'nullable' : 'required',
-            'kode_jabatan' => $isOrangTua ? 'nullable' : 'required',
+            'kode_unit' => 'nullable',
+            'kode_dept' => 'nullable',
+            'kode_jabatan' => 'nullable',
             'status' => 'nullable|in:0,1'
         ]);
 
@@ -141,13 +141,13 @@ class UserController extends Controller
                 $data['kode_dept'] = $request->kode_dept;
                 $data['kode_jabatan'] = $request->kode_jabatan;
 
-                // Sync with karyawan table if exists
+                // Sync with karyawan table if exists (only update non-empty fields so nullable user fields don't break NOT NULL karyawan columns)
                 $karyawan = \App\Models\Karyawan::where('npp', $user->npp)->first();
                 if ($karyawan) {
                     $karyawan->update([
-                        'kode_unit' => $request->kode_unit,
-                        'kode_dept' => $request->kode_dept,
-                        'kode_jabatan' => $request->kode_jabatan
+                        'kode_unit' => $request->kode_unit ?: $karyawan->kode_unit,
+                        'kode_dept' => $request->kode_dept ?: $karyawan->kode_dept,
+                        'kode_jabatan' => $request->kode_jabatan ?: $karyawan->kode_jabatan,
                     ]);
                 }
             }

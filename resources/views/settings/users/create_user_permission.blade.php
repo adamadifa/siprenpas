@@ -2,7 +2,10 @@
 @section('titlepage', 'Set Permission User - ' . $user->name)
 
 @section('content')
-<div class="space-y-5">
+@php
+    $themeColor1 = $general_setting->theme_color_1 ?? '#0a5c41';
+@endphp
+<div class="space-y-4">
 
     <!-- ================= 1. PAGE HEADER WITH RIGHT BREADCRUMB ================= -->
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1">
@@ -58,7 +61,7 @@
 
     <!-- ================= 2. INFO BANNER ================= -->
     <div class="flex items-start gap-3 p-3.5 bg-emerald-50/70 border border-emerald-200/80 rounded-2xl text-emerald-950 text-xs shadow-2xs">
-        <div class="w-7 h-7 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+        <div class="w-7 h-7 rounded-xl text-white flex items-center justify-center shrink-0 shadow-xs" style="background-color: {{ $themeColor1 }};">
             <i class="ti ti-info-circle text-base"></i>
         </div>
         <div class="flex-1 leading-relaxed">
@@ -183,7 +186,7 @@
                     <i class="ti ti-square-x text-sm"></i>
                     <span>Kosongkan Tambahan</span>
                 </button>
-                <button type="button" onclick="document.getElementById('formUserPermission').submit()" class="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl text-xs shadow-xs transition active:scale-95 cursor-pointer">
+                <button type="button" onclick="document.getElementById('formUserPermission').submit()" class="inline-flex items-center gap-1.5 h-[36px] px-4 text-white font-extrabold rounded-lg text-xs shadow-xs hover:opacity-90 transition active:scale-95 cursor-pointer" style="background-color: {{ $themeColor1 }};">
                     <i class="ti ti-device-floppy text-sm"></i>
                     <span>Simpan Perubahan</span>
                 </button>
@@ -199,8 +202,8 @@
             @if (count($mainMenuData['items']) > 0)
                 <div class="permission-main-section bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden transition-all">
                     
-                    <!-- Solid Emerald Header of Group -->
-                    <div class="bg-emerald-900 px-4 py-3 sm:px-5 sm:py-3.5 flex items-center justify-between flex-wrap gap-3">
+                    <!-- Solid Theme Header of Group -->
+                    <div class="px-4 py-3 sm:px-5 sm:py-3.5 flex items-center justify-between flex-wrap gap-3" style="background-color: {{ $themeColor1 }};">
                         <div class="flex items-center gap-2.5 text-white">
                             <div class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center backdrop-blur-xs">
                                 <i class="{{ $mainMenuData['icon'] }} text-lg"></i>
@@ -292,7 +295,7 @@
 
         <!-- Bottom Submit Bar -->
         <div class="pt-2 pb-8">
-            <button type="submit" class="w-full py-3.5 px-6 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm rounded-2xl shadow-sm transition active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer">
+            <button type="submit" class="w-full py-3 px-6 text-white font-black text-sm rounded-xl shadow-sm hover:opacity-90 transition active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer" style="background-color: {{ $themeColor1 }};">
                 <i class="ti ti-device-floppy text-lg"></i>
                 <span>Simpan Seluruh Hak Akses User {{ $user->name }}</span>
             </button>

@@ -1,204 +1,206 @@
 @php
     $isOrangTua = $user->hasRole('orang tua');
+    $themeColor1 = $general_setting->theme_color_1 ?? '#0a5c41';
 @endphp
 
-<form action="{{ route('users.update', Crypt::encrypt($user->id)) }}" id="formeditUser" method="POST" novalidate class="space-y-4">
+<form action="{{ route('users.update', Crypt::encrypt($user->id)) }}" id="formeditUser" method="POST" novalidate class="space-y-3">
     @csrf
     @method('PUT')
 
     <!-- Callout Info -->
-    <div class="flex items-start gap-3 p-3.5 bg-emerald-50/80 border border-emerald-200/80 rounded-xl text-emerald-900">
-        <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 text-base font-bold">
-            <i class="ti ti-pencil"></i>
-        </div>
-        <div class="text-xs">
-            <p class="font-bold text-emerald-950">Edit Informasi Akun Pengguna</p>
-            <p class="text-emerald-700/90 mt-0.5 leading-relaxed">
-                Kosongkan kolom kata sandi jika tidak ingin mengganti password pengguna ini.
-            </p>
-        </div>
+    <div class="rounded-lg border border-emerald-200/80 bg-emerald-50/70 px-3 py-2 text-[11px] text-emerald-900 flex items-center gap-2">
+        <i class="ti ti-pencil text-sm shrink-0 text-emerald-700"></i>
+        <span>Kosongkan kolom kata sandi jika tidak ingin mengganti password pengguna ini.</span>
     </div>
 
     <!-- Nama Lengkap -->
-    <div class="space-y-1.5" id="group_edit_name">
-        <label for="edit_name" class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-            <i class="ti ti-user text-slate-400"></i>
-            <span>Nama Lengkap <span class="text-rose-500">*</span></span>
+    <div class="field-group">
+        <label for="edit_name" class="block text-[11px] font-bold text-slate-700 mb-1">
+            Nama Lengkap <span class="text-rose-500">*</span>
         </label>
         <div class="relative">
-            <i class="ti ti-id text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-base"></i>
-            <input type="text" 
-                   name="name" 
-                   id="edit_name" 
+            <i class="ti ti-id text-slate-400 text-sm absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input type="text"
+                   name="name"
+                   id="edit_name"
                    value="{{ $user->name }}"
-                   placeholder="Contoh: Ahmad Fauzi, S.Pd" 
+                   placeholder="Contoh: Ahmad Fauzi, S.Pd"
                    autocomplete="off"
-                   class="w-full pl-9 pr-3.5 py-2.5 text-xs font-bold text-slate-800 bg-white border border-slate-300 rounded-xl shadow-2xs focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 outline-none transition-all placeholder:font-normal placeholder:text-slate-400">
+                   class="w-full h-[36px] pl-9 pr-3 text-xs font-bold text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600 transition-colors placeholder:font-normal placeholder:text-slate-400">
         </div>
     </div>
 
     <!-- Grid: Username & Email -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <!-- Username -->
-        <div class="space-y-1.5" id="group_edit_username">
-            <label for="edit_username" class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                <i class="ti ti-at text-slate-400"></i>
-                <span>Username <span class="text-rose-500">*</span></span>
+        <div class="field-group">
+            <label for="edit_username" class="block text-[11px] font-bold text-slate-700 mb-1">
+                Username <span class="text-rose-500">*</span>
             </label>
             <div class="relative">
-                <i class="ti ti-user-circle text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-base"></i>
-                <input type="text" 
-                       name="username" 
-                       id="edit_username" 
+                <i class="ti ti-user-circle text-slate-400 text-sm absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input type="text"
+                       name="username"
+                       id="edit_username"
                        value="{{ $user->username }}"
-                       placeholder="ahmadfauzi" 
+                       placeholder="ahmadfauzi"
                        autocomplete="off"
-                       class="w-full pl-9 pr-3.5 py-2.5 text-xs font-mono font-bold text-slate-800 bg-white border border-slate-300 rounded-xl shadow-2xs focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 outline-none transition-all placeholder:font-normal placeholder:text-slate-400">
+                       class="w-full h-[36px] pl-9 pr-3 text-xs font-mono font-bold text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600 transition-colors placeholder:font-normal placeholder:text-slate-400">
             </div>
         </div>
 
         <!-- Email -->
-        <div class="space-y-1.5" id="group_edit_email">
-            <label for="edit_email" class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                <i class="ti ti-mail text-slate-400"></i>
-                <span>Alamat Email <span class="text-rose-500">*</span></span>
+        <div class="field-group">
+            <label for="edit_email" class="block text-[11px] font-bold text-slate-700 mb-1">
+                Alamat Email <span class="text-rose-500">*</span>
             </label>
             <div class="relative">
-                <i class="ti ti-mail-opened text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-base"></i>
-                <input type="email" 
-                       name="email" 
-                       id="edit_email" 
+                <i class="ti ti-mail text-slate-400 text-sm absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input type="email"
+                       name="email"
+                       id="edit_email"
                        value="{{ $user->email }}"
-                       placeholder="ahmad@alamin.sch.id" 
+                       placeholder="ahmad@alamin.sch.id"
                        autocomplete="off"
-                       class="w-full pl-9 pr-3.5 py-2.5 text-xs font-mono text-slate-800 bg-white border border-slate-300 rounded-xl shadow-2xs focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 outline-none transition-all placeholder:font-normal placeholder:text-slate-400">
+                       class="w-full h-[36px] pl-9 pr-3 text-xs font-mono text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600 transition-colors placeholder:font-normal placeholder:text-slate-400">
             </div>
         </div>
     </div>
 
     <!-- Password & Status Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <!-- Password (Optional on Edit) -->
-        <div class="space-y-1.5" id="group_edit_password">
-            <label for="edit_password" class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                <i class="ti ti-key text-slate-400"></i>
-                <span>Ganti Password (Opsional)</span>
+        <div class="field-group">
+            <label for="edit_password" class="block text-[11px] font-bold text-slate-700 mb-1">
+                Ganti Password <span class="text-[10px] font-normal text-slate-400">(Opsional)</span>
             </label>
             <div class="relative">
-                <i class="ti ti-lock text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-base"></i>
-                <input type="password" 
-                       name="password" 
-                       id="edit_password" 
-                       placeholder="Biarkan kosong jika tidak diubah" 
+                <i class="ti ti-lock text-slate-400 text-sm absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input type="password"
+                       name="password"
+                       id="edit_password"
+                       placeholder="Biarkan kosong jika tidak diubah"
                        autocomplete="new-password"
-                       class="w-full pl-9 pr-3.5 py-2.5 text-xs font-mono text-slate-800 bg-white border border-slate-300 rounded-xl shadow-2xs focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 outline-none transition-all placeholder:font-normal placeholder:text-slate-400">
+                       class="w-full h-[36px] pl-9 pr-3 text-xs font-mono text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600 transition-colors placeholder:font-normal placeholder:text-slate-400">
             </div>
         </div>
 
         <!-- Status -->
-        <div class="space-y-1.5" id="group_edit_status">
-            <label for="edit_status" class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                <i class="ti ti-toggle-right text-slate-400"></i>
-                <span>Status Akun <span class="text-rose-500">*</span></span>
+        <div class="field-group">
+            <label for="edit_status" class="block text-[11px] font-bold text-slate-700 mb-1">
+                Status Akun <span class="text-rose-500">*</span>
             </label>
             <div class="relative">
-                <select name="status" 
-                        id="edit_status" 
-                        class="w-full py-2.5 px-3.5 text-xs font-bold text-slate-800 bg-white border border-slate-300 rounded-xl shadow-2xs focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 outline-none transition-all cursor-pointer">
+                <i class="ti ti-toggle-right text-slate-400 text-sm absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <select name="status" id="edit_status"
+                    class="w-full h-[36px] pl-9 pr-8 text-xs font-bold text-slate-800 bg-white border border-slate-200 rounded-lg appearance-none focus:outline-none focus:border-emerald-600 transition-colors cursor-pointer">
                     <option value="1" {{ $user->status == 1 ? 'selected' : '' }}>Aktif</option>
                     <option value="0" {{ $user->status == 0 ? 'selected' : '' }}>Nonaktif</option>
                 </select>
+                <i class="ti ti-chevron-down text-slate-400 text-xs absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
             </div>
         </div>
     </div>
 
     <!-- Role & Department Details -->
     @if ($isOrangTua)
-        <div class="space-y-1.5">
-            <label class="text-xs font-bold text-slate-700">Role Pengguna</label>
-            <input type="text" class="w-full py-2.5 px-3.5 text-xs font-bold text-slate-500 bg-slate-100 border border-slate-200 rounded-xl" value="Orang Tua" readonly disabled>
+        <div class="field-group">
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Role Pengguna</label>
+            <input type="text" class="w-full h-[36px] px-3 text-xs font-bold text-slate-500 bg-slate-100 border border-slate-200 rounded-lg cursor-not-allowed" value="Orang Tua" readonly disabled>
             <input type="hidden" name="role" value="orang tua">
         </div>
     @else
         <!-- Role -->
-        <div class="space-y-1.5">
-            <label for="edit_role" class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                <i class="ti ti-shield text-slate-400"></i>
-                <span>Role Pengguna <span class="text-rose-500">*</span></span>
+        <div class="field-group">
+            <label for="edit_role" class="block text-[11px] font-bold text-slate-700 mb-1">
+                Role Pengguna <span class="text-rose-500">*</span>
             </label>
-            <select name="role" id="edit_role" class="w-full py-2.5 px-3.5 text-xs font-bold text-slate-800 bg-white border border-slate-300 rounded-xl shadow-2xs focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 outline-none transition-all cursor-pointer">
-                <option value="">-- Pilih Role --</option>
-                @foreach ($roles as $r)
-                    <option value="{{ $r->name }}" {{ ($user->roles->first()->name ?? '') == $r->name ? 'selected' : '' }}>
-                        {{ ucwords($r->name) }}
-                    </option>
-                @endforeach
-            </select>
-        </div>
-
-        <!-- Unit, Departemen, Jabatan Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-            <!-- Unit -->
-            <div class="space-y-1.5">
-                <label for="edit_kode_unit" class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                    <i class="ti ti-building text-slate-400"></i>
-                    <span>Unit Utama</span>
-                </label>
-                <select name="kode_unit" id="edit_kode_unit" class="w-full py-2.5 px-3 text-xs font-semibold text-slate-800 bg-white border border-slate-300 rounded-xl shadow-2xs focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 outline-none transition-all cursor-pointer">
-                    <option value="">-- Pilih Unit --</option>
-                    @foreach ($unit as $u)
-                        <option value="{{ $u->kode_unit }}" {{ $user->kode_unit == $u->kode_unit ? 'selected' : '' }}>
-                            {{ strtoupper($u->nama_unit) }}
+            <div class="relative">
+                <i class="ti ti-shield text-slate-400 text-sm absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <select name="role" id="edit_role"
+                    class="w-full h-[36px] pl-9 pr-8 text-xs font-bold text-slate-800 bg-white border border-slate-200 rounded-lg appearance-none focus:outline-none focus:border-emerald-600 transition-colors cursor-pointer">
+                    <option value="">-- Pilih Role --</option>
+                    @foreach ($roles as $r)
+                        <option value="{{ $r->name }}" {{ ($user->roles->first()->name ?? '') == $r->name ? 'selected' : '' }}>
+                            {{ ucwords($r->name) }}
                         </option>
                     @endforeach
                 </select>
+                <i class="ti ti-chevron-down text-slate-400 text-xs absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            </div>
+        </div>
+
+        <!-- Unit, Departemen, Jabatan Grid (Opsional) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <!-- Unit -->
+            <div class="field-group">
+                <label for="edit_kode_unit" class="block text-[11px] font-bold text-slate-700 mb-1">
+                    Unit Utama <span class="text-[10px] font-normal text-slate-400">(Opsional)</span>
+                </label>
+                <div class="relative">
+                    <select name="kode_unit" id="edit_kode_unit"
+                        class="w-full h-[36px] pl-3 pr-7 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg appearance-none focus:outline-none focus:border-emerald-600 transition-colors cursor-pointer">
+                        <option value="">-- Pilih Unit --</option>
+                        @foreach ($unit as $u)
+                            <option value="{{ $u->kode_unit }}" {{ $user->kode_unit == $u->kode_unit ? 'selected' : '' }}>
+                                {{ strtoupper($u->nama_unit) }}
+                            </option>
+                        @endforeach
+                    </select>
+                    <i class="ti ti-chevron-down text-slate-400 text-xs absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                </div>
             </div>
 
             <!-- Departemen -->
-            <div class="space-y-1.5">
-                <label for="edit_kode_dept" class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                    <i class="ti ti-briefcase text-slate-400"></i>
-                    <span>Departemen</span>
+            <div class="field-group">
+                <label for="edit_kode_dept" class="block text-[11px] font-bold text-slate-700 mb-1">
+                    Departemen <span class="text-[10px] font-normal text-slate-400">(Opsional)</span>
                 </label>
-                <select name="kode_dept" id="edit_kode_dept" class="w-full py-2.5 px-3 text-xs font-semibold text-slate-800 bg-white border border-slate-300 rounded-xl shadow-2xs focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 outline-none transition-all cursor-pointer">
-                    <option value="">-- Pilih Dept --</option>
-                    @foreach ($dept as $d)
-                        <option value="{{ $d->kode_dept }}" {{ $user->kode_dept == $d->kode_dept ? 'selected' : '' }}>
-                            {{ strtoupper($d->nama_dept) }}
-                        </option>
-                    @endforeach
-                </select>
+                <div class="relative">
+                    <select name="kode_dept" id="edit_kode_dept"
+                        class="w-full h-[36px] pl-3 pr-7 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg appearance-none focus:outline-none focus:border-emerald-600 transition-colors cursor-pointer">
+                        <option value="">-- Pilih Dept --</option>
+                        @foreach ($dept as $d)
+                            <option value="{{ $d->kode_dept }}" {{ $user->kode_dept == $d->kode_dept ? 'selected' : '' }}>
+                                {{ strtoupper($d->nama_dept) }}
+                            </option>
+                        @endforeach
+                    </select>
+                    <i class="ti ti-chevron-down text-slate-400 text-xs absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                </div>
             </div>
 
             <!-- Jabatan -->
-            <div class="space-y-1.5">
-                <label for="edit_kode_jabatan" class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                    <i class="ti ti-id-badge-2 text-slate-400"></i>
-                    <span>Jabatan</span>
+            <div class="field-group">
+                <label for="edit_kode_jabatan" class="block text-[11px] font-bold text-slate-700 mb-1">
+                    Jabatan <span class="text-[10px] font-normal text-slate-400">(Opsional)</span>
                 </label>
-                <select name="kode_jabatan" id="edit_kode_jabatan" class="w-full py-2.5 px-3 text-xs font-semibold text-slate-800 bg-white border border-slate-300 rounded-xl shadow-2xs focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 outline-none transition-all cursor-pointer">
-                    <option value="">-- Pilih Jabatan --</option>
-                    @foreach ($jabatan as $j)
-                        <option value="{{ $j->kode_jabatan }}" {{ $user->kode_jabatan == $j->kode_jabatan ? 'selected' : '' }}>
-                            {{ strtoupper($j->nama_jabatan) }}
-                        </option>
-                    @endforeach
-                </select>
+                <div class="relative">
+                    <select name="kode_jabatan" id="edit_kode_jabatan"
+                        class="w-full h-[36px] pl-3 pr-7 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg appearance-none focus:outline-none focus:border-emerald-600 transition-colors cursor-pointer">
+                        <option value="">-- Pilih Jabatan --</option>
+                        @foreach ($jabatan as $j)
+                            <option value="{{ $j->kode_jabatan }}" {{ $user->kode_jabatan == $j->kode_jabatan ? 'selected' : '' }}>
+                                {{ strtoupper($j->nama_jabatan) }}
+                            </option>
+                        @endforeach
+                    </select>
+                    <i class="ti ti-chevron-down text-slate-400 text-xs absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                </div>
             </div>
         </div>
     @endif
 
     <!-- Modal Footer Actions -->
-    <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
-        <button type="button" 
-                data-bs-dismiss="modal" 
-                class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition cursor-pointer">
+    <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+        <button type="button" data-bs-dismiss="modal"
+            class="h-[34px] px-4 bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 font-bold rounded-lg text-xs transition cursor-pointer active:scale-95">
             Batal
         </button>
-        <button type="submit" 
-                id="btnSubmitEditUser" 
-                class="inline-flex items-center gap-2 px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs shadow-xs transition-all duration-200 cursor-pointer">
-            <i class="ti ti-device-floppy text-base"></i>
+        <button type="submit" id="btnSubmitEditUser"
+            class="h-[34px] px-4 text-white font-bold rounded-lg text-xs shadow-xs hover:opacity-90 transition inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+            style="background-color: {{ $themeColor1 }};">
+            <i class="ti ti-device-floppy text-sm"></i>
             <span>Simpan Perubahan</span>
         </button>
     </div>
@@ -206,32 +208,59 @@
 
 <script>
     $(function() {
-        $('#formeditUser').on('submit', function(e) {
-            let name = $('#edit_name').val().trim();
-            let username = $('#edit_username').val().trim();
-            let email = $('#edit_email').val().trim();
+        const $form = $('#formeditUser');
 
-            if (name === "" || username === "" || email === "") {
+        function clearErr(el) {
+            $(el).removeClass('border-rose-500 ring-1 ring-rose-500 focus:border-rose-500 focus:ring-rose-500/20');
+            $(el).closest('.relative').find('i, svg').first().removeClass('text-rose-500').addClass('text-slate-400');
+            $(el).closest('.field-group').find('.field-error-msg').remove();
+        }
+
+        function setErr(el, msg) {
+            $(el).addClass('border-rose-500 ring-1 ring-rose-500 focus:border-rose-500 focus:ring-rose-500/20');
+            $(el).closest('.relative').find('i, svg').first().removeClass('text-slate-400').addClass('text-rose-500');
+            const $g = $(el).closest('.field-group');
+            $g.find('.field-error-msg').remove();
+            $g.append(`
+                <p class="field-error-msg text-[11px] font-semibold text-rose-600 dark:text-rose-400 mt-1 pl-1 flex items-center gap-1 mb-0">
+                    <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    <span>${msg}</span>
+                </p>
+            `);
+        }
+
+        $form.on('input change', 'input, select', function() {
+            clearErr(this);
+        });
+
+        $form.on('submit', function(e) {
+            const $name = $form.find('#edit_name');
+            const $username = $form.find('#edit_username');
+            const $email = $form.find('#edit_email');
+            const $role = $form.find('#edit_role');
+
+            clearErr($name); clearErr($username); clearErr($email);
+            if ($role.length) clearErr($role);
+
+            let hasErr = false;
+            if (!$name.val().trim()) { setErr($name, 'Nama lengkap wajib diisi.'); hasErr = true; }
+            if (!$username.val().trim()) { setErr($username, 'Username wajib diisi.'); hasErr = true; }
+            if (!$email.val().trim()) { setErr($email, 'Alamat email wajib diisi.'); hasErr = true; }
+            if ($role.length && !$role.val().trim()) { setErr($role, 'Role pengguna wajib dipilih.'); hasErr = true; }
+
+            if (hasErr) {
                 e.preventDefault();
-                Swal.fire({
-                    title: 'Form Belum Lengkap',
-                    text: 'Nama, Username, dan Email tidak boleh kosong!',
-                    icon: 'warning',
-                    confirmButtonColor: '#059669',
-                    customClass: {
-                        popup: 'rounded-2xl shadow-xl border border-slate-100',
-                        confirmButton: 'px-5 py-2 font-bold rounded-xl text-xs'
-                    }
-                });
+                $form.find('.border-rose-500').first().focus();
                 return false;
             }
 
-            const $btn = $('#btnSubmitEditUser');
-            $btn.prop('disabled', true).addClass('opacity-75 cursor-not-allowed');
-            $btn.html(`
-                <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            const $btn = $form.find('#btnSubmitEditUser');
+            $btn.prop('disabled', true).addClass('opacity-75 cursor-not-allowed pointer-events-none').html(`
+                <svg class="animate-spin h-3.5 w-3.5 text-white shrink-0 inline-block" viewBox="0 0 24 24" fill="none">
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
                 </svg>
                 <span>Menyimpan...</span>
             `);

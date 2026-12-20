@@ -2,7 +2,10 @@
 @section('titlepage', 'Hak Akses Unit & Departemen')
 
 @section('content')
-<div class="space-y-6">
+@php
+    $themeColor1 = $general_setting->theme_color_1 ?? '#0a5c41';
+@endphp
+<div class="space-y-4">
 
     <!-- ================= 1. PAGE HEADER (NO CARD) WITH RIGHT BREADCRUMB ================= -->
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1">
@@ -80,8 +83,8 @@
 
         <!-- ================= 2. KARTU HAK AKSES DATA UNIT ================= -->
         <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-            <!-- Solid Emerald Header -->
-            <div class="bg-emerald-900 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
+            <!-- Solid Theme Header -->
+            <div class="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white" style="background-color: {{ $themeColor1 }};">
                 <div class="flex items-center gap-2.5">
                     <i class="ti ti-building text-xl"></i>
                     <div>
@@ -140,8 +143,8 @@
 
         <!-- ================= 3. KARTU HAK AKSES DATA DEPARTEMEN ================= -->
         <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-            <!-- Solid Emerald Header -->
-            <div class="bg-emerald-900 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
+            <!-- Solid Theme Header -->
+            <div class="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white" style="background-color: {{ $themeColor1 }};">
                 <div class="flex items-center gap-2.5">
                     <i class="ti ti-briefcase text-xl"></i>
                     <div>
@@ -204,8 +207,8 @@
                 <i class="ti ti-x text-base"></i>
                 <span>Batal</span>
             </a>
-            <button type="submit" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs shadow-xs transition-all inline-flex items-center gap-2 active:scale-95 cursor-pointer">
-                <i class="ti ti-device-floppy text-base"></i>
+            <button type="submit" class="h-[36px] px-5 text-white font-bold rounded-lg text-xs shadow-xs hover:opacity-90 transition-all inline-flex items-center gap-2 active:scale-95 cursor-pointer" style="background-color: {{ $themeColor1 }};">
+                <i class="ti ti-device-floppy text-sm"></i>
                 <span>Simpan Hak Akses Unit & Departemen</span>
             </button>
         </div>
