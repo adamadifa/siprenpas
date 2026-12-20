@@ -35,6 +35,10 @@ class PendaftaranGotTalentController extends Controller
             $query->where('nama_lengkap', 'like', '%' . $request->nama_lengkap_search . '%');
         }
 
+        if (!empty($request->no_hp_search)) {
+            $query->where('no_hp', 'like', '%' . $request->no_hp_search . '%');
+        }
+
         if (!empty($request->id_jenjang_search)) {
             $query->where('id_jenjang', $request->id_jenjang_search);
         }

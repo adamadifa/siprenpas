@@ -124,7 +124,7 @@
     <form action="{{ route('pendaftarangottalent.index') }}" method="GET" class="w-full">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 sm:gap-3 w-full">
             <!-- Search No Register -->
-            <div class="lg:col-span-3 relative">
+            <div class="lg:col-span-2 relative">
                 <i class="ti ti-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg pointer-events-none"></i>
                 <input type="text" 
                        name="nomor_register_search" 
@@ -134,12 +134,22 @@
             </div>
 
             <!-- Search Nama Lengkap -->
-            <div class="lg:col-span-3 relative">
+            <div class="lg:col-span-2 relative">
                 <i class="ti ti-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg pointer-events-none"></i>
                 <input type="text" 
                        name="nama_lengkap_search" 
                        value="{{ Request('nama_lengkap_search') }}" 
                        placeholder="Cari nama peserta..." 
+                       class="w-full pl-11 pr-4 py-2.5 sm:py-3 text-sm bg-white border border-slate-300 rounded-xl text-slate-800 font-medium placeholder-slate-400 shadow-xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+            </div>
+
+            <!-- Search No HP -->
+            <div class="lg:col-span-2 relative">
+                <i class="ti ti-phone absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg pointer-events-none"></i>
+                <input type="text" 
+                       name="no_hp_search" 
+                       value="{{ Request('no_hp_search') }}" 
+                       placeholder="Cari No. HP / WA..." 
                        class="w-full pl-11 pr-4 py-2.5 sm:py-3 text-sm bg-white border border-slate-300 rounded-xl text-slate-800 font-medium placeholder-slate-400 shadow-xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
             </div>
 
@@ -178,7 +188,7 @@
                 <button type="submit" class="w-full py-2.5 sm:py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-xs transition inline-flex items-center justify-center cursor-pointer active:scale-95" title="Cari Data">
                     <i class="ti ti-search text-base"></i>
                 </button>
-                @if(Request('nomor_register_search') || Request('nama_lengkap_search') || Request('id_jenjang_search') || Request('id_lomba_search'))
+                @if(Request('nomor_register_search') || Request('nama_lengkap_search') || Request('no_hp_search') || Request('id_jenjang_search') || Request('id_lomba_search'))
                     <a href="{{ route('pendaftarangottalent.index') }}" class="py-2.5 sm:py-3 px-3 bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 rounded-xl font-semibold text-sm transition inline-flex items-center justify-center shrink-0 shadow-xs" title="Reset Filter">
                         <i class="ti ti-refresh text-base"></i>
                     </a>
