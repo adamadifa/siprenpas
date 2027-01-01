@@ -53,13 +53,13 @@ class LaporanmsdmController extends Controller
         $is_export = isset($_POST['exportButton']) || $request->has('exportButton');
         $data['is_export'] = $is_export;
 
+        $exportFilename = null;
         if ($is_export) {
-            header("Content-type: application/vnd-ms-excel");
             if (!empty($request->npp)) {
                 $clean_npp = preg_replace('/[^a-zA-Z0-9_\-]/', '_', $request->npp);
-                header("Content-Disposition: attachment; filename=Presensi_Karyawan_{$clean_npp}_{$periode_dari}_{$periode_sampai}.xls");
+                $exportFilename = "Presensi_Karyawan_{$clean_npp}_{$periode_dari}_{$periode_sampai}.xls";
             } else {
-                header("Content-Disposition: attachment; filename=Rekap_Presensi_{$periode_dari}_{$periode_sampai}.xls");
+                $exportFilename = "Rekap_Presensi_{$periode_dari}_{$periode_sampai}.xls";
             }
         }
 
@@ -139,6 +139,13 @@ class LaporanmsdmController extends Controller
             $data['stats'] = $stats;
             $data['bulan'] = $bulan;
             $data['tahun'] = $tahun;
+
+            if ($is_export) {
+                return response()
+                    ->view('msdm.laporan.presensi_karyawan_cetak', $data)
+                    ->header('Content-Type', 'application/vnd.ms-excel; charset=utf-8')
+                    ->header('Content-Disposition', 'attachment; filename="' . $exportFilename . '"');
+            }
 
             return view('msdm.laporan.presensi_karyawan_cetak', $data);
         }
@@ -235,6 +242,13 @@ class LaporanmsdmController extends Controller
             return $data;
         });
         $data['laporan_presensi'] = $laporan_presensi;
+
+        if ($is_export) {
+            return response()
+                ->view('msdm.laporan.presensi_cetak', $data)
+                ->header('Content-Type', 'application/vnd.ms-excel; charset=utf-8')
+                ->header('Content-Disposition', 'attachment; filename="' . $exportFilename . '"');
+        }
 
         return view('msdm.laporan.presensi_cetak', $data);
     }

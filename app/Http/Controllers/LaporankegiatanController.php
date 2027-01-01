@@ -114,8 +114,10 @@ class LaporankegiatanController extends Controller
         }
 
         if ($request->export_excel) {
-            header("Content-type: application/vnd-ms-excel");
-            header("Content-Disposition: attachment; filename=Laporan_Realisasi_Kegiatan_" . date('YmdHis') . ".xls");
+            return response()
+                ->view('realisasi_kegiatan.cetak', $data)
+                ->header('Content-Type', 'application/vnd.ms-excel; charset=utf-8')
+                ->header('Content-Disposition', 'attachment; filename="Laporan_Realisasi_Kegiatan_' . date('YmdHis') . '.xls"');
         }
 
         return view('realisasi_kegiatan.cetak', $data);
@@ -195,8 +197,10 @@ class LaporankegiatanController extends Controller
         }
 
         if ($request->export_excel) {
-            header("Content-type: application/vnd-ms-excel");
-            header("Content-Disposition: attachment; filename=Laporan_Agenda_Kegiatan_" . date('YmdHis') . ".xls");
+            return response()
+                ->view('agenda_kegiatan.cetak', $data)
+                ->header('Content-Type', 'application/vnd.ms-excel; charset=utf-8')
+                ->header('Content-Disposition', 'attachment; filename="Laporan_Agenda_Kegiatan_' . date('YmdHis') . '.xls"');
         }
 
         return view('agenda_kegiatan.cetak', $data);

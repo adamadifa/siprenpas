@@ -103,8 +103,10 @@ class LaporankeuanganController extends Controller
         $data['tingkat'] = $request->tingkat;
 
         if ($request->has('exportButton') || isset($_POST['exportButton'])) {
-            header("Content-type: application/vnd-ms-excel");
-            header("Content-Disposition: attachment; filename=Rekap Tagihan Santri " . date('YmdHis') . ".xls");
+            return response()
+                ->view('keuangan.laporan.rekaptagihan_cetak', $data)
+                ->header('Content-Type', 'application/vnd.ms-excel; charset=utf-8')
+                ->header('Content-Disposition', 'attachment; filename="Rekap Tagihan Santri ' . date('YmdHis') . '.xls"');
         }
 
         return view('keuangan.laporan.rekaptagihan_cetak', $data);
@@ -141,8 +143,10 @@ class LaporankeuanganController extends Controller
         $data['tingkat'] = $request->tingkat;
 
         if ($request->has('exportButton') || isset($_POST['exportButton'])) {
-            header("Content-type: application/vnd-ms-excel");
-            header("Content-Disposition: attachment; filename=Laporan Pembayaran Pendidikan " . date('YmdHis') . ".xls");
+            return response()
+                ->view('keuangan.laporan.pembayaran_cetak', $data)
+                ->header('Content-Type', 'application/vnd.ms-excel; charset=utf-8')
+                ->header('Content-Disposition', 'attachment; filename="Laporan Pembayaran Pendidikan ' . date('YmdHis') . '.xls"');
         }
 
         return view('keuangan.laporan.pembayaran_cetak', $data);

@@ -1,139 +1,406 @@
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/paper-css/0.3.0/paper.css">
-<title>Laporan Pembayaran Simpanan</title>
-<style>
-    @page {
-        size: A4;
-        margin: 10mm 5mm 10mm 5mm;
+@php
+    $themeColor1 = $general_setting->theme_color_1 ?? '#0a5c41';
+    $total = $pembiayaan->sum('jumlah');
+@endphp
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Pembayaran Pembiayaan</title>
+    <style>
+        @page {
+            size: A4 landscape;
+            margin: 12mm 12mm 14mm 12mm;
+        }
 
-    }
+        * {
+            box-sizing: border-box;
+        }
 
-    .sheet {
-        overflow: visible;
-        height: auto !important;
-    }
+        body {
+            margin: 0;
+            padding: 16px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 10.5px;
+            color: #111827;
+            background: #e2e8f0;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
 
-    .judul {
-        font-family: Verdana, Geneva, Tahoma, sans-serif;
-        font-size: 20px;
-        text-align: center;
-        color: #005e2f
-    }
+        .no-print {
+            max-width: 297mm;
+            margin: 0 auto 12px auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 8px 14px;
+        }
 
-    .judul2 {
-        font-family: Verdana, Geneva, Tahoma, sans-serif;
-        font-size: 16px;
-        text-align: center;
+        .no-print-info {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #1e293b;
+        }
 
-    }
+        .no-print-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
 
-    .huruf {
-        font-family: Verdana, Geneva, Tahoma, sans-serif;
-    }
+        .btn-print {
+            background: {{ $themeColor1 }};
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            padding: 6px 14px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
 
-    .ukuranhuruf {
-        font-size: 12px;
-    }
+        .btn-close {
+            background: #f8fafc;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            padding: 6px 12px;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
 
-    .datatable3 {
-        border: 1px solid #05090e;
-        border-collapse: collapse;
-        /* font-size: 10px; */
-        /*float:left; */
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        width: 100%;
+        .sheet {
+            width: 297mm;
+            min-height: 210mm;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 12mm 14mm;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.1);
+        }
 
+        /* Kop Surat Formal */
+        .kop-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
 
-    }
+        .kop-logo {
+            width: 75px;
+            text-align: left;
+            vertical-align: middle;
+        }
 
-    .datatable3 td {
-        border: 1px solid #000000;
-        padding: 6px;
-        font-size: 12px;
+        .kop-logo img {
+            width: 64px;
+            height: auto;
+            object-fit: contain;
+        }
 
-    }
+        .kop-text {
+            text-align: center;
+            vertical-align: middle;
+            line-height: 1.35;
+        }
 
+        .kop-org {
+            font-size: 16px;
+            font-weight: 800;
+            color: {{ $themeColor1 }};
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+        }
 
-    .datatable3 th {
-        border: 1px solid #000000;
-        font-weight: bold;
-        padding: 4px;
-        text-align: center;
-        font-size: 12px;
-        background-color: green;
-        color: white;
-    }
+        .kop-unit {
+            font-size: 13px;
+            font-weight: 700;
+            color: #111827;
+            text-transform: uppercase;
+            margin-top: 1px;
+        }
 
-    hr.style2 {
-        border-top: 3px double #8c8b8b;
-    }
-</style>
+        .kop-addr {
+            font-size: 10px;
+            color: #374151;
+            font-style: italic;
+            margin-top: 2px;
+        }
 
-<body class="A4 landscape">
-    <section class="sheet padding-10mm" style="margin: auto">
-        <table style="width:100%">
+        .kop-divider {
+            border: none;
+            border-top: 2.5px solid #111827;
+            border-bottom: 1px solid #111827;
+            height: 4px;
+            margin: 8px 0 14px 0;
+        }
+
+        /* Judul & Meta Formal */
+        .title-block {
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .report-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #111827;
+            margin: 0;
+        }
+
+        .report-sub {
+            font-size: 11px;
+            color: #374151;
+            margin-top: 3px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .meta-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10px;
+            color: #374151;
+            margin-bottom: 6px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Tabel Formal */
+        .datatable {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .datatable thead th {
+            background-color: {{ $themeColor1 }};
+            color: #ffffff;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            font-size: 9.5px;
+            padding: 6px 7px;
+            border: 1px solid #1f2937;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .datatable tbody td {
+            padding: 4.5px 7px;
+            border: 1px solid #4b5563;
+            color: #111827;
+            vertical-align: middle;
+        }
+
+        .datatable tbody tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+
+        .datatable tfoot th {
+            background-color: #f3f4f6;
+            color: #111827;
+            font-weight: 700;
+            padding: 6px 7px;
+            border: 1px solid #1f2937;
+            font-size: 10px;
+        }
+
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .nowrap { white-space: nowrap; }
+
+        /* Ringkasan Formal Bawah Tabel */
+        .rekap-wrap {
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .rekap-table {
+            border-collapse: collapse;
+            font-size: 10px;
+            font-variant-numeric: tabular-nums;
+            min-width: 260px;
+        }
+
+        .rekap-table td {
+            padding: 3.5px 8px;
+            border: 1px solid #9ca3af;
+        }
+
+        .rekap-table tr:last-child td {
+            font-weight: 700;
+            background: #f3f4f6;
+        }
+
+        /* Tanda Tangan Formal */
+        .signature-grid {
+            margin-top: 22px;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 24px;
+            font-size: 10.5px;
+            color: #111827;
+        }
+
+        .signature-box {
+            width: 220px;
+            text-align: center;
+        }
+
+        .signature-space {
+            height: 52px;
+        }
+
+        .signature-line {
+            border-top: 1px solid #111827;
+            padding-top: 3px;
+            font-weight: 700;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: #ffffff;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .sheet {
+                width: 100%;
+                min-height: auto;
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="no-print">
+        <div class="no-print-info">
+            Preview Cetak &mdash; Laporan Pembayaran Pembiayaan Koperasi
+        </div>
+        <div class="no-print-actions">
+            <button type="button" class="btn-close" onclick="window.close()">Tutup</button>
+            <button type="button" class="btn-print" onclick="window.print()">Cetak / Save PDF</button>
+        </div>
+    </div>
+
+    <section class="sheet">
+        {{-- Kop Surat --}}
+        <table class="kop-table">
             <tr>
-                <td style="width:10%">
-                    <img src="{{ URL::to('/') }}/assets/img/logo/logo.png" alt="" width="100px" height="80px">
+                <td class="kop-logo">
+                    <img src="{{ URL::to('/') }}/assets/img/logo/logo.png" alt="Logo">
                 </td>
-                <td style="text-align: center">
-                    <h1>
-                        <div class="judul">KOPONTREN TSARWAH</div>
-                        <div class="judul2">PESANTREN PERSATUAN ISLAM AL AMIN SINDANGKASIH - CIAMIS</div>
-                        <div style="font-style:italic; font-size:14px; font-weight:w400;">
-                            Jln. Raya Ancol No. 27 Ancol I Sindangkasih Telp.-Fax. (0265) 325285 Ciamis 46268
-                        </div>
-                    </h1>
+                <td class="kop-text">
+                    <div class="kop-org">KOPONTREN TSARWAH</div>
+                    <div class="kop-unit">PESANTREN PERSATUAN ISLAM AL AMIN SINDANGKASIH - CIAMIS</div>
+                    <div class="kop-addr">Jln. Raya Ancol No. 27 Ancol I Sindangkasih Telp.-Fax. (0265) 325285 Ciamis 46268</div>
                 </td>
-                <td style="width:10%"></td>
+                <td class="kop-logo"></td>
             </tr>
         </table>
-        <hr class="style2">
-        <table style="width: 100%" border="0">
-            <tr>
-                <td style="text-align: center">
-                    <h1 class="judul2">DATA PEMBAYARAN PEMBIAYAAN <br>
-                        Periode {{ date('d-m-Y', strtotime($dari)) }} s/d {{ date('d-m-Y', strtotime($sampai)) }}
-                    </h1>
-                </td>
-            </tr>
-        </table>
+        <hr class="kop-divider">
 
-        <table class="datatable3">
-            <tr>
-                <th>NO</th>
-                <th>No. Bukti</th>
-                <th>Tgl Transaksi</th>
-                <th>No. Akad</th>
-                <th>Keperluan</th>
-                <th>Nama Anggota</th>
-                <th>Jumlah</th>
-                <th>Ket.</th>
-                <th>Petugas</th>
-            </tr>
-            @php
-                $total = 0;
-            @endphp
-            @foreach ($pembiayaan as $d)
-                @php
-                    $total += $d->jumlah;
-                @endphp
+        {{-- Judul Laporan --}}
+        <div class="title-block">
+            <h1 class="report-title">LAPORAN PEMBAYARAN PEMBIAYAAN</h1>
+            <div class="report-sub">
+                Periode: {{ date('d-m-Y', strtotime($dari)) }} s/d {{ date('d-m-Y', strtotime($sampai)) }}
+            </div>
+        </div>
+
+        <div class="meta-bar">
+            <span>Jumlah Data: <strong>{{ number_format($pembiayaan->count(), 0, ',', '.') }}</strong> transaksi</span>
+            <span>Dicetak: {{ date('d-m-Y H:i') }} WIB</span>
+        </div>
+
+        {{-- Data Table --}}
+        <table class="datatable">
+            <thead>
                 <tr>
-                    <td align="center">{{ $loop->iteration }}</td>
-                    <td align="center">{{ $d->no_transaksi }}</td>
-                    <td align="center">{{ date('d-m-Y', strtotime($d->tanggal)) }}</td>
-                    <td align="center">{{ $d->no_akad }}</td>
-                    <td align="left">{{ $d->keperluan }}</td>
-                    <td align="left">{{ $d->nama_lengkap }}</td>
-                    <td align="right">{{ number_format($d->jumlah, '0', '', '.') }}</td>
-                    <td align="left">Cicilan Ke {{ $d->cicilan_ke }}</td>
-                    <td align="center">{{ $d->name }}</td>
+                    <th style="width: 30px;">No</th>
+                    <th style="width: 90px;">No. Bukti</th>
+                    <th style="width: 78px;">Tgl Transaksi</th>
+                    <th style="width: 90px;">No. Akad</th>
+                    <th>Keperluan</th>
+                    <th>Nama Anggota</th>
+                    <th style="width: 100px;">Jumlah (Rp)</th>
+                    <th style="width: 95px;">Keterangan</th>
+                    <th style="width: 95px;">Petugas</th>
                 </tr>
-            @endforeach
-            <tr>
-                <th align="center" colspan="6">TOTAL</th>
-                <th align="right" style="text-align: right !important">{{ number_format($total, '0', '', '.') }}</th>
-                <th colspan="2"></th>
-            </tr>
+            </thead>
+            <tbody>
+                @forelse ($pembiayaan as $d)
+                    <tr>
+                        <td class="text-center">{{ $loop->iteration }}</td>
+                        <td class="text-center nowrap">{{ $d->no_transaksi }}</td>
+                        <td class="text-center nowrap">{{ date('d-m-Y', strtotime($d->tanggal)) }}</td>
+                        <td class="text-center nowrap">{{ $d->no_akad }}</td>
+                        <td>{{ $d->keperluan }}</td>
+                        <td>{{ $d->nama_lengkap }}</td>
+                        <td class="text-right">{{ number_format($d->jumlah, 0, ',', '.') }}</td>
+                        <td class="nowrap">Cicilan Ke {{ $d->cicilan_ke }}</td>
+                        <td class="text-center">{{ $d->name ?: '-' }}</td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="9" class="text-center" style="padding: 16px; color: #6b7280;">
+                            Tidak ada data pembayaran pembiayaan pada periode ini.
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th colspan="6" class="text-right">TOTAL</th>
+                    <th class="text-right">{{ number_format($total, 0, ',', '.') }}</th>
+                    <th colspan="2"></th>
+                </tr>
+            </tfoot>
         </table>
+
+        {{-- Ringkasan Total --}}
+        <div class="rekap-wrap">
+            <table class="rekap-table">
+                <tr>
+                    <td>Jumlah Transaksi Angsuran</td>
+                    <td class="text-right">{{ number_format($pembiayaan->count(), 0, ',', '.') }} transaksi</td>
+                </tr>
+                <tr>
+                    <td>Total Pembayaran Pembiayaan</td>
+                    <td class="text-right">Rp {{ number_format($total, 0, ',', '.') }}</td>
+                </tr>
+            </table>
+        </div>
+
+        {{-- Tanda Tangan --}}
+        <div class="signature-grid">
+            <div class="signature-box">
+                <div>Mengetahui,</div>
+                <div style="margin-top: 2px;">Kepala Kopontren</div>
+                <div class="signature-space"></div>
+                <div class="signature-line">( ........................................ )</div>
+            </div>
+            <div class="signature-box">
+                <div>Sindangkasih, {{ date('d-m-Y') }}</div>
+                <div style="margin-top: 2px;">Petugas Koperasi</div>
+                <div class="signature-space"></div>
+                <div class="signature-line">( ........................................ )</div>
+            </div>
+        </div>
     </section>
 </body>
+</html>

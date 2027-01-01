@@ -1,32 +1,37 @@
-<form action="{{ route('jenjang-pendidikan.store') }}" id="formcreateJenjangPendidikan" method="POST" class="space-y-4" novalidate>
+@php
+    $themeColor1 = $general_setting->theme_color_1 ?? '#0a5c41';
+@endphp
+
+<form action="{{ route('jenjang-pendidikan.store') }}" id="formcreateJenjangPendidikan" method="POST" class="space-y-3 v2-validate" novalidate>
     @csrf
 
-    <!-- Jenjang Pendidikan -->
-    <div class="space-y-1.5">
-        <label for="jenjang_pendidikan" class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-            <i class="ti ti-stairs text-sm text-slate-400"></i>
-            <span>Nama Jenjang Pendidikan <span class="text-rose-500 font-bold">*</span></span>
+    <div class="field-group">
+        <label for="jenjang_pendidikan" class="block text-[11px] font-bold text-slate-700 mb-1">
+            Nama Jenjang Pendidikan <span class="text-rose-500">*</span>
         </label>
         <div class="relative">
-            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-                <i class="ti ti-stairs text-base"></i>
-            </div>
-            <input type="text" 
-                   id="jenjang_pendidikan" 
-                   name="jenjang_pendidikan" 
-                   placeholder="Contoh: SD / MI, SMP / MTs, SMA / MA, Umum..." 
-                   class="w-full pl-9 pr-3.5 py-2.5 text-sm font-bold text-slate-800 bg-white border border-slate-300 rounded-xl placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+            <i class="ti ti-stairs text-sm text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input type="text"
+                   id="jenjang_pendidikan"
+                   name="jenjang_pendidikan"
+                   required
+                   data-label="Nama Jenjang Pendidikan"
+                   placeholder="Contoh: SD / MI, SMP / MTs, SMA / MA, Umum..."
+                   class="w-full h-[36px] pl-9 pr-3 text-xs font-semibold text-slate-800 bg-slate-50/70 border border-slate-200 rounded-lg placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition">
         </div>
-        <p class="text-[11px] text-slate-400 font-medium">Klasifikasi tingkatan pendidikan peserta untuk kategori lomba.</p>
+        <p class="text-[10px] text-slate-400 mt-1">Klasifikasi tingkatan pendidikan peserta untuk kategori lomba.</p>
     </div>
 
-    <!-- Actions Footer -->
-    <div class="pt-4 mt-6 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2.5">
-        <button type="button" class="w-full sm:w-auto px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition cursor-pointer active:scale-95" data-bs-dismiss="modal">
+    <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+        <button type="button"
+                class="h-[36px] px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-lg transition cursor-pointer"
+                data-bs-dismiss="modal">
             Batal
         </button>
-        <button type="submit" id="btnSubmitJenjang" class="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-2 cursor-pointer active:scale-95">
-            <i class="ti ti-device-floppy text-base"></i>
+        <button type="submit" id="btnSubmitJenjang"
+                class="h-[36px] px-5 text-white font-bold text-xs rounded-lg shadow-xs hover:opacity-90 transition inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                style="background-color: {{ $themeColor1 }};">
+            <i class="ti ti-device-floppy text-sm"></i>
             <span>Simpan Jenjang</span>
         </button>
     </div>
@@ -34,107 +39,59 @@
 
 <script>
     $(function() {
-        const form = $("#formcreateJenjangPendidikan");
-
-        // Validation Rules Map
-        const validationRules = {
-            'jenjang_pendidikan': { 
-                required: true, 
-                message: 'Nama Jenjang Pendidikan wajib diisi' 
+        function setErr(el, msg) {
+            const group = el.closest('.field-group');
+            if (!group) return;
+            el.classList.add('border-rose-400', 'focus:border-rose-500', 'focus:ring-rose-500/20');
+            el.classList.remove('border-slate-200', 'focus:border-emerald-500', 'focus:ring-emerald-500/20');
+            let err = group.querySelector('.field-error-msg');
+            if (!err) {
+                err = document.createElement('p');
+                err.className = 'field-error-msg text-[11px] font-medium text-rose-500 mt-1 flex items-center gap-1';
+                group.appendChild(err);
             }
-        };
-
-        function showError(element, message) {
-            const $el = $(element);
-            const $container = $el.closest('.space-y-1\\.5').length ? $el.closest('.space-y-1\\.5') : $el.parent();
-            
-            $el.addClass('border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/20')
-               .removeClass('border-slate-300 focus:ring-emerald-500/20 focus:border-emerald-600');
-            
-            $el.siblings('.pointer-events-none').find('i').addClass('text-rose-500').removeClass('text-slate-400');
-            $container.find('.error-msg').remove();
-            $container.append(`
-                <p class="error-msg text-[11px] font-semibold text-rose-500 mt-1 flex items-center gap-1 animate-in fade-in duration-200">
-                    <i class="ti ti-alert-circle text-xs shrink-0"></i>
-                    <span>${message}</span>
-                </p>
-            `);
+            err.innerHTML = '<i class="ti ti-alert-circle text-xs shrink-0"></i><span>' + msg + '</span>';
         }
 
-        function clearError(element) {
-            const $el = $(element);
-            const $container = $el.closest('.space-y-1\\.5').length ? $el.closest('.space-y-1\\.5') : $el.parent();
-            
-            $el.removeClass('border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/20')
-               .addClass('border-slate-300 focus:ring-emerald-500/20 focus:border-emerald-600');
-            
-            $el.siblings('.pointer-events-none').find('i').removeClass('text-rose-500').addClass('text-slate-400');
-            $container.find('.error-msg').remove();
+        function clearErr(el) {
+            const group = el.closest('.field-group');
+            if (!group) return;
+            el.classList.remove('border-rose-400', 'focus:border-rose-500', 'focus:ring-rose-500/20');
+            el.classList.add('border-slate-200', 'focus:border-emerald-500', 'focus:ring-emerald-500/20');
+            const err = group.querySelector('.field-error-msg');
+            if (err) err.remove();
         }
 
-        function validateSingleField(el) {
-            const $el = $(el);
-            const name = $el.attr('name') || $el.attr('id');
-            const val = ($el.val() || '').toString().trim();
-
-            const rule = validationRules[name];
-            if (!rule) {
-                clearError($el);
-                return true;
-            }
-
-            if (rule.required && !val) {
-                showError($el, rule.message);
-                return false;
-            }
-
-            clearError($el);
-            return true;
-        }
-
-        // Realtime validation trigger
-        form.on('input change blur', 'input', function(e) {
-            const $this = $(this);
-            const hasError = $this.hasClass('border-rose-500');
-            const val = ($this.val() || '').toString().trim();
-            
-            if (e.type === 'blur' || val !== '' || hasError) {
-                validateSingleField(this);
-            }
-        });
-
-        // Form Submit Validation
-        form.on('submit', function(e) {
-            let isValid = true;
-            let firstInvalidEl = null;
-
-            Object.keys(validationRules).forEach(function(fieldName) {
-                const $el = form.find(`[name="${fieldName}"]`);
-                if ($el.length > 0 && $el.is(':visible')) {
-                    const valid = validateSingleField($el);
-                    if (!valid) {
-                        isValid = false;
-                        if (!firstInvalidEl) {
-                            firstInvalidEl = $el;
-                        }
-                    }
-                }
+        const formEl = document.getElementById('formcreateJenjangPendidikan');
+        if (formEl) {
+            formEl.querySelectorAll('[required]').forEach(el => {
+                el.addEventListener('input', () => {
+                    if (el.value.trim()) clearErr(el);
+                });
             });
 
-            if (!isValid) {
-                e.preventDefault();
-                if (firstInvalidEl) {
-                    firstInvalidEl.focus();
-                }
-                return false;
-            }
+            formEl.addEventListener('submit', function(e) {
+                let firstInvalid = null;
+                formEl.querySelectorAll('[required]').forEach(el => {
+                    if (!el.value.trim()) {
+                        const label = el.dataset.label || 'Field';
+                        setErr(el, label + ' wajib diisi.');
+                        if (!firstInvalid) firstInvalid = el;
+                    } else {
+                        clearErr(el);
+                    }
+                });
 
-            // Disable button & show spinner
-            const submitBtn = form.find('#btnSubmitJenjang');
-            submitBtn.html('<div class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></div> <span>Menyimpan...</span>');
-            setTimeout(function() {
-                submitBtn.prop('disabled', true);
-            }, 50);
-        });
+                if (firstInvalid) {
+                    e.preventDefault();
+                    firstInvalid.focus();
+                    return;
+                }
+
+                const btn = $('#btnSubmitJenjang');
+                btn.html('<div class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></div> <span>Menyimpan...</span>');
+                setTimeout(() => btn.prop('disabled', true), 50);
+            });
+        }
     });
 </script>

@@ -1,132 +1,130 @@
-<form action="{{ route('tabungan.storerekening') }}" 
-      id="formTabungan" 
-      method="POST" 
-      class="space-y-4 sm:space-y-5" 
+@php
+    $themeColor1 = $general_setting->theme_color_1 ?? '#0a5c41';
+@endphp
+<form action="{{ route('tabungan.storerekening') }}"
+      id="formTabungan"
+      method="POST"
+      class="space-y-3 v2-validate"
       novalidate>
     @csrf
 
     <!-- Header Banner Notice -->
-    <div class="p-3.5 sm:p-4 bg-emerald-50/90 border border-emerald-200 text-emerald-900 rounded-xl flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-base font-bold shadow-2xs shrink-0">
+    <div class="p-3 bg-slate-50 border border-slate-200/80 rounded-lg flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-lg text-white flex items-center justify-center text-sm font-bold shadow-2xs shrink-0"
+                 style="background-color: {{ $themeColor1 }};">
                 <i class="ti ti-wallet"></i>
             </div>
-            <div>
-                <div class="text-xs sm:text-sm font-bold">Pembukaan Rekening Baru</div>
-                <div class="text-[11px] text-emerald-700/80 font-medium">Pilih anggota dan jenis tabungan yang akan dibuka</div>
+            <div class="min-w-0">
+                <div class="text-xs font-bold text-slate-800">Pembukaan Rekening Baru</div>
+                <div class="text-[11px] text-slate-500">Pilih anggota dan jenis tabungan yang akan dibuka</div>
             </div>
         </div>
-        <span class="px-2.5 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider bg-emerald-600 text-white shadow-2xs">
+        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider text-white shrink-0"
+              style="background-color: {{ $themeColor1 }};">
             Auto No. Rek
         </span>
     </div>
 
-    <!-- Form Section -->
-    <div class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-4 sm:p-5 space-y-4">
-        
-        <!-- Cari Anggota Field -->
-        <div class="space-y-1.5">
-            <label for="no_anggota" class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                <i class="ti ti-user text-sm text-slate-400"></i>
-                <span>Anggota Koperasi <span class="text-rose-500 font-bold">*</span></span>
-            </label>
-            <div class="flex items-center gap-2">
-                <div class="relative flex-1">
-                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
-                        <i class="ti ti-id text-base"></i>
-                    </div>
-                    <input type="text" 
-                           id="no_anggota" 
-                           name="no_anggota" 
-                           readonly 
-                           class="w-full pl-10 pr-3.5 py-2.5 text-xs sm:text-sm font-mono font-bold text-slate-800 bg-white border border-slate-300 rounded-lg placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition cursor-pointer" 
-                           placeholder="Pilih Anggota..." 
-                           required>
+    <!-- Cari Anggota Field -->
+    <div class="field-group">
+        <label for="no_anggota_create" class="block text-[11px] font-bold text-slate-700 mb-1">
+            Anggota Koperasi <span class="text-rose-500">*</span>
+        </label>
+        <div class="flex items-center gap-2">
+            <div class="relative flex-1">
+                <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10 transition-colors">
+                    <i class="ti ti-id text-sm"></i>
                 </div>
-                <button type="button" 
-                        id="no_anggota_search" 
-                        class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-lg shadow-xs transition flex items-center justify-center gap-1.5 shrink-0 cursor-pointer active:scale-95">
-                    <i class="ti ti-search text-sm"></i>
-                    <span>Cari Anggota</span>
-                </button>
+                <input type="text"
+                       id="no_anggota_create"
+                       name="no_anggota"
+                       readonly
+                       class="w-full h-[36px] pl-9 pr-3 text-xs font-bold tabular-nums text-slate-800 bg-white border border-slate-200 rounded-lg placeholder:text-slate-400 placeholder:font-normal focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition cursor-pointer"
+                       placeholder="Pilih Anggota...">
             </div>
-            
-            <!-- Member preview card (shown when member selected) -->
-            <div id="memberPreviewCard" class="hidden mt-2 p-3 bg-white border border-slate-200 rounded-lg shadow-2xs flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs shrink-0">
-                        <i class="ti ti-user-check"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <div class="text-xs font-bold text-slate-900 truncate" id="nama_lengkap_text">-</div>
-                        <div class="text-[11px] text-slate-500 flex items-center gap-2 font-mono">
-                            <span>No: <strong id="no_anggota_text" class="text-slate-700">-</strong></span>
-                        </div>
-                    </div>
-                </div>
-                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
-                    Terpilih
-                </span>
-            </div>
+            <button type="button"
+                    id="no_anggota_search"
+                    style="background-color: {{ $themeColor1 }};"
+                    class="h-[36px] px-3.5 text-white font-bold text-xs rounded-lg shadow-xs hover:opacity-90 transition inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer active:scale-95">
+                <i class="ti ti-search text-sm"></i>
+                <span>Cari Anggota</span>
+            </button>
         </div>
 
-        <!-- Jenis Tabungan Select -->
-        <div class="space-y-1.5">
-            <label for="kode_tabungan" class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                <i class="ti ti-building-bank text-sm text-slate-400"></i>
-                <span>Jenis Tabungan <span class="text-rose-500 font-bold">*</span></span>
-            </label>
-            <div class="relative">
-                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 z-10">
-                    <i class="ti ti-wallet text-base"></i>
+        <!-- Member preview card (shown when member selected) -->
+        <div id="memberPreviewCard" class="hidden mt-2 p-2.5 bg-slate-50 border border-slate-200/80 rounded-lg flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-7 h-7 rounded-md text-white flex items-center justify-center font-bold text-xs shrink-0"
+                     style="background-color: {{ $themeColor1 }};">
+                    <i class="ti ti-user-check"></i>
                 </div>
-                <select name="kode_tabungan" 
-                        id="kode_tabungan" 
-                        class="select2Kodetabungan w-full pl-10 pr-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition"
-                        required>
-                    <option value="">-- Pilih Jenis Tabungan --</option>
-                    @foreach ($jenis_tabungan as $d)
-                        <option value="{{ $d->kode_tabungan }}">{{ $d->kode_tabungan }} - {{ textUpperCase($d->jenis_tabungan) }}</option>
-                    @endforeach
-                </select>
-            </div>
-        </div>
-
-        <!-- RFID Input (Opsional) -->
-        <div class="space-y-1.5">
-            <label for="rfid" class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                <i class="ti ti-nfc text-sm text-slate-400"></i>
-                <span>Kode RFID / Smart Card <span class="text-slate-400 font-normal">(Opsional)</span></span>
-            </label>
-            <div class="relative">
-                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
-                    <i class="ti ti-credit-card text-base"></i>
+                <div class="min-w-0">
+                    <div class="text-xs font-bold text-slate-900 truncate" id="nama_lengkap_text">-</div>
+                    <div class="text-[11px] text-slate-500 tabular-nums">
+                        No: <strong id="no_anggota_text" class="text-slate-700">-</strong>
+                    </div>
                 </div>
-                <input type="text" 
-                       name="rfid" 
-                       id="rfid" 
-                       maxlength="20"
-                       class="w-full pl-10 pr-3.5 py-2.5 text-xs sm:text-sm font-mono font-bold text-slate-800 bg-white border border-slate-300 rounded-lg placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition uppercase" 
-                       placeholder="Scan kartu RFID atau ketik kode...">
             </div>
-            <p class="text-[11px] text-slate-400 font-medium">
-                Maksimal 20 karakter. Kosongkan jika rekening tidak menggunakan kartu pintar.
-            </p>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+                Terpilih
+            </span>
         </div>
+    </div>
 
+    <!-- Jenis Tabungan Select -->
+    <div class="field-group">
+        <label for="kode_tabungan_create" class="block text-[11px] font-bold text-slate-700 mb-1">
+            Jenis Tabungan <span class="text-rose-500">*</span>
+        </label>
+        <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-20 transition-colors">
+                <i class="ti ti-wallet text-sm"></i>
+            </div>
+            <select name="kode_tabungan"
+                    id="kode_tabungan_create"
+                    class="select2KodetabunganCreate w-full h-[36px] pl-9 pr-8 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-hidden transition">
+                <option value="">-- Pilih Jenis Tabungan --</option>
+                @foreach ($jenis_tabungan as $d)
+                    <option value="{{ $d->kode_tabungan }}">{{ $d->kode_tabungan }} - {{ textUpperCase($d->jenis_tabungan) }}</option>
+                @endforeach
+            </select>
+        </div>
+    </div>
+
+    <!-- RFID Input (Opsional) -->
+    <div class="field-group">
+        <label for="rfid_create" class="block text-[11px] font-bold text-slate-700 mb-1">
+            Kode RFID / Smart Card <span class="text-slate-400 font-normal">(Opsional)</span>
+        </label>
+        <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10 transition-colors">
+                <i class="ti ti-credit-card text-sm"></i>
+            </div>
+            <input type="text"
+                   name="rfid"
+                   id="rfid_create"
+                   maxlength="20"
+                   class="w-full h-[36px] pl-9 pr-3 text-xs font-bold uppercase tracking-wider tabular-nums text-slate-800 bg-white border border-slate-200 rounded-lg placeholder:text-slate-400 placeholder:font-normal placeholder:normal-case focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition"
+                   placeholder="Scan kartu RFID atau ketik kode...">
+        </div>
+        <p class="text-[10.5px] text-slate-400 mt-1 mb-0">
+            Maksimal 20 karakter. Kosongkan jika rekening tidak menggunakan kartu pintar.
+        </p>
     </div>
 
     <!-- Actions Footer -->
-    <div class="pt-4 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2.5">
-        <button type="button" 
-                class="w-full sm:w-auto px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-lg transition cursor-pointer active:scale-95" 
+    <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+        <button type="button"
+                class="h-[34px] px-4 rounded-lg border border-slate-200 bg-white text-xs font-bold text-slate-600 hover:bg-slate-50 transition cursor-pointer active:scale-95"
                 data-bs-dismiss="modal">
             Batal
         </button>
-        <button type="submit" 
-                id="btnSimpanRekening" 
-                class="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-lg shadow-xs transition flex items-center justify-center gap-2 cursor-pointer active:scale-95">
-            <i class="ti ti-device-floppy text-base"></i>
+        <button type="submit"
+                id="btnSimpanRekening"
+                style="background-color: {{ $themeColor1 }};"
+                class="h-[34px] px-4 rounded-lg text-white font-bold text-xs shadow-xs hover:opacity-90 transition inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
+            <i class="ti ti-device-floppy text-sm"></i>
             <span>Buka Rekening</span>
         </button>
     </div>
@@ -134,148 +132,103 @@
 
 <script>
     $(document).ready(function() {
-        const form = $('#formTabungan');
-        const select2Kodetabungan = $('.select2Kodetabungan');
-        
-        if (select2Kodetabungan.length) {
-            select2Kodetabungan.each(function() {
-                var $this = $(this);
-                $this.select2({
-                    placeholder: '-- Pilih Jenis Tabungan --',
-                    dropdownParent: $this.closest('.modal').length ? $this.closest('.modal') : $(document.body),
-                    allowClear: true,
-                    width: '100%'
-                });
+        const $form = $('#formTabungan');
+        const $noAnggota = $form.find('#no_anggota_create');
+        const $kodeTabungan = $form.find('#kode_tabungan_create');
+        const $rfid = $form.find('#rfid_create');
+
+        if ($kodeTabungan.length) {
+            $kodeTabungan.select2({
+                placeholder: '-- Pilih Jenis Tabungan --',
+                dropdownParent: $kodeTabungan.closest('.modal').length ? $kodeTabungan.closest('.modal') : $(document.body),
+                allowClear: true,
+                width: '100%'
             });
         }
 
-        // Validation Rules Map
-        const validationRules = {
-            'no_anggota': {
-                required: true,
-                message: 'Silakan pilih anggota koperasi terlebih dahulu'
-            },
-            'kode_tabungan': {
-                required: true,
-                message: 'Jenis tabungan wajib dipilih'
-            },
-            'rfid': {
-                required: false,
-                maxLength: 20,
-                message: 'Kode RFID maksimal 20 karakter'
+        function clearErr(el) {
+            const $el = $(el);
+            $el.removeClass('border-rose-500 ring-1 ring-rose-500 focus:border-rose-500 focus:ring-rose-500/20');
+            if ($el.hasClass('select2-hidden-accessible')) {
+                $el.next('.select2-container').find('.select2-selection').removeClass('!border-rose-500 !ring-1 !ring-rose-500');
             }
-        };
+            $el.closest('.relative').find('div').first().removeClass('text-rose-500').addClass('text-slate-400');
+            $el.closest('.field-group').find('.field-error-msg').remove();
+        }
 
-        function showError(element, message) {
-            const $el = $(element);
-            const $container = $el.closest('.space-y-1\\.5').length ? $el.closest('.space-y-1\\.5') : ($el.closest('.space-y-1').length ? $el.closest('.space-y-1') : $el.parent());
-            
-            $el.addClass('border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/20')
-               .removeClass('border-slate-300 focus:ring-emerald-500/20 focus:border-emerald-600');
-            
-            $el.siblings('.pointer-events-none').find('i').addClass('text-rose-500').removeClass('text-slate-400');
-            
-            $container.find('.error-msg').remove();
-            
-            $container.append(`
-                <p class="error-msg text-[11px] font-semibold text-rose-500 mt-1 flex items-center gap-1 animate-in fade-in duration-200">
-                    <i class="ti ti-alert-circle text-xs shrink-0"></i>
-                    <span>${message}</span>
+        function setErr(el, msg) {
+            const $el = $(el);
+            $el.addClass('border-rose-500 ring-1 ring-rose-500 focus:border-rose-500 focus:ring-rose-500/20');
+            if ($el.hasClass('select2-hidden-accessible')) {
+                $el.next('.select2-container').find('.select2-selection').addClass('!border-rose-500 !ring-1 !ring-rose-500');
+            }
+            $el.closest('.relative').find('div').first().removeClass('text-slate-400').addClass('text-rose-500');
+            const $g = $el.closest('.field-group');
+            $g.find('.field-error-msg').remove();
+            $g.append(`
+                <p class="field-error-msg text-[11px] font-semibold text-rose-600 mt-1 pl-1 flex items-center gap-1 mb-0">
+                    <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    <span>${msg}</span>
                 </p>
             `);
         }
 
-        function clearError(element) {
-            const $el = $(element);
-            const $container = $el.closest('.space-y-1\\.5').length ? $el.closest('.space-y-1\\.5') : ($el.closest('.space-y-1').length ? $el.closest('.space-y-1') : $el.parent());
-            
-            $el.removeClass('border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/20')
-               .addClass('border-slate-300 focus:ring-emerald-500/20 focus:border-emerald-600');
-            
-            $el.siblings('.pointer-events-none').find('i').removeClass('text-rose-500').addClass('text-slate-400');
-            
-            $container.find('.error-msg').remove();
-        }
-
-        function validateSingleField(el) {
-            const $el = $(el);
-            const name = $el.attr('name') || $el.attr('id');
-            const val = ($el.val() || '').toString().trim();
-
-            const rule = validationRules[name];
-            if (!rule) {
-                clearError($el);
-                return true;
-            }
-
-            if (rule.required && !val) {
-                showError($el, rule.message);
-                return false;
-            }
-
-            if (rule.maxLength && val.length > rule.maxLength) {
-                showError($el, rule.message);
-                return false;
-            }
-
-            clearError($el);
-            return true;
-        }
-
-        // Realtime validation triggers
-        form.on('input change blur', 'input, select', function(e) {
-            const $this = $(this);
-            const hasError = $this.hasClass('border-rose-500');
-            const val = ($this.val() || '').toString().trim();
-            
-            if (e.type === 'blur' || e.type === 'change' || val !== '' || hasError) {
-                validateSingleField(this);
-            }
-        });
-
-        // Auto-format RFID input (uppercase)
-        $('#rfid').on('input', function() {
+        $rfid.on('input', function() {
             this.value = this.value.toUpperCase();
+            clearErr(this);
         });
 
-        // Click no_anggota input triggers modal search
-        $('#no_anggota').on('click', function() {
+        $kodeTabungan.on('change select2:select', function() {
+            clearErr(this);
+        });
+
+        $noAnggota.on('click', function() {
             $('#no_anggota_search').trigger('click');
         });
 
-        // Form Submit
-        form.on('submit', function(e) {
-            let isValid = true;
-            let firstInvalidEl = null;
+        $form.on('submit', function(e) {
+            const noAnggotaVal = ($noAnggota.val() || '').trim();
+            const kodeTabunganVal = ($kodeTabungan.val() || '').trim();
+            const rfidVal = ($rfid.val() || '').trim();
+            let $firstErr = null;
 
-            Object.keys(validationRules).forEach(function(fieldName) {
-                const $el = form.find(`[name="${fieldName}"]`);
-                if ($el.length > 0 && $el.is(':visible')) {
-                    const valid = validateSingleField($el);
-                    if (!valid) {
-                        isValid = false;
-                        if (!firstInvalidEl) {
-                            firstInvalidEl = $el;
-                        }
-                    }
-                }
-            });
+            clearErr($noAnggota);
+            clearErr($kodeTabungan);
+            clearErr($rfid);
 
-            if (!isValid) {
+            if (!noAnggotaVal) {
+                setErr($noAnggota, 'Silakan pilih anggota koperasi terlebih dahulu.');
+                $firstErr = $firstErr || $noAnggota;
+            }
+
+            if (!kodeTabunganVal) {
+                setErr($kodeTabungan, 'Jenis tabungan wajib dipilih.');
+                $firstErr = $firstErr || $kodeTabungan;
+            }
+
+            if (rfidVal && rfidVal.length > 20) {
+                setErr($rfid, 'Kode RFID maksimal 20 karakter.');
+                $firstErr = $firstErr || $rfid;
+            }
+
+            if ($firstErr) {
                 e.preventDefault();
-                if (firstInvalidEl) {
-                    if (firstInvalidEl.attr('name') === 'no_anggota') {
-                        $('#no_anggota_search').trigger('click');
-                    } else {
-                        firstInvalidEl.focus();
-                    }
+                if ($firstErr.is($noAnggota)) {
+                    $('#no_anggota_search').trigger('click');
+                } else {
+                    $firstErr.focus();
                 }
                 return false;
             }
 
-            const submitBtn = form.find('#btnSimpanRekening');
-            submitBtn.prop("disabled", true).html(`
-                <div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+            const $btn = $form.find('#btnSimpanRekening');
+            $btn.prop('disabled', true).addClass('opacity-75 cursor-not-allowed pointer-events-none').html(`
+                <svg class="animate-spin h-3.5 w-3.5 text-white shrink-0 inline-block" viewBox="0 0 24 24" fill="none">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                </svg>
                 <span>Menyimpan...</span>
             `);
         });

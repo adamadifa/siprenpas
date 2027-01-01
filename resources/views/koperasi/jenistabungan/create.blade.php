@@ -1,187 +1,136 @@
-<form action="{{ route('jenistabungan.store') }}" id="formcreateTabungan" method="POST" class="space-y-4" novalidate>
+@php
+    $themeColor1 = $general_setting->theme_color_1 ?? '#0a5c41';
+@endphp
+<form action="{{ route('jenistabungan.store') }}" id="formcreateTabungan" method="POST" class="space-y-3 v2-validate" novalidate>
     @csrf
 
     <!-- Kode Tabungan -->
-    <div class="space-y-1.5">
-        <label for="kode_tabungan" class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-            <i class="ti ti-barcode text-sm text-slate-400"></i>
-            <span>Kode Tabungan (3 Karakter) <span class="text-rose-500 font-bold">*</span></span>
+    <div class="field-group">
+        <label for="kode_tabungan_create" class="block text-[11px] font-bold text-slate-700 mb-1">
+            Kode Tabungan (Maks 3 Karakter) <span class="text-rose-500">*</span>
         </label>
         <div class="relative">
-            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-                <i class="ti ti-barcode text-base"></i>
+            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10 transition-colors">
+                <i class="ti ti-barcode text-sm"></i>
             </div>
-            <input type="text" 
-                   id="kode_tabungan" 
-                   name="kode_tabungan" 
+            <input type="text"
+                   name="kode_tabungan"
+                   id="kode_tabungan_create"
                    maxlength="3"
-                   placeholder="Contoh: T01" 
-                   class="w-full pl-9 pr-3.5 py-2.5 text-sm font-black uppercase font-mono tracking-wider text-slate-800 bg-white border border-slate-300 rounded-xl placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                   placeholder="Contoh: 001 atau TB1"
+                   class="w-full h-[36px] pl-9 pr-3 text-xs font-bold uppercase tracking-wider tabular-nums rounded-lg border border-slate-200 bg-white text-slate-800 placeholder:text-slate-400 placeholder:font-normal placeholder:normal-case focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition">
         </div>
-        <p class="text-[11px] text-slate-400 font-medium">Format kode harus tepat 3 karakter (contoh: T01, T02, TPK).</p>
+        <div class="flex justify-between items-center text-[10.5px] text-slate-400 mt-1">
+            <span>Maksimal 3 karakter (Huruf/Angka), otomatis huruf besar.</span>
+        </div>
     </div>
 
     <!-- Nama Jenis Tabungan -->
-    <div class="space-y-1.5">
-        <label for="jenis_tabungan" class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-            <i class="ti ti-coin text-sm text-slate-400"></i>
-            <span>Nama Jenis Tabungan <span class="text-rose-500 font-bold">*</span></span>
+    <div class="field-group">
+        <label for="jenis_tabungan_create" class="block text-[11px] font-bold text-slate-700 mb-1">
+            Nama Jenis Tabungan <span class="text-rose-500">*</span>
         </label>
         <div class="relative">
-            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-                <i class="ti ti-coin text-base"></i>
+            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10 transition-colors">
+                <i class="ti ti-coin text-sm"></i>
             </div>
-            <input type="text" 
-                   id="jenis_tabungan" 
-                   name="jenis_tabungan" 
-                   placeholder="Contoh: Tabungan Qurban / Tabungan Hari Raya / Tabungan Santri..." 
-                   class="w-full pl-9 pr-3.5 py-2.5 text-sm font-bold text-slate-800 bg-white border border-slate-300 rounded-xl placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+            <input type="text"
+                   name="jenis_tabungan"
+                   id="jenis_tabungan_create"
+                   placeholder="Contoh: Tabungan Qurban, Tabungan Umroh"
+                   class="w-full h-[36px] pl-9 pr-3 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 placeholder:text-slate-400 placeholder:font-normal focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition">
         </div>
     </div>
 
-    <!-- Actions Footer -->
-    <div class="pt-4 mt-6 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2.5">
-        <button type="button" class="w-full sm:w-auto px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition cursor-pointer active:scale-95" data-bs-dismiss="modal">
+    <!-- Action Footer -->
+    <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+        <button type="button"
+                data-bs-dismiss="modal"
+                class="btnCancelModal h-[34px] px-4 rounded-lg border border-slate-200 bg-white text-xs font-bold text-slate-600 hover:bg-slate-50 transition cursor-pointer active:scale-95">
             Batal
         </button>
-        <button type="submit" id="btnSubmitTabungan" class="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-2 cursor-pointer active:scale-95">
-            <i class="ti ti-device-floppy text-base"></i>
-            <span>Simpan Jenis Tabungan</span>
+        <button type="submit"
+                id="btnSubmitTabungan"
+                style="background-color: {{ $themeColor1 }};"
+                class="h-[34px] px-4 rounded-lg text-white text-xs font-bold transition shadow-xs hover:opacity-90 inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
+            <i class="ti ti-device-floppy text-sm"></i>
+            <span>Simpan Data</span>
         </button>
     </div>
 </form>
 
 <script>
     $(function() {
-        const form = $("#formcreateTabungan");
+        const $form = $("#formcreateTabungan");
+        const $kodeInput = $form.find("#kode_tabungan_create");
+        const $namaInput = $form.find("#jenis_tabungan_create");
 
-        // Force uppercase on kode_tabungan
-        form.find('#kode_tabungan').on('input', function() {
-            $(this).val($(this).val().toUpperCase());
-        });
+        function clearErr(el) {
+            $(el).removeClass('border-rose-500 ring-1 ring-rose-500 focus:border-rose-500 focus:ring-rose-500/20');
+            $(el).closest('.relative').find('div').first().removeClass('text-rose-500').addClass('text-slate-400');
+            $(el).closest('.field-group').find('.field-error-msg').remove();
+        }
 
-        // Validation Rules Map
-        const validationRules = {
-            'kode_tabungan': { 
-                required: true, 
-                message: 'Kode Tabungan wajib diisi', 
-                minLength: 3, 
-                maxLength: 3, 
-                lengthMessage: 'Kode Tabungan harus tepat 3 karakter (contoh: T01)' 
-            },
-            'jenis_tabungan': { 
-                required: true, 
-                message: 'Nama Jenis Tabungan wajib diisi' 
-            }
-        };
-
-        function showError(element, message) {
-            const $el = $(element);
-            const $container = $el.closest('.space-y-1\\.5').length ? $el.closest('.space-y-1\\.5') : ($el.closest('.space-y-1').length ? $el.closest('.space-y-1') : $el.parent());
-            
-            $el.addClass('border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/20')
-               .removeClass('border-slate-300 focus:ring-emerald-500/20 focus:border-emerald-600');
-            
-            // Left icon highlight
-            $el.siblings('.pointer-events-none').find('i').addClass('text-rose-500').removeClass('text-slate-400');
-            
-            // Remove existing error msg
-            $container.find('.error-msg').remove();
-            
-            // Append error message
-            $container.append(`
-                <p class="error-msg text-[11px] font-semibold text-rose-500 mt-1 flex items-center gap-1 animate-in fade-in duration-200">
-                    <i class="ti ti-alert-circle text-xs shrink-0"></i>
-                    <span>${message}</span>
+        function setErr(el, msg) {
+            $(el).addClass('border-rose-500 ring-1 ring-rose-500 focus:border-rose-500 focus:ring-rose-500/20');
+            $(el).closest('.relative').find('div').first().removeClass('text-slate-400').addClass('text-rose-500');
+            const $g = $(el).closest('.field-group');
+            $g.find('.field-error-msg').remove();
+            $g.append(`
+                <p class="field-error-msg text-[11px] font-semibold text-rose-600 mt-1 pl-1 flex items-center gap-1 mb-0">
+                    <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    <span>${msg}</span>
                 </p>
             `);
         }
 
-        function clearError(element) {
-            const $el = $(element);
-            const $container = $el.closest('.space-y-1\\.5').length ? $el.closest('.space-y-1\\.5') : ($el.closest('.space-y-1').length ? $el.closest('.space-y-1') : $el.parent());
-            
-            $el.removeClass('border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/20')
-               .addClass('border-slate-300 focus:ring-emerald-500/20 focus:border-emerald-600');
-            
-            $el.siblings('.pointer-events-none').find('i').removeClass('text-rose-500').addClass('text-slate-400');
-            
-            $container.find('.error-msg').remove();
-        }
-
-        function validateSingleField(el) {
-            const $el = $(el);
-            const name = $el.attr('name') || $el.attr('id');
-            const val = ($el.val() || '').toString().trim();
-
-            const rule = validationRules[name];
-            if (!rule) {
-                clearError($el);
-                return true;
-            }
-
-            if (rule.required && !val) {
-                showError($el, rule.message);
-                return false;
-            }
-
-            if (rule.minLength && val.length < rule.minLength) {
-                showError($el, rule.lengthMessage || `Minimal ${rule.minLength} karakter`);
-                return false;
-            }
-
-            if (rule.maxLength && val.length > rule.maxLength) {
-                showError($el, rule.lengthMessage || `Maksimal ${rule.maxLength} karakter`);
-                return false;
-            }
-
-            clearError($el);
-            return true;
-        }
-
-        // Realtime validation trigger
-        form.on('input change blur', 'input', function(e) {
-            const $this = $(this);
-            const hasError = $this.hasClass('border-rose-500');
-            const val = ($this.val() || '').toString().trim();
-            
-            if (e.type === 'blur' || val !== '' || hasError) {
-                validateSingleField(this);
-            }
+        $kodeInput.on('input', function() {
+            this.value = this.value.toUpperCase();
+            clearErr(this);
         });
 
-        // Form Submit Validation
-        form.on('submit', function(e) {
-            let isValid = true;
-            let firstInvalidEl = null;
+        $namaInput.on('input', function() {
+            clearErr(this);
+        });
 
-            Object.keys(validationRules).forEach(function(fieldName) {
-                const $el = form.find(`[name="${fieldName}"]`);
-                if ($el.length > 0 && $el.is(':visible')) {
-                    const valid = validateSingleField($el);
-                    if (!valid) {
-                        isValid = false;
-                        if (!firstInvalidEl) {
-                            firstInvalidEl = $el;
-                        }
-                    }
-                }
-            });
+        $form.on('submit', function(e) {
+            const kode = $kodeInput.val().trim();
+            const nama = $namaInput.val().trim();
+            let $firstErr = null;
 
-            if (!isValid) {
+            clearErr($kodeInput);
+            clearErr($namaInput);
+
+            if (!kode) {
+                setErr($kodeInput, 'Kode Tabungan wajib diisi.');
+                $firstErr = $firstErr || $kodeInput;
+            } else if (kode.length > 3) {
+                setErr($kodeInput, 'Kode Tabungan maksimal 3 karakter.');
+                $firstErr = $firstErr || $kodeInput;
+            }
+
+            if (!nama) {
+                setErr($namaInput, 'Nama Jenis Tabungan wajib diisi.');
+                $firstErr = $firstErr || $namaInput;
+            }
+
+            if ($firstErr) {
                 e.preventDefault();
-                if (firstInvalidEl) {
-                    firstInvalidEl.focus();
-                }
+                $firstErr.focus();
                 return false;
             }
 
-            // Disable button & show spinner
-            const submitBtn = form.find('#btnSubmitTabungan');
-            submitBtn.html('<div class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></div> <span>Menyimpan...</span>');
-            setTimeout(function() {
-                submitBtn.prop('disabled', true);
-            }, 50);
+            const $btn = $("#btnSubmitTabungan");
+            $btn.prop('disabled', true).addClass('opacity-75 cursor-not-allowed pointer-events-none');
+            $btn.html(`
+                <svg class="animate-spin h-3.5 w-3.5 text-white shrink-0 inline-block" viewBox="0 0 24 24" fill="none">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                </svg>
+                <span>Menyimpan...</span>
+            `);
         });
     });
 </script>

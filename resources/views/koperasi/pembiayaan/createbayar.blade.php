@@ -1,103 +1,103 @@
 @php
+    $themeColor1 = $general_setting->theme_color_1 ?? '#0a5c41';
     $tagihan = $pembiayaan->jumlah + ($pembiayaan->persentase / 100) * $pembiayaan->jumlah;
     $jmlbayar = $pembiayaan->jmlbayar;
     $sisa = $tagihan - $jmlbayar;
 @endphp
 
-<form action="{{ route('pembiayaan.storebayar', Crypt::encrypt($no_akad)) }}" 
-      id="formPembiayaanBayar" 
-      method="POST" 
-      class="space-y-4 sm:space-y-5" 
+<form action="{{ route('pembiayaan.storebayar', Crypt::encrypt($no_akad)) }}"
+      id="formPembiayaanBayar"
+      method="POST"
+      class="space-y-3 v2-validate"
       novalidate>
     @csrf
 
     <!-- Header Banner Notice -->
-    <div class="p-3.5 sm:p-4 bg-emerald-50/90 border border-emerald-200 text-emerald-900 rounded-xl flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-base font-bold shadow-2xs shrink-0">
+    <div class="p-3 bg-slate-50 border border-slate-200/80 rounded-lg flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-lg text-white flex items-center justify-center text-sm font-bold shadow-2xs shrink-0"
+                 style="background-color: {{ $themeColor1 }};">
                 <i class="ti ti-cash"></i>
             </div>
-            <div>
-                <div class="text-xs sm:text-sm font-bold">Input Pembayaran Angsuran</div>
-                <div class="text-[11px] text-emerald-700/80 font-medium">No. Akad: <strong class="font-mono text-emerald-900">{{ $no_akad }}</strong></div>
+            <div class="min-w-0">
+                <div class="text-xs font-bold text-slate-800">Input Pembayaran Angsuran</div>
+                <div class="text-[11px] text-slate-500 tabular-nums">No. Akad: <strong class="text-slate-700">{{ $no_akad }}</strong></div>
             </div>
         </div>
-        <div class="text-right">
-            <span class="text-[10px] text-slate-500 font-medium block">Sisa Tagihan:</span>
-            <span class="text-xs sm:text-sm font-bold font-mono text-rose-600">Rp {{ formatRupiah($sisa) }}</span>
+        <div class="text-right shrink-0">
+            <span class="text-[10px] text-slate-500 font-medium block">Sisa Tagihan</span>
+            <span class="text-xs font-extrabold text-rose-600 tabular-nums">Rp {{ formatRupiah($sisa) }}</span>
         </div>
     </div>
 
-    <!-- Form Section Block -->
-    <div class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-4 sm:p-5 space-y-4">
-        
-        <!-- Tanggal Transaksi -->
-        <div class="space-y-1.5">
-            <label for="tanggal_transaksi" class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                <i class="ti ti-calendar text-sm text-slate-400"></i>
-                <span>Tanggal Pembayaran <span class="text-rose-500 font-bold">*</span></span>
-            </label>
-            <div class="relative">
-                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
-                    <i class="ti ti-calendar-event text-base"></i>
-                </div>
-                <input type="text" 
-                       id="tanggal_transaksi" 
-                       name="tanggal" 
-                       value="{{ date('Y-m-d') }}"
-                       class="flatpickr-date w-full pl-10 pr-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
-                       placeholder="Pilih Tanggal Transaksi" 
-                       required>
+    <!-- Tanggal Transaksi -->
+    <div class="field-group">
+        <label for="tanggal_transaksi_bayar" class="block text-[11px] font-bold text-slate-700 mb-1">
+            Tanggal Pembayaran <span class="text-rose-500">*</span>
+        </label>
+        <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10 transition-colors">
+                <i class="ti ti-calendar-event text-sm"></i>
             </div>
+            <input type="text"
+                   id="tanggal_transaksi_bayar"
+                   name="tanggal"
+                   value="{{ date('Y-m-d') }}"
+                   readonly
+                   class="flatpickr-date w-full h-[36px] pl-9 pr-3 text-xs font-semibold tabular-nums text-slate-800 bg-white border border-slate-200 rounded-lg placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition cursor-pointer"
+                   placeholder="Pilih Tanggal Transaksi">
         </div>
+    </div>
 
-        <!-- Nominal Jumlah (Rp) -->
-        <div class="space-y-1.5">
-            <label for="jumlah" class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                <i class="ti ti-cash text-sm text-slate-400"></i>
-                <span>Jumlah Bayar (Rp) <span class="text-rose-500 font-bold">*</span></span>
-            </label>
-            <div class="relative">
-                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-emerald-700 font-bold text-xs sm:text-sm">
-                    Rp
-                </div>
-                <input type="text" 
-                       id="jumlah" 
-                       name="jumlah" 
-                       class="money w-full pl-10 pr-3.5 py-2.5 text-xs sm:text-sm font-bold font-mono text-slate-900 bg-white border border-slate-300 rounded-lg placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition text-right" 
-                       placeholder="0" 
-                       required>
+    <!-- Nominal Jumlah (Rp) -->
+    <div class="field-group">
+        <label for="jumlah_bayar" class="block text-[11px] font-bold text-slate-700 mb-1">
+            Jumlah Bayar (Rp) <span class="text-rose-500">*</span>
+        </label>
+        <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-500 font-bold text-xs z-10 transition-colors">
+                Rp
             </div>
-            <p class="text-[11px] text-slate-400 font-medium">Maksimal pembayaran yang dapat diinput adalah sisa tagihan (Rp {{ formatRupiah($sisa) }}).</p>
+            <input type="text"
+                   id="jumlah_bayar"
+                   name="jumlah"
+                   class="money w-full h-[36px] pl-9 pr-3 text-xs font-bold tabular-nums text-slate-900 bg-white border border-slate-200 rounded-lg placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition text-right"
+                   placeholder="0">
         </div>
-
-        <!-- Berita / Keterangan Transaksi -->
-        <div class="space-y-1.5">
-            <label for="berita" class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                <i class="ti ti-note text-sm text-slate-400"></i>
-                <span>Berita / Keterangan Pembayaran <span class="text-rose-500 font-bold">*</span></span>
-            </label>
-            <textarea id="berita" 
-                      name="berita" 
-                      rows="3" 
-                      class="w-full px-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" 
-                      placeholder="Contoh: Pembayaran Cicilan Pembiayaan Akad {{ $no_akad }}" 
-                      required>Pembayaran Angsuran Pembiayaan {{ $no_akad }}</textarea>
+        <div class="flex justify-between items-center text-[10.5px] text-slate-400 mt-1 tabular-nums">
+            <span>Maksimal pembayaran adalah sisa tagihan (Rp {{ formatRupiah($sisa) }}).</span>
         </div>
+    </div>
 
+    <!-- Berita / Keterangan Transaksi -->
+    <div class="field-group">
+        <label for="berita_bayar" class="block text-[11px] font-bold text-slate-700 mb-1">
+            Berita / Keterangan Pembayaran <span class="text-rose-500">*</span>
+        </label>
+        <div class="relative">
+            <div class="absolute top-2.5 left-0 pl-2.5 flex items-start pointer-events-none text-slate-400 z-10 transition-colors">
+                <i class="ti ti-note text-sm"></i>
+            </div>
+            <textarea id="berita_bayar"
+                      name="berita"
+                      rows="3"
+                      class="w-full pl-9 pr-3 py-2 text-xs font-medium text-slate-800 bg-white border border-slate-200 rounded-lg placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition"
+                      placeholder="Contoh: Pembayaran Cicilan Pembiayaan Akad {{ $no_akad }}">Pembayaran Angsuran Pembiayaan {{ $no_akad }}</textarea>
+        </div>
     </div>
 
     <!-- Actions Footer -->
-    <div class="pt-4 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2.5">
-        <button type="button" 
-                class="w-full sm:w-auto px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-lg transition cursor-pointer active:scale-95" 
+    <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+        <button type="button"
+                class="h-[34px] px-4 rounded-lg border border-slate-200 bg-white text-xs font-bold text-slate-600 hover:bg-slate-50 transition cursor-pointer active:scale-95"
                 data-bs-dismiss="modal">
             Batal
         </button>
-        <button type="submit" 
-                id="btnSimpanBayar" 
-                class="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-lg shadow-xs transition flex items-center justify-center gap-2 cursor-pointer active:scale-95">
-            <i class="ti ti-device-floppy text-base"></i>
+        <button type="submit"
+                id="btnSimpanBayar"
+                style="background-color: {{ $themeColor1 }};"
+                class="h-[34px] px-4 rounded-lg text-white font-bold text-xs shadow-xs hover:opacity-90 transition inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
+            <i class="ti ti-device-floppy text-sm"></i>
             <span>Simpan Pembayaran</span>
         </button>
     </div>
@@ -105,149 +105,92 @@
 
 <script>
     $(function() {
-        const form = $('#formPembiayaanBayar');
+        const $form = $('#formPembiayaanBayar');
+        const $tanggal = $form.find('#tanggal_transaksi_bayar');
+        const $jumlah = $form.find('#jumlah_bayar');
+        const $berita = $form.find('#berita_bayar');
         const sisaTagihan = {{ $sisa }};
 
         $(".flatpickr-date").flatpickr({
             dateFormat: "Y-m-d",
-            allowInput: true
+            allowInput: false
         });
 
-        $("#jumlah").maskMoney({
+        $jumlah.maskMoney({
             thousands: '.',
             decimal: ',',
             precision: 0
         });
 
-        // Validation Rules Map
-        const validationRules = {
-            'tanggal': {
-                required: true,
-                message: 'Tanggal pembayaran wajib diisi'
-            },
-            'jumlah': {
-                required: true,
-                message: 'Nominal jumlah bayar wajib diisi dan harus lebih dari Rp 0',
-                custom: function(val) {
-                    if (!val) return false;
-                    const num = parseInt(val.toString().replace(/\./g, '')) || 0;
-                    if (num <= 0) return false;
-                    if (num > sisaTagihan) return 'Jumlah melebihi sisa tagihan (Rp ' + sisaTagihan.toLocaleString('id-ID') + ')';
-                    return true;
-                }
-            },
-            'berita': {
-                required: true,
-                message: 'Berita atau keterangan pembayaran wajib diisi',
-                minLength: 3,
-                lengthMessage: 'Berita / keterangan minimal 3 karakter'
-            }
-        };
+        function clearErr(el) {
+            $(el).removeClass('border-rose-500 ring-1 ring-rose-500 focus:border-rose-500 focus:ring-rose-500/20');
+            $(el).closest('.relative').find('div').first().removeClass('text-rose-500').addClass('text-slate-400');
+            $(el).closest('.field-group').find('.field-error-msg').remove();
+        }
 
-        function showError(element, message) {
-            const $el = $(element);
-            const $container = $el.closest('.space-y-1\\.5').length ? $el.closest('.space-y-1\\.5') : ($el.closest('.space-y-1').length ? $el.closest('.space-y-1') : $el.parent());
-            
-            $el.addClass('border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/20')
-               .removeClass('border-slate-300 focus:ring-emerald-500/20 focus:border-emerald-600');
-            
-            $el.siblings('.pointer-events-none').find('i').addClass('text-rose-500').removeClass('text-slate-400');
-            
-            $container.find('.error-msg').remove();
-            
-            $container.append(`
-                <p class="error-msg text-[11px] font-semibold text-rose-500 mt-1 flex items-center gap-1 animate-in fade-in duration-200">
-                    <i class="ti ti-alert-circle text-xs shrink-0"></i>
-                    <span>${message}</span>
+        function setErr(el, msg) {
+            $(el).addClass('border-rose-500 ring-1 ring-rose-500 focus:border-rose-500 focus:ring-rose-500/20');
+            $(el).closest('.relative').find('div').first().removeClass('text-slate-400').addClass('text-rose-500');
+            const $g = $(el).closest('.field-group');
+            $g.find('.field-error-msg').remove();
+            $g.append(`
+                <p class="field-error-msg text-[11px] font-semibold text-rose-600 mt-1 pl-1 flex items-center gap-1 mb-0">
+                    <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    <span>${msg}</span>
                 </p>
             `);
         }
 
-        function clearError(element) {
-            const $el = $(element);
-            const $container = $el.closest('.space-y-1\\.5').length ? $el.closest('.space-y-1\\.5') : ($el.closest('.space-y-1').length ? $el.closest('.space-y-1') : $el.parent());
-            
-            $el.removeClass('border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/20')
-               .addClass('border-slate-300 focus:ring-emerald-500/20 focus:border-emerald-600');
-            
-            $el.siblings('.pointer-events-none').find('i').removeClass('text-rose-500').addClass('text-slate-400');
-            
-            $container.find('.error-msg').remove();
-        }
+        $tanggal.on('change input', function() { clearErr(this); });
+        $jumlah.on('input keyup change', function() { clearErr(this); });
+        $berita.on('input', function() { clearErr(this); });
 
-        function validateSingleField(el) {
-            const $el = $(el);
-            const name = $el.attr('name') || $el.attr('id');
-            const val = ($el.val() || '').toString().trim();
+        $form.on('submit', function(e) {
+            const tanggalVal = ($tanggal.val() || '').trim();
+            const jumlahRaw = ($jumlah.val() || '').trim();
+            const jumlahNum = parseInt(jumlahRaw.replace(/\./g, '')) || 0;
+            const beritaVal = ($berita.val() || '').trim();
+            let $firstErr = null;
 
-            const rule = validationRules[name];
-            if (!rule) {
-                clearError($el);
-                return true;
+            clearErr($tanggal);
+            clearErr($jumlah);
+            clearErr($berita);
+
+            if (!tanggalVal) {
+                setErr($tanggal, 'Tanggal pembayaran wajib diisi.');
+                $firstErr = $firstErr || $tanggal;
             }
 
-            if (rule.required && !val) {
-                showError($el, rule.message);
-                return false;
+            if (!jumlahRaw || jumlahNum <= 0) {
+                setErr($jumlah, 'Jumlah bayar wajib diisi dan lebih dari Rp 0.');
+                $firstErr = $firstErr || $jumlah;
+            } else if (jumlahNum > sisaTagihan) {
+                setErr($jumlah, 'Jumlah melebihi sisa tagihan (Rp ' + sisaTagihan.toLocaleString('id-ID') + ').');
+                $firstErr = $firstErr || $jumlah;
             }
 
-            if (rule.custom && typeof rule.custom === 'function') {
-                const customRes = rule.custom(val);
-                if (customRes !== true) {
-                    showError($el, typeof customRes === 'string' ? customRes : rule.message);
-                    return false;
-                }
+            if (!beritaVal) {
+                setErr($berita, 'Berita atau keterangan pembayaran wajib diisi.');
+                $firstErr = $firstErr || $berita;
+            } else if (beritaVal.length < 3) {
+                setErr($berita, 'Berita atau keterangan minimal 3 karakter.');
+                $firstErr = $firstErr || $berita;
             }
 
-            if (rule.minLength && val.length < rule.minLength) {
-                showError($el, rule.lengthMessage || `Minimal ${rule.minLength} karakter`);
-                return false;
-            }
-
-            clearError($el);
-            return true;
-        }
-
-        // Realtime validation triggers
-        form.on('input change blur', 'input, textarea', function(e) {
-            const $this = $(this);
-            const hasError = $this.hasClass('border-rose-500');
-            const val = ($this.val() || '').toString().trim();
-            
-            if (e.type === 'blur' || val !== '' || hasError) {
-                validateSingleField(this);
-            }
-        });
-
-        // Form Submit
-        form.on('submit', function(e) {
-            let isValid = true;
-            let firstInvalidEl = null;
-
-            Object.keys(validationRules).forEach(function(fieldName) {
-                const $el = form.find(`[name="${fieldName}"]`);
-                if ($el.length > 0 && $el.is(':visible')) {
-                    const valid = validateSingleField($el);
-                    if (!valid) {
-                        isValid = false;
-                        if (!firstInvalidEl) {
-                            firstInvalidEl = $el;
-                        }
-                    }
-                }
-            });
-
-            if (!isValid) {
+            if ($firstErr) {
                 e.preventDefault();
-                if (firstInvalidEl) {
-                    firstInvalidEl.focus();
-                }
+                $firstErr.focus();
                 return false;
             }
 
-            const submitBtn = form.find('#btnSimpanBayar');
-            submitBtn.prop("disabled", true).html(`
-                <div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+            const $btn = $form.find('#btnSimpanBayar');
+            $btn.prop('disabled', true).addClass('opacity-75 cursor-not-allowed pointer-events-none').html(`
+                <svg class="animate-spin h-3.5 w-3.5 text-white shrink-0 inline-block" viewBox="0 0 24 24" fill="none">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                </svg>
                 <span>Menyimpan...</span>
             `);
         });

@@ -1,210 +1,154 @@
-<form action="{{ route('jenispembiayaan.update', ['kode_pembiayaan' => Crypt::encrypt($jenispembiayaan->kode_pembiayaan)]) }}" id="formeditPembiayaan" method="POST" class="space-y-4" novalidate>
+@php
+    $themeColor1 = $general_setting->theme_color_1 ?? '#0a5c41';
+@endphp
+<form action="{{ route('jenispembiayaan.update', ['kode_pembiayaan' => Crypt::encrypt($jenispembiayaan->kode_pembiayaan)]) }}" id="formeditPembiayaan" method="POST" class="space-y-3 v2-validate" novalidate>
     @csrf
     @method('PUT')
 
     <!-- Kode Pembiayaan (Readonly) -->
-    <div class="space-y-1.5">
-        <label for="kode_pembiayaan" class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-            <i class="ti ti-barcode text-sm text-slate-400"></i>
-            <span>Kode Pembiayaan</span>
+    <div class="field-group">
+        <label for="kode_pembiayaan_edit" class="block text-[11px] font-bold text-slate-700 mb-1">
+            Kode Pembiayaan <span class="text-slate-400 font-normal">(permanen)</span>
         </label>
         <div class="relative">
-            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-                <i class="ti ti-lock text-base"></i>
+            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
+                <i class="ti ti-lock text-sm"></i>
             </div>
-            <input type="text" 
-                   id="kode_pembiayaan" 
-                   name="kode_pembiayaan" 
+            <input type="text"
+                   id="kode_pembiayaan_edit"
+                   name="kode_pembiayaan"
                    value="{{ $jenispembiayaan->kode_pembiayaan }}"
-                   readonly 
-                   class="w-full pl-9 pr-3.5 py-2.5 text-sm font-black uppercase font-mono tracking-wider text-slate-500 bg-slate-100/90 border border-slate-300 rounded-xl cursor-not-allowed shadow-2xs">
+                   readonly
+                   class="w-full h-[36px] pl-9 pr-3 text-xs font-bold tracking-wider tabular-nums rounded-lg border border-slate-200 bg-slate-100 text-slate-500 cursor-not-allowed focus:outline-hidden">
         </div>
-        <p class="text-[11px] text-slate-400 font-medium">Kode pembiayaan bersifat permanen sebagai referensi relasi data transaksi pembiayaan.</p>
     </div>
 
     <!-- Nama Jenis Pembiayaan -->
-    <div class="space-y-1.5">
-        <label for="jenis_pembiayaan" class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-            <i class="ti ti-cash text-sm text-slate-400"></i>
-            <span>Nama Jenis Pembiayaan <span class="text-rose-500 font-bold">*</span></span>
+    <div class="field-group">
+        <label for="jenis_pembiayaan_edit" class="block text-[11px] font-bold text-slate-700 mb-1">
+            Nama Jenis Pembiayaan <span class="text-rose-500">*</span>
         </label>
         <div class="relative">
-            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-                <i class="ti ti-cash text-base"></i>
+            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10 transition-colors">
+                <i class="ti ti-cash text-sm"></i>
             </div>
-            <input type="text" 
-                   id="jenis_pembiayaan" 
-                   name="jenis_pembiayaan" 
+            <input type="text"
+                   id="jenis_pembiayaan_edit"
+                   name="jenis_pembiayaan"
                    value="{{ $jenispembiayaan->jenis_pembiayaan }}"
-                   placeholder="Contoh: Pembiayaan Murabahah / Pembiayaan Mudharabah..." 
-                   class="w-full pl-9 pr-3.5 py-2.5 text-sm font-bold text-slate-800 bg-white border border-slate-300 rounded-xl placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                   placeholder="Contoh: Pembiayaan Murabahah / Mudharabah..."
+                   class="w-full h-[36px] pl-9 pr-3 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 placeholder:text-slate-400 placeholder:font-normal focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition">
         </div>
     </div>
 
     <!-- Persentase Margin / Jasa -->
-    <div class="space-y-1.5">
-        <label for="persentase" class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-            <i class="ti ti-percentage text-sm text-slate-400"></i>
-            <span>Persentase Margin / Jasa (%) <span class="text-rose-500 font-bold">*</span></span>
+    <div class="field-group">
+        <label for="persentase_edit" class="block text-[11px] font-bold text-slate-700 mb-1">
+            Persentase Margin / Jasa (%) <span class="text-rose-500">*</span>
         </label>
         <div class="relative">
-            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-                <i class="ti ti-percentage text-base"></i>
+            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10 transition-colors">
+                <i class="ti ti-percentage text-sm"></i>
             </div>
-            <input type="number" 
+            <input type="number"
                    step="0.01"
                    min="0"
-                   id="persentase" 
-                   name="persentase" 
+                   id="persentase_edit"
+                   name="persentase"
                    value="{{ $jenispembiayaan->persentase }}"
-                   placeholder="Contoh: 10 atau 12.5" 
-                   class="w-full pl-9 pr-8 py-2.5 text-sm font-bold text-slate-800 bg-white border border-slate-300 rounded-xl placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
-            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 font-bold text-xs">
+                   placeholder="Contoh: 10 atau 12.5"
+                   class="w-full h-[36px] pl-9 pr-8 text-xs font-bold tabular-nums rounded-lg border border-slate-200 bg-white text-slate-800 placeholder:text-slate-400 placeholder:font-normal focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition">
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 font-bold text-xs">
                 %
             </div>
         </div>
-        <p class="text-[11px] text-slate-400 font-medium">Besaran margin bagi hasil / jasa pembiayaan dalam persen.</p>
+        <div class="flex justify-between items-center text-[10.5px] text-slate-400 mt-1">
+            <span>Besaran margin bagi hasil / jasa pembiayaan dalam persen.</span>
+        </div>
     </div>
 
     <!-- Actions Footer -->
-    <div class="pt-4 mt-6 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2.5">
-        <button type="button" class="w-full sm:w-auto px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition cursor-pointer active:scale-95" data-bs-dismiss="modal">
+    <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+        <button type="button"
+                data-bs-dismiss="modal"
+                class="btnCancelModal h-[34px] px-4 rounded-lg border border-slate-200 bg-white text-xs font-bold text-slate-600 hover:bg-slate-50 transition cursor-pointer active:scale-95">
             Batal
         </button>
-        <button type="submit" id="btnUpdatePembiayaan" class="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-2 cursor-pointer active:scale-95">
-            <i class="ti ti-device-floppy text-base"></i>
-            <span>Simpan Perubahan</span>
+        <button type="submit"
+                id="btnUpdatePembiayaan"
+                style="background-color: {{ $themeColor1 }};"
+                class="h-[34px] px-4 rounded-lg text-white text-xs font-bold transition shadow-xs hover:opacity-90 inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
+            <i class="ti ti-device-floppy text-sm"></i>
+            <span>Update Data</span>
         </button>
     </div>
 </form>
 
 <script>
     $(function() {
-        const form = $("#formeditPembiayaan");
+        const $form = $("#formeditPembiayaan");
+        const $namaInput = $form.find("#jenis_pembiayaan_edit");
+        const $persenInput = $form.find("#persentase_edit");
 
-        // Validation Rules Map
-        const validationRules = {
-            'jenis_pembiayaan': { 
-                required: true, 
-                message: 'Nama Jenis Pembiayaan wajib diisi' 
-            },
-            'persentase': { 
-                required: true, 
-                message: 'Persentase Margin / Jasa wajib diisi',
-                custom: function(val) {
-                    if (isNaN(val) || parseFloat(val) < 0) {
-                        return 'Persentase harus berupa angka valid >= 0';
-                    }
-                    return true;
-                }
-            }
-        };
+        function clearErr(el) {
+            $(el).removeClass('border-rose-500 ring-1 ring-rose-500 focus:border-rose-500 focus:ring-rose-500/20');
+            $(el).closest('.relative').find('div').first().removeClass('text-rose-500').addClass('text-slate-400');
+            $(el).closest('.field-group').find('.field-error-msg').remove();
+        }
 
-        function showError(element, message) {
-            const $el = $(element);
-            const $container = $el.closest('.space-y-1\\.5').length ? $el.closest('.space-y-1\\.5') : ($el.closest('.space-y-1').length ? $el.closest('.space-y-1') : $el.parent());
-            
-            $el.addClass('border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/20')
-               .removeClass('border-slate-300 focus:ring-emerald-500/20 focus:border-emerald-600');
-            
-            // Left icon highlight
-            $el.siblings('.pointer-events-none').find('i').addClass('text-rose-500').removeClass('text-slate-400');
-            
-            // Remove existing error msg
-            $container.find('.error-msg').remove();
-            
-            // Append error message
-            $container.append(`
-                <p class="error-msg text-[11px] font-semibold text-rose-500 mt-1 flex items-center gap-1 animate-in fade-in duration-200">
-                    <i class="ti ti-alert-circle text-xs shrink-0"></i>
-                    <span>${message}</span>
+        function setErr(el, msg) {
+            $(el).addClass('border-rose-500 ring-1 ring-rose-500 focus:border-rose-500 focus:ring-rose-500/20');
+            $(el).closest('.relative').find('div').first().removeClass('text-slate-400').addClass('text-rose-500');
+            const $g = $(el).closest('.field-group');
+            $g.find('.field-error-msg').remove();
+            $g.append(`
+                <p class="field-error-msg text-[11px] font-semibold text-rose-600 mt-1 pl-1 flex items-center gap-1 mb-0">
+                    <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    <span>${msg}</span>
                 </p>
             `);
         }
 
-        function clearError(element) {
-            const $el = $(element);
-            const $container = $el.closest('.space-y-1\\.5').length ? $el.closest('.space-y-1\\.5') : ($el.closest('.space-y-1').length ? $el.closest('.space-y-1') : $el.parent());
-            
-            $el.removeClass('border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/20')
-               .addClass('border-slate-300 focus:ring-emerald-500/20 focus:border-emerald-600');
-            
-            $el.siblings('.pointer-events-none').find('i').removeClass('text-rose-500').addClass('text-slate-400');
-            
-            $container.find('.error-msg').remove();
-        }
+        $namaInput.on('input', function() { clearErr(this); });
+        $persenInput.on('input change', function() { clearErr(this); });
 
-        function validateSingleField(el) {
-            const $el = $(el);
-            const name = $el.attr('name') || $el.attr('id');
-            const val = ($el.val() || '').toString().trim();
+        $form.on('submit', function(e) {
+            const nama = ($namaInput.val() || '').trim();
+            const persen = ($persenInput.val() || '').trim();
+            let $firstErr = null;
 
-            const rule = validationRules[name];
-            if (!rule) {
-                clearError($el);
-                return true;
+            clearErr($namaInput);
+            clearErr($persenInput);
+
+            if (!nama) {
+                setErr($namaInput, 'Nama Jenis Pembiayaan wajib diisi.');
+                $firstErr = $firstErr || $namaInput;
             }
 
-            if (rule.required && !val) {
-                showError($el, rule.message);
-                return false;
+            if (!persen) {
+                setErr($persenInput, 'Persentase Margin / Jasa wajib diisi.');
+                $firstErr = $firstErr || $persenInput;
+            } else if (isNaN(persen) || parseFloat(persen) < 0) {
+                setErr($persenInput, 'Persentase harus berupa angka valid >= 0.');
+                $firstErr = $firstErr || $persenInput;
             }
 
-            if (rule.custom) {
-                const customResult = rule.custom(val);
-                if (customResult !== true) {
-                    showError($el, customResult);
-                    return false;
-                }
-            }
-
-            clearError($el);
-            return true;
-        }
-
-        // Realtime validation trigger
-        form.on('input change blur', 'input', function(e) {
-            const $this = $(this);
-            const hasError = $this.hasClass('border-rose-500');
-            const val = ($this.val() || '').toString().trim();
-            
-            if (e.type === 'blur' || val !== '' || hasError) {
-                validateSingleField(this);
-            }
-        });
-
-        // Form Submit Validation
-        form.on('submit', function(e) {
-            let isValid = true;
-            let firstInvalidEl = null;
-
-            Object.keys(validationRules).forEach(function(fieldName) {
-                const $el = form.find(`[name="${fieldName}"]`);
-                if ($el.length > 0 && $el.is(':visible')) {
-                    const valid = validateSingleField($el);
-                    if (!valid) {
-                        isValid = false;
-                        if (!firstInvalidEl) {
-                            firstInvalidEl = $el;
-                        }
-                    }
-                }
-            });
-
-            if (!isValid) {
+            if ($firstErr) {
                 e.preventDefault();
-                if (firstInvalidEl) {
-                    firstInvalidEl.focus();
-                }
+                $firstErr.focus();
                 return false;
             }
 
-            // Disable button & show spinner
-            const submitBtn = form.find('#btnUpdatePembiayaan');
-            submitBtn.html('<div class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></div> <span>Menyimpan...</span>');
-            setTimeout(function() {
-                submitBtn.prop('disabled', true);
-            }, 50);
+            const $btn = $("#btnUpdatePembiayaan");
+            $btn.prop('disabled', true).addClass('opacity-75 cursor-not-allowed pointer-events-none').html(`
+                <svg class="animate-spin h-3.5 w-3.5 text-white shrink-0 inline-block" viewBox="0 0 24 24" fill="none">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                </svg>
+                <span>Memperbarui...</span>
+            `);
         });
     });
 </script>

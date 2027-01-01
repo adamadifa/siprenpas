@@ -2,49 +2,45 @@
 @section('titlepage', 'Data Pembiayaan Koperasi')
 
 @section('content')
-<div class="space-y-6">
+@php
+    $themeColor1 = $general_setting->theme_color_1 ?? '#0a5c41';
+@endphp
+<div class="space-y-4">
 
-    <!-- ================= 1. TOP HEADER & NAVIGATION ================= -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <!-- Title & Subtitle -->
-        <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl shrink-0 font-bold border border-emerald-200 shadow-2xs">
-                <i class="ti ti-cash-banknote"></i>
-            </div>
-            <div>
-                <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                    Data Pembiayaan Koperasi
-                </h1>
-                <p class="text-xs text-slate-500 mt-0.5 font-medium">
-                    Manajemen akad pembiayaan, monitoring angsuran, serta histori cicilan anggota
-                </p>
-            </div>
+    <!-- ================= 1. PAGE HEADER (NO CARD) WITH RIGHT BREADCRUMB ================= -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-0.5">
+        <div>
+            <h1 class="text-lg sm:text-xl font-extrabold text-slate-800 tracking-tight flex items-center gap-2">
+                <i class="ti ti-cash-banknote text-xl" style="color: {{ $themeColor1 }};"></i>
+                <span>Data Pembiayaan Koperasi</span>
+            </h1>
+            <p class="text-[11px] text-slate-500 mt-0.5">
+                Manajemen akad pembiayaan, monitoring angsuran, serta histori cicilan anggota
+            </p>
         </div>
 
-        <!-- Right: Breadcrumb & Actions -->
-        <div class="flex flex-col md:items-end gap-2.5">
-            <!-- Breadcrumb Navigation -->
-            <nav class="flex items-center text-xs text-slate-400 font-medium">
+        <div class="flex flex-col md:items-end gap-2">
+            <nav class="flex items-center text-[11px] text-slate-400 font-medium">
                 <a href="{{ route('dashboard.index') }}" class="hover:text-slate-700 transition flex items-center gap-1">
-                    <i class="ti ti-home text-sm"></i>
+                    <i class="ti ti-home text-xs"></i>
                     <span>Dashboard</span>
                 </a>
-                <span class="mx-2 text-slate-300">/</span>
+                <span class="mx-1.5 text-slate-300">/</span>
                 <span class="text-slate-500 flex items-center gap-1">
-                    <i class="ti ti-building-bank text-sm"></i>
+                    <i class="ti ti-building-bank text-xs"></i>
                     <span>Koperasi</span>
                 </span>
-                <span class="mx-2 text-slate-300">/</span>
-                <span class="font-bold text-slate-800">Pembiayaan</span>
+                <span class="mx-1.5 text-slate-300">/</span>
+                <span class="font-bold text-slate-700">Pembiayaan</span>
             </nav>
 
-            <!-- Action Button -->
             <div>
                 @can('pembiayaan.create')
-                    <button type="button" 
+                    <button type="button"
                             id="btncreatePembiayaan"
-                            class="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs shadow-xs hover:shadow-sm transition active:scale-95 cursor-pointer">
-                        <i class="ti ti-plus text-base"></i>
+                            style="background-color: {{ $themeColor1 }};"
+                            class="inline-flex items-center gap-1.5 h-[34px] px-3.5 text-white font-semibold rounded-lg text-xs shadow-xs hover:opacity-90 transition active:scale-95 cursor-pointer">
+                        <i class="ti ti-plus text-sm"></i>
                         <span>Input Pembiayaan Baru</span>
                     </button>
                 @endcan
@@ -54,71 +50,70 @@
 
     <!-- ================= 2. FILTER & SEARCH TOOLBAR ================= -->
     <form action="{{ route('pembiayaan.index') }}" method="GET" class="w-full">
-        <div class="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 w-full">
-            
-            <!-- Search Input -->
+        <div class="flex flex-col sm:flex-row items-center gap-2 w-full">
             <div class="flex-1 min-w-0 w-full relative">
-                <i class="ti ti-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg pointer-events-none"></i>
-                <input type="text" 
-                       name="nama_anggota" 
-                       value="{{ Request('nama_anggota') }}" 
-                       placeholder="Cari Nama Anggota, No. Akad, atau No. Anggota..." 
-                       class="w-full pl-11 pr-4 py-2.5 sm:py-3 text-sm bg-white border border-slate-300/90 rounded-xl text-slate-800 font-medium placeholder-slate-400 shadow-xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                <i class="ti ti-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none"></i>
+                <input type="text"
+                       name="nama_anggota"
+                       value="{{ Request('nama_anggota') }}"
+                       placeholder="Cari Nama Anggota, No. Akad, atau No. Anggota..."
+                       class="w-full h-[38px] pl-9 pr-3 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 font-medium placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-slate-200 focus:border-slate-400 transition">
             </div>
 
-            <!-- Action Buttons -->
             <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
-                <button type="submit" class="w-full sm:w-auto px-5 py-2.5 sm:py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-xs transition inline-flex items-center justify-center gap-2 cursor-pointer active:scale-95 whitespace-nowrap">
-                    <i class="ti ti-search text-base"></i>
+                <button type="submit"
+                        style="background-color: {{ $themeColor1 }};"
+                        class="w-full sm:w-auto h-[38px] px-4 text-white font-semibold text-xs rounded-lg shadow-2xs transition inline-flex items-center justify-center gap-1.5 cursor-pointer hover:opacity-90 active:scale-95 whitespace-nowrap">
+                    <i class="ti ti-search text-sm"></i>
                     <span>Cari</span>
                 </button>
                 @if(Request('nama_anggota'))
-                    <a href="{{ route('pembiayaan.index') }}" class="py-2.5 sm:py-3 px-3 bg-white hover:bg-slate-100 text-slate-600 border border-slate-300/90 rounded-xl font-semibold text-sm transition inline-flex items-center justify-center shrink-0 shadow-xs cursor-pointer" title="Reset Pencarian">
-                        <i class="ti ti-refresh text-base"></i>
+                    <a href="{{ route('pembiayaan.index') }}"
+                       class="h-[38px] w-[38px] bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 rounded-lg font-semibold text-xs transition inline-flex items-center justify-center shrink-0 shadow-2xs cursor-pointer"
+                       title="Reset Pencarian">
+                        <i class="ti ti-refresh text-sm"></i>
                     </a>
                 @endif
             </div>
-
         </div>
     </form>
 
     <!-- ================= 3. DATA TABLE CARD ================= -->
-    <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-        
-        <!-- Seamless Solid Green Card Header -->
-        <div class="px-5 py-3.5 bg-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white">
-            <div class="flex items-center gap-2.5">
-                <div class="w-7 h-7 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/20 shadow-2xs">
+    <div class="bg-white border border-slate-200/90 rounded-xl shadow-xs overflow-hidden">
+
+        <div class="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white"
+             style="background-color: {{ $themeColor1 }};">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded-md bg-white/15 text-white flex items-center justify-center text-xs border border-white/20">
                     <i class="ti ti-cash-banknote"></i>
                 </div>
-                <h3 class="text-sm font-extrabold text-white tracking-tight">Daftar Akad Pembiayaan Anggota</h3>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white border border-white/30 shadow-2xs backdrop-blur-xs">
+                <h3 class="text-xs sm:text-sm font-bold text-white tracking-tight">Daftar Akad Pembiayaan Anggota</h3>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/20 text-white border border-white/25 tabular-nums">
                     {{ $pembiayaan->total() }} data
                 </span>
             </div>
-            <div class="text-xs text-emerald-100 font-medium">
+            <div class="text-[11px] text-white/80 font-medium">
                 Pilih akad untuk melihat jadwal cicilan dan input angsuran
             </div>
         </div>
 
-        <!-- Responsive Table -->
-        <div class="overflow-x-auto bg-emerald-900">
-            <table class="w-full text-left text-xs sm:text-sm border-0 border-collapse whitespace-nowrap">
-                <!-- Matching Solid Green Table Header -->
-                <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-t border-b border-emerald-950/80">
-                    <tr class="border-0">
-                        <th class="py-2.5 px-3.5 w-12 text-center text-emerald-100 whitespace-nowrap">No</th>
-                        <th class="py-2.5 px-3.5 text-emerald-100 whitespace-nowrap">No. Akad</th>
-                        <th class="py-2.5 px-3.5 text-emerald-100 whitespace-nowrap">Tanggal</th>
-                        <th class="py-2.5 px-3.5 text-emerald-100 whitespace-nowrap">No. Anggota</th>
-                        <th class="py-2.5 px-3.5 text-emerald-100 whitespace-nowrap">Nama Anggota</th>
-                        <th class="py-2.5 px-3.5 text-emerald-100 whitespace-nowrap">Jenis Pembiayaan</th>
-                        <th class="py-2.5 px-3.5 text-right text-emerald-100 whitespace-nowrap">Pokok (Rp)</th>
-                        <th class="py-2.5 px-3.5 text-right text-emerald-100 whitespace-nowrap">Total Tagihan (Rp)</th>
-                        <th class="py-2.5 px-3.5 text-right text-emerald-100 whitespace-nowrap">Bayar (Rp)</th>
-                        <th class="py-2.5 px-3.5 text-right text-emerald-100 whitespace-nowrap">Sisa (Rp)</th>
-                        <th class="py-2.5 px-3.5 text-center text-emerald-100 whitespace-nowrap">Status</th>
-                        <th class="py-2.5 px-3.5 text-center w-24 text-emerald-100 whitespace-nowrap">Aksi</th>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse whitespace-nowrap">
+                <thead class="text-white font-bold uppercase tracking-wider text-[10px] border-b border-black/15"
+                       style="background-color: {{ $themeColor1 }};">
+                    <tr>
+                        <th class="py-2 px-3 w-12 text-center text-white/85">No</th>
+                        <th class="py-2 px-3 text-white/85">No. Akad</th>
+                        <th class="py-2 px-3 text-white/85">Tanggal</th>
+                        <th class="py-2 px-3 text-white/85">No. Anggota</th>
+                        <th class="py-2 px-3 text-white/85">Nama Anggota</th>
+                        <th class="py-2 px-3 text-white/85">Jenis Pembiayaan</th>
+                        <th class="py-2 px-3 text-right text-white/85">Pokok (Rp)</th>
+                        <th class="py-2 px-3 text-right text-white/85">Total Tagihan (Rp)</th>
+                        <th class="py-2 px-3 text-right text-white/85">Bayar (Rp)</th>
+                        <th class="py-2 px-3 text-right text-white/85">Sisa (Rp)</th>
+                        <th class="py-2 px-3 text-center text-white/85">Status</th>
+                        <th class="py-2 px-3 text-center w-24 text-white/85">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 text-slate-700 font-medium bg-white text-xs">
@@ -130,92 +125,80 @@
                             $isLunas = ($total_bayar >= $jumlah_pembiayaan);
                         @endphp
                         <tr class="hover:bg-slate-50/80 transition-colors">
-                            <!-- No -->
-                            <td class="py-2.5 px-3.5 text-center text-slate-500 font-medium whitespace-nowrap">
+                            <td class="py-1.5 px-3 text-center text-slate-400 font-semibold text-[11px] tabular-nums">
                                 {{ $loop->iteration + $pembiayaan->firstItem() - 1 }}
                             </td>
 
-                            <!-- No. Akad -->
-                            <td class="py-2.5 px-3.5 font-bold font-mono text-slate-900 whitespace-nowrap">
+                            <td class="py-1.5 px-3 font-bold text-slate-800 tabular-nums">
                                 {{ $d->no_akad }}
                             </td>
 
-                            <!-- Tanggal -->
-                            <td class="py-2.5 px-3.5 whitespace-nowrap text-slate-600">
+                            <td class="py-1.5 px-3 text-slate-600 tabular-nums">
                                 {{ DateToIndo($d->tanggal) }}
                             </td>
 
-                            <!-- No. Anggota -->
-                            <td class="py-2.5 px-3.5 font-mono text-slate-600 whitespace-nowrap">
+                            <td class="py-1.5 px-3 text-slate-600 tabular-nums">
                                 {{ $d->no_anggota }}
                             </td>
 
-                            <!-- Nama Anggota -->
-                            <td class="py-2.5 px-3.5 font-bold text-slate-800 whitespace-nowrap">
+                            <td class="py-1.5 px-3 font-semibold text-slate-800">
                                 {{ $d->nama_lengkap }}
                             </td>
 
-                            <!-- Jenis Pembiayaan -->
-                            <td class="py-2.5 px-3.5 whitespace-nowrap">
-                                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                            <td class="py-1.5 px-3">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200/80">
                                     {{ $d->jenis_pembiayaan }}
                                 </span>
                             </td>
 
-                            <!-- Pokok -->
-                            <td class="py-2.5 px-3.5 text-right font-bold font-mono text-slate-800 whitespace-nowrap">
+                            <td class="py-1.5 px-3 text-right font-bold text-slate-800 tabular-nums">
                                 {{ formatRupiah($d->jumlah) }}
                             </td>
 
-                            <!-- Total Tagihan -->
-                            <td class="py-2.5 px-3.5 text-right font-bold font-mono text-emerald-700 whitespace-nowrap">
+                            <td class="py-1.5 px-3 text-right font-bold tabular-nums" style="color: {{ $themeColor1 }};">
                                 {{ formatRupiah($jumlah_pembiayaan) }}
                             </td>
 
-                            <!-- Total Bayar -->
-                            <td class="py-2.5 px-3.5 text-right font-bold font-mono text-slate-700 whitespace-nowrap">
+                            <td class="py-1.5 px-3 text-right font-semibold text-slate-700 tabular-nums">
                                 {{ $total_bayar > 0 ? formatRupiah($total_bayar) : '-' }}
                             </td>
 
-                            <!-- Sisa Tagihan -->
-                            <td class="py-2.5 px-3.5 text-right font-bold font-mono {{ $sisa_tagihan > 0 ? 'text-rose-600' : 'text-slate-400' }} whitespace-nowrap">
+                            <td class="py-1.5 px-3 text-right font-bold {{ $sisa_tagihan > 0 ? 'text-rose-600' : 'text-slate-400' }} tabular-nums">
                                 {{ formatRupiah($sisa_tagihan) }}
                             </td>
 
-                            <!-- Status Pelunasan -->
-                            <td class="py-2.5 px-3.5 text-center whitespace-nowrap">
+                            <td class="py-1.5 px-3 text-center">
                                 @if ($isLunas)
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Lunas
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
                                         <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span> Belum Lunas
                                     </span>
                                 @endif
                             </td>
 
-                            <!-- Aksi -->
-                            <td class="py-2.5 px-3.5 text-center whitespace-nowrap">
-                                <div class="flex items-center justify-center gap-1.5">
-                                    <!-- Detail Pembiayaan -->
+                            <td class="py-1.5 px-3 text-center">
+                                <div class="flex items-center justify-center gap-1">
                                     @can('tabungan.index')
-                                        <a href="{{ route('pembiayaan.show', Crypt::encrypt($d->no_akad)) }}" 
-                                           class="w-6.5 h-6.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/80 flex items-center justify-center transition active:scale-95 shadow-2xs cursor-pointer" 
+                                        <a href="{{ route('pembiayaan.show', Crypt::encrypt($d->no_akad)) }}"
+                                           class="w-[26px] h-[26px] rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/70 flex items-center justify-center transition active:scale-95 cursor-pointer"
                                            title="Detail Pembiayaan & Angsuran">
                                             <i class="ti ti-book-2 text-xs"></i>
                                         </a>
                                     @endcan
 
-                                    <!-- Delete Akad (If zero payment) -->
                                     @can('tabungan.delete')
                                         @if ($d->jmlbayar == 0)
-                                            <form method="POST" class="deleteform m-0"
+                                            <form method="POST" class="inline-flex m-0 p-0 deleteform"
                                                   action="{{ route('pembiayaan.delete', Crypt::encrypt($d->no_akad)) }}">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="button" 
-                                                        class="delete-confirm w-6.5 h-6.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80 flex items-center justify-center transition active:scale-95 shadow-2xs cursor-pointer" 
+                                                <button type="button"
+                                                        class="delete-confirm w-[26px] h-[26px] rounded-md bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/70 flex items-center justify-center transition active:scale-95 cursor-pointer"
+                                                        data-nama="{{ $d->nama_lengkap }}"
+                                                        data-akad="{{ $d->no_akad }}"
                                                         title="Hapus Akad Pembiayaan">
                                                     <i class="ti ti-trash text-xs"></i>
                                                 </button>
@@ -227,12 +210,12 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="12" class="py-12 text-center text-slate-400">
+                            <td colspan="12" class="py-10 text-center text-slate-400">
                                 <div class="flex flex-col items-center justify-center gap-2">
-                                    <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-xl">
+                                    <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-400 flex items-center justify-center text-lg">
                                         <i class="ti ti-history-off"></i>
                                     </div>
-                                    <span class="text-xs font-semibold text-slate-600">Data pembiayaan tidak ditemukan</span>
+                                    <span class="text-xs font-bold text-slate-700">Data pembiayaan tidak ditemukan</span>
                                     <span class="text-[11px] text-slate-400">Silakan sesuaikan kata kunci pencarian atau input akad baru</span>
                                 </div>
                             </td>
@@ -242,52 +225,57 @@
             </table>
         </div>
 
-        <!-- Card Footer & Pagination -->
-        <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500">
-            <div class="font-medium">
-                Menampilkan {{ $pembiayaan->firstItem() ?? 0 }} - {{ $pembiayaan->lastItem() ?? 0 }} dari {{ $pembiayaan->total() }} akad
+        @if ($pembiayaan->hasPages() || $pembiayaan->total() > 0)
+            <div class="px-4 py-2.5 bg-slate-50/60 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-500">
+                <div class="font-medium tabular-nums">
+                    Menampilkan <strong class="text-slate-800">{{ $pembiayaan->firstItem() ?? 0 }}</strong> - <strong class="text-slate-800">{{ $pembiayaan->lastItem() ?? 0 }}</strong> dari <strong class="text-slate-800">{{ $pembiayaan->total() }}</strong> akad
+                </div>
+                <div>
+                    {{ $pembiayaan->links('vendor.pagination.custom-tailwind') }}
+                </div>
             </div>
-            <div>
-                {{ $pembiayaan->links() }}
-            </div>
-        </div>
+        @endif
 
     </div>
 
 </div>
 
 <!-- Modals -->
-<x-modal-form id="mdlPembiayaan" size="modal-xl" show="loadmodalPembiayaan" title="" />
+<x-modal-form id="mdlPembiayaan" size="modal-xl" show="loadmodalPembiayaan" title="" icon="ti ti-cash-banknote" />
 
 <!-- Modal Cari Anggota (DataTables) -->
 <div class="modal fade" id="mdlAnggota" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
     <div class="modal-dialog modal-xl modal-dialog-centered">
-        <div class="modal-content rounded-2xl border-0 shadow-lg overflow-hidden">
-            <div class="bg-emerald-900 px-5 py-4 text-white flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-lg bg-white/20 text-white flex items-center justify-center font-bold text-sm">
+        <div class="modal-content rounded-xl border border-slate-200/80 shadow-2xl bg-white overflow-hidden">
+            <div class="px-5 py-3.5 bg-white border-b border-slate-200/80 flex items-center justify-between text-slate-900">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-8 h-8 rounded-lg text-white flex items-center justify-center font-bold text-base shrink-0 shadow-2xs"
+                         style="background-color: {{ $themeColor1 }};">
                         <i class="ti ti-users"></i>
                     </div>
-                    <div>
-                        <h4 class="text-sm sm:text-base font-bold text-white mb-0">Pilih Anggota Koperasi</h4>
-                        <p class="text-[11px] text-emerald-100 mb-0">Pilih anggota untuk pengajuan akad pembiayaan</p>
+                    <div class="min-w-0">
+                        <h4 class="text-sm sm:text-base font-bold text-slate-900 mb-0 truncate">Pilih Anggota Koperasi</h4>
+                        <p class="text-[11px] text-slate-500 mb-0">Pilih anggota untuk pengajuan akad pembiayaan</p>
                     </div>
                 </div>
-                <button type="button" class="btn-close btn-close-white cursor-pointer" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center transition-colors cursor-pointer shrink-0" data-bs-dismiss="modal" aria-label="Close">
+                    <i class="ti ti-x text-lg"></i>
+                </button>
             </div>
-            <div class="modal-body p-4 sm:p-5">
-                <div class="overflow-x-auto border border-slate-200 rounded-xl p-3 bg-white">
-                    <table class="w-full text-left text-xs sm:text-sm border-collapse display" id="tabelanggota" style="width: 100% !important;">
-                        <thead class="bg-slate-100 text-slate-700 font-bold uppercase text-[11px] border-b border-slate-200">
+            <div class="modal-body p-5 bg-white">
+                <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                    <table class="w-full text-left text-xs border-collapse display" id="tabelanggota" style="width: 100% !important;">
+                        <thead class="text-white font-bold uppercase text-[10px] tracking-wider"
+                               style="background-color: {{ $themeColor1 }};">
                             <tr>
-                                <th class="py-2.5 px-3">No. Anggota</th>
-                                <th class="py-2.5 px-3">NIK</th>
-                                <th class="py-2.5 px-3">Nama Lengkap</th>
-                                <th class="py-2.5 px-3">No. HP</th>
-                                <th class="py-2.5 px-3 text-center w-20">Aksi</th>
+                                <th class="py-2 px-3">No. Anggota</th>
+                                <th class="py-2 px-3">NIK</th>
+                                <th class="py-2 px-3">Nama Lengkap</th>
+                                <th class="py-2 px-3">No. HP</th>
+                                <th class="py-2 px-3 text-center w-20">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100 text-xs"></tbody>
+                        <tbody class="divide-y divide-slate-100 text-xs bg-white"></tbody>
                     </table>
                 </div>
             </div>
@@ -300,8 +288,9 @@
 <script>
     $(function() {
         const loading = `
-            <div class="flex items-center justify-center p-8">
-                <div class="w-8 h-8 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin"></div>
+            <div class="p-10 text-center bg-white">
+                <div class="w-8 h-8 border-2 border-t-transparent rounded-full animate-spin mx-auto mb-2" style="border-color: {{ $themeColor1 }}; border-top-color: transparent;"></div>
+                <div class="text-xs font-semibold text-slate-600">Memuat Form...</div>
             </div>
         `;
 
@@ -323,16 +312,16 @@
             serverSide: true,
             ajax: "{{ route('pembiayaan.index') }}",
             columns: [
-                { data: 'no_anggota', name: 'no_anggota', className: 'font-mono font-bold text-slate-800' },
-                { data: 'nik', name: 'nik', className: 'font-mono text-slate-600' },
-                { data: 'nama_lengkap', name: 'nama_lengkap', className: 'font-bold text-slate-800' },
-                { data: 'no_hp', name: 'no_hp', className: 'text-slate-600' },
-                { 
-                    data: 'action', 
-                    name: 'action', 
+                { data: 'no_anggota', name: 'no_anggota', className: 'font-bold text-slate-800 tabular-nums' },
+                { data: 'nik', name: 'nik', className: 'text-slate-600 tabular-nums' },
+                { data: 'nama_lengkap', name: 'nama_lengkap', className: 'font-semibold text-slate-800' },
+                { data: 'no_hp', name: 'no_hp', className: 'text-slate-600 tabular-nums' },
+                {
+                    data: 'action',
+                    name: 'action',
                     className: 'text-center',
                     render: function(data, type, row) {
-                        return `<a href="javascript:void(0)" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs transition inline-flex items-center gap-1 pilihAnggota cursor-pointer shadow-2xs" no_anggota="${row.no_anggota}"><i class="ti ti-check text-xs"></i> Pilih</a>`;
+                        return `<a href="javascript:void(0)" style="background-color: {{ $themeColor1 }};" class="px-2.5 py-1 hover:opacity-90 text-white font-bold rounded-lg text-[11px] transition inline-flex items-center gap-1 pilihAnggota cursor-pointer shadow-2xs" no_anggota="${row.no_anggota}"><i class="ti ti-check text-xs"></i> Pilih</a>`;
                     }
                 }
             ],
@@ -427,25 +416,24 @@
                         return;
                     }
                     const form = $(document).find("#formPembiayaan");
-                    form.find("#no_anggota").val(response.no_anggota);
-                    form.find("#nik").val(response.nik);
-                    form.find("#nama_lengkap").val(response.nama_lengkap);
-                    form.find("#no_hp").val(response.no_hp);
-                    form.find("#tempat_lahir").val(response.tempat_lahir);
-                    form.find("#tanggal_lahir").val(response.tanggal_lahir);
-                    form.find("#jenis_kelamin").val(response.jenis_kelamin);
-                    form.find("#pendidikan_terakhir").val(response.pendidikan_terakhir);
-                    form.find("#status_pernikahan").val(response.status_pernikahan);
+                    form.find("#no_anggota").val(response.no_anggota).trigger('input');
+                    form.find("#nik").val(response.nik).trigger('input');
+                    form.find("#nama_lengkap").val(response.nama_lengkap).trigger('input');
+                    form.find("#no_hp").val(response.no_hp).trigger('input');
+                    form.find("#tempat_lahir").val(response.tempat_lahir).trigger('input');
+                    form.find("#tanggal_lahir").val(response.tanggal_lahir).trigger('change');
+                    form.find("#jenis_kelamin").val(response.jenis_kelamin).trigger('change');
+                    form.find("#pendidikan_terakhir").val(response.pendidikan_terakhir).trigger('change');
+                    form.find("#status_pernikahan").val(response.status_pernikahan).trigger('change');
                     form.find("#jml_tanggungan").val(response.jml_tanggungan || 0);
                     form.find("#nama_pasangan").val(response.nama_pasangan || '');
                     form.find("#pekerjaan_pasangan").val(response.pekerjaan_pasangan || '');
                     form.find("#nama_ibu").val(response.nama_ibu || '');
                     form.find("#nama_saudara").val(response.nama_saudara || '');
-                    form.find("#alamat").val(response.alamat || '');
-                    form.find("#kode_pos").val(response.kode_pos || '');
-                    form.find("#status_tinggal").val(response.status_tinggal || '');
+                    form.find("#alamat").val(response.alamat || '').trigger('input');
+                    form.find("#kode_pos").val(response.kode_pos || '').trigger('input');
+                    form.find("#status_tinggal").val(response.status_tinggal || '').trigger('change');
 
-                    // Set Provinsi and sequentially chain cascading wilayah
                     form.find("#id_province").val(response.id_province);
                     getRegency(response.id_province, response.id_regency, function() {
                         getDistrict(response.id_regency, response.id_district, function() {
@@ -489,21 +477,21 @@
             getAnggota(no_anggota);
         });
 
-        // Delete Confirm
+        // Delete Confirm (V2)
         $(document).on('click', '.delete-confirm', function(e) {
             e.preventDefault();
-            var form = $(this).closest('form');
-            Swal.fire({
+            const form = $(this).closest('form');
+            const nama = $(this).data('nama') || 'anggota ini';
+            const akad = $(this).data('akad') || '';
+
+            window.showDeleteConfirm({
                 title: 'Hapus Akad Pembiayaan?',
-                text: "Data akad pembiayaan akan dihapus secara permanen!",
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#064e3b',
-                cancelButtonColor: '#e11d48',
-                confirmButtonText: 'Ya, Hapus',
-                cancelButtonText: 'Batal'
-            }).then((result) => {
-                if (result.isConfirmed) { form.submit(); }
+                message: 'Apakah Anda yakin ingin menghapus akad pembiayaan berikut?',
+                itemName: nama,
+                itemSub: akad ? `No. Akad: ${akad}` : '',
+                warningNote: 'Data akad pembiayaan akan dihapus secara permanen.',
+                confirmText: 'Ya, Hapus',
+                onConfirm: () => form.get(0).submit()
             });
         });
     });

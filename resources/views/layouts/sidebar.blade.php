@@ -383,7 +383,7 @@
                             </a>
                         </li>
                     @endcan
-                    @can('laporankoperasi.index')
+                    @if (auth()->user()->can('laporankoperasi.index') || auth()->user()->hasRole('super admin'))
                         @php $active = request()->is(['laporankoperasi', 'laporankoperasi/*']); @endphp
                         <li>
                             <a href="{{ route('laporankoperasi.index') }}" class="flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-[13px] transition-all duration-150 {{ $active ? 'bg-emerald-600 text-white font-bold shadow-xs' : 'text-emerald-100/80 hover:text-white hover:bg-emerald-800/60 font-medium' }}">
@@ -391,7 +391,7 @@
                                 <span>Laporan Koperasi</span>
                             </a>
                         </li>
-                    @endcan
+                    @endif
                 </ul>
             </div>
         @endif

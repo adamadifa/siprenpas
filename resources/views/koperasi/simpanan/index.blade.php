@@ -1,25 +1,25 @@
 @extends('layouts.app')
-@section('titlepage', 'Data Simpanan Koperasi')
+@section('titlepage', 'Simpanan Koperasi')
 
 @section('content')
-<div class="space-y-5">
+@php
+    $themeColor1 = $general_setting->theme_color_1 ?? '#0a5c41';
+@endphp
+<div class="space-y-4" x-data="{ viewMode: '{{ request('view') === 'card' ? 'card' : 'table' }}' }">
 
     <!-- ================= 1. PAGE HEADER (NO CARD) WITH RIGHT BREADCRUMB ================= -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1">
-        <!-- Title & Subtitle -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1">
         <div>
             <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
-                <i class="ti ti-wallet text-emerald-600 text-2xl"></i>
-                <span>Data Simpanan Koperasi</span>
+                <i class="ti ti-piggy-bank text-2xl" style="color: {{ $themeColor1 }};"></i>
+                <span>Simpanan Koperasi</span>
             </h1>
             <p class="text-xs text-slate-500 mt-1">
-                Manajemen buku simpanan, mutasi transaksi setoran & penarikan, serta pemantauan saldo simpanan anggota
+                Cari anggota dan buka buku simpanan untuk mencatat transaksi setoran maupun penarikan
             </p>
         </div>
 
-        <!-- Right Side: Breadcrumb & Actions -->
-        <div class="flex flex-col md:items-end gap-2.5">
-            <!-- Breadcrumb Navigation -->
+        <div class="flex flex-col md:items-end gap-2">
             <nav class="flex items-center text-xs text-slate-400 font-medium">
                 <a href="{{ route('dashboard.index') }}" class="hover:text-slate-700 transition flex items-center gap-1">
                     <i class="ti ti-home text-sm"></i>
@@ -34,234 +34,231 @@
                 <span class="font-bold text-slate-800">Simpanan</span>
             </nav>
 
-            <!-- Action Buttons -->
-            <div class="flex flex-wrap items-center gap-2">
-                @can('jenissimpanan.index')
-                    <a href="{{ route('jenissimpanan.index') }}" 
-                       class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 font-bold rounded-xl text-xs border border-slate-300 shadow-2xs transition active:scale-95 cursor-pointer">
-                        <i class="ti ti-settings text-sm text-slate-500"></i>
+            @can('jenissimpanan.index')
+                <div class="flex flex-wrap items-center gap-2">
+                    <a href="{{ route('jenissimpanan.index') }}"
+                        class="inline-flex items-center gap-1.5 h-[36px] px-4 text-white font-bold rounded-lg text-xs shadow-xs hover:opacity-90 transition active:scale-95"
+                        style="background-color: {{ $themeColor1 }};">
+                        <i class="ti ti-layers-intersect text-sm"></i>
                         <span>Jenis Simpanan</span>
                     </a>
-                @endcan
-            </div>
+                </div>
+            @endcan
         </div>
     </div>
 
-    <!-- ================= 2. KPI SUMMARY CARDS (SOLID ELEGANT CLEAN) ================= -->
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <!-- Total Saldo Simpanan (Solid Emerald) -->
-        <div class="bg-emerald-900 border border-emerald-950/60 rounded-2xl p-4 sm:p-5 shadow-xs flex items-center justify-between gap-4 text-white">
-            <div class="space-y-1">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-100/90">Total Simpanan Koperasi</span>
-                <div class="text-lg sm:text-2xl font-black text-white font-mono tracking-tight">
-                    Rp {{ formatRupiah($total_saldo_simpanan) }}
+    <!-- ================= 2. EXECUTIVE STATISTIC STRIP (SOLID THEME) ================= -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        @foreach([
+            ['Total Anggota', formatRupiah($total_anggota), 'ti ti-users', 'Terdaftar di Koperasi'],
+            ['Anggota Dengan Saldo', formatRupiah($anggota_dengan_saldo), 'ti ti-user-check', 'Memiliki Saldo Aktif'],
+            ['Total Simpanan', 'Rp ' . formatRupiah($total_saldo_simpanan), 'ti ti-wallet', 'Akumulasi Saldo Berjalan'],
+        ] as [$label, $value, $icon, $sub])
+            <div class="rounded-xl p-3.5 text-white shadow-xs flex items-center justify-between gap-3" style="background-color: {{ $themeColor1 }};">
+                <div class="min-w-0">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-white/75">{{ $label }}</div>
+                    <div class="text-lg sm:text-xl font-black text-white tracking-tight mt-0.5 truncate tabular-nums">{{ $value }}</div>
+                    <div class="text-[10px] text-white/70 mt-0.5">{{ $sub }}</div>
                 </div>
-                <div class="text-[11px] text-emerald-100/80 font-medium">Akumulasi seluruh jenis simpanan</div>
-            </div>
-            <div class="w-12 h-12 rounded-xl bg-white/15 text-white flex items-center justify-center text-xl shrink-0 font-bold border border-white/20 shadow-2xs">
-                <i class="ti ti-wallet"></i>
-            </div>
-        </div>
-
-        <!-- Anggota Memiliki Saldo (Solid Deep Teal) -->
-        <div class="bg-teal-700 border border-teal-600/80 rounded-2xl p-4 sm:p-5 shadow-xs flex items-center justify-between gap-4 text-white">
-            <div class="space-y-1">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-teal-100/90">Anggota Memiliki Saldo</span>
-                <div class="text-lg sm:text-2xl font-black text-white font-mono tracking-tight">
-                    {{ number_format($anggota_dengan_saldo) }} <span class="text-xs font-semibold text-teal-200">Orang</span>
+                <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-lg shrink-0">
+                    <i class="{{ $icon }}"></i>
                 </div>
-                <div class="text-[11px] text-teal-100/80 font-medium">Anggota dengan saldo aktif &gt; 0</div>
             </div>
-            <div class="w-12 h-12 rounded-xl bg-white/15 text-white flex items-center justify-center text-xl shrink-0 font-bold border border-white/20 shadow-2xs">
-                <i class="ti ti-user-check"></i>
-            </div>
-        </div>
-
-        <!-- Total Anggota Terdaftar (Solid Slate) -->
-        <div class="bg-slate-800 border border-slate-700/80 rounded-2xl p-4 sm:p-5 shadow-xs flex items-center justify-between gap-4 text-white">
-            <div class="space-y-1">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Total Anggota Koperasi</span>
-                <div class="text-lg sm:text-2xl font-black text-white font-mono tracking-tight">
-                    {{ number_format($total_anggota) }} <span class="text-xs font-semibold text-slate-400">Orang</span>
-                </div>
-                <div class="text-[11px] text-slate-400 font-medium">Basis nasabah terdaftar di sistem</div>
-            </div>
-            <div class="w-12 h-12 rounded-xl bg-white/10 text-white flex items-center justify-center text-xl shrink-0 font-bold border border-white/10 shadow-2xs">
-                <i class="ti ti-users"></i>
-            </div>
-        </div>
+        @endforeach
     </div>
 
     <!-- ================= 3. FILTER & SEARCH TOOLBAR ================= -->
-    <form action="{{ route('simpanan.index') }}" method="GET" class="w-full">
-        <div class="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 w-full">
-            <!-- Search Input -->
+    <form method="GET" action="{{ route('simpanan.index') }}" class="w-full">
+        <input type="hidden" name="view" :value="viewMode">
+        <div class="flex flex-col sm:flex-row items-center gap-2 w-full">
             <div class="flex-1 min-w-0 w-full relative">
-                <i class="ti ti-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg pointer-events-none"></i>
-                <input type="text" 
-                       name="nama_lengkap" 
-                       value="{{ Request('nama_lengkap') }}" 
-                       placeholder="Cari Nama Anggota, No. Anggota, NIK, atau No. HP..." 
-                       class="w-full pl-11 pr-4 py-2.5 sm:py-3 text-sm bg-white border border-slate-300/90 rounded-xl text-slate-800 font-medium placeholder-slate-400 shadow-xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                <i class="ti ti-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none"></i>
+                <input type="text"
+                    name="nama_lengkap"
+                    value="{{ request('nama_lengkap') }}"
+                    placeholder="Cari Nama Anggota, No. Anggota, NIK, atau No. HP..."
+                    class="w-full h-[38px] pl-9 pr-3 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 font-medium placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition">
             </div>
 
-            <!-- Action Buttons -->
             <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
-                <button type="submit" class="w-full sm:w-auto px-5 py-2.5 sm:py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-xs transition inline-flex items-center justify-center gap-2 cursor-pointer active:scale-95 whitespace-nowrap">
-                    <i class="ti ti-search text-base"></i>
+                <button type="submit"
+                    class="flex-1 sm:flex-initial h-[38px] px-4 text-white font-bold text-xs rounded-lg shadow-xs hover:opacity-90 transition inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 whitespace-nowrap"
+                    style="background-color: {{ $themeColor1 }};">
+                    <i class="ti ti-search text-sm"></i>
                     <span>Cari</span>
                 </button>
-                @if(Request('nama_lengkap'))
-                    <a href="{{ route('simpanan.index') }}" class="py-2.5 sm:py-3 px-3 bg-white hover:bg-slate-100 text-slate-600 border border-slate-300/90 rounded-xl font-semibold text-sm transition inline-flex items-center justify-center shrink-0 shadow-xs cursor-pointer" title="Reset Pencarian">
-                        <i class="ti ti-refresh text-base"></i>
+                @if(request()->filled('nama_lengkap'))
+                    <a :href="'?view=' + viewMode"
+                        class="h-[38px] px-3 bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 rounded-lg font-semibold text-xs transition inline-flex items-center justify-center shrink-0"
+                        title="Reset Pencarian">
+                        <i class="ti ti-refresh text-sm"></i>
                     </a>
                 @endif
+
+                <div class="inline-flex items-center bg-slate-100 p-1 rounded-lg border border-slate-200/80 h-[38px]">
+                    <button type="button"
+                        @click="viewMode = 'table'"
+                        :class="viewMode === 'table' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-500 hover:text-slate-800'"
+                        class="h-[28px] px-2.5 rounded-md text-[11px] font-bold inline-flex items-center gap-1 transition cursor-pointer">
+                        <i class="ti ti-list text-xs"></i>
+                        <span>Tabel</span>
+                    </button>
+                    <button type="button"
+                        @click="viewMode = 'card'"
+                        :class="viewMode === 'card' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-500 hover:text-slate-800'"
+                        class="h-[28px] px-2.5 rounded-md text-[11px] font-bold inline-flex items-center gap-1 transition cursor-pointer">
+                        <i class="ti ti-layout-grid text-xs"></i>
+                        <span>Kartu</span>
+                    </button>
+                </div>
             </div>
         </div>
     </form>
 
-    <!-- ================= 4. COMPACT DATA TABLE (SINGLE LINE PER CELL, SEPARATE COLUMNS) ================= -->
-    <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-        
-        <!-- Seamless Solid Green Card Header -->
-        <div class="px-5 pt-3.5 pb-2.5 bg-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white border-0">
-            <div class="flex items-center gap-2.5">
-                <div class="w-7 h-7 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/20 shadow-2xs">
-                    <i class="ti ti-wallet"></i>
+    <!-- ================= 4. DATA VIEW ================= -->
+    @if($anggota->isEmpty())
+        <div class="bg-white border border-slate-200/90 rounded-2xl p-10 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-2xl">
+                <i class="ti ti-users-minus"></i>
+            </div>
+            <h4 class="text-sm font-bold text-slate-700">Anggota Tidak Ditemukan</h4>
+            <p class="text-xs text-slate-400 mt-1">Tidak ada data anggota yang sesuai dengan kata kunci pencarian.</p>
+        </div>
+    @else
+        <!-- Card View -->
+        <div x-show="viewMode === 'card'" x-cloak class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+            @foreach($anggota as $d)
+                <a href="{{ route('simpanan.show', Crypt::encrypt($d->no_anggota)) }}"
+                    class="bg-white border border-slate-200/90 rounded-xl p-3.5 hover:border-emerald-300 hover:shadow-sm transition group flex flex-col justify-between gap-2.5">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-lg text-white flex items-center justify-center font-black text-sm shrink-0" style="background-color: {{ $themeColor1 }};">
+                            {{ mb_strtoupper(mb_substr($d->nama_lengkap, 0, 1)) }}
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h2 class="text-xs font-extrabold text-slate-900 uppercase truncate group-hover:text-emerald-700 transition m-0">{{ $d->nama_lengkap }}</h2>
+                            <span class="text-[11px] font-bold text-slate-400 tabular-nums">{{ $d->no_anggota }}</span>
+                        </div>
+                        <i class="ti ti-chevron-right text-slate-300 group-hover:text-emerald-600 transition"></i>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-slate-500 border-t border-slate-100 pt-2">
+                        <span class="tabular-nums">NIK: {{ $d->nik ?: '-' }}</span>
+                        <span class="tabular-nums">{{ $d->no_hp ?: '-' }}</span>
+                    </div>
+                    <div class="rounded-lg bg-emerald-50/70 border border-emerald-200/70 px-3 py-2 flex items-center justify-between text-xs">
+                        <span class="font-semibold text-emerald-900">Saldo Simpanan</span>
+                        <strong class="font-black text-emerald-800 tabular-nums">Rp {{ formatRupiah($d->jml_saldo ?? 0) }}</strong>
+                    </div>
+                </a>
+            @endforeach
+        </div>
+
+        <!-- Table View -->
+        <div x-show="viewMode === 'table'" class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
+            <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white" style="background-color: {{ $themeColor1 }};">
+                <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-lg bg-white/15 text-white flex items-center justify-center text-xs font-bold border border-white/20">
+                        <i class="ti ti-book-2"></i>
+                    </div>
+                    <h3 class="text-xs sm:text-sm font-extrabold text-white tracking-tight m-0">Buku Simpanan Anggota</h3>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/15 text-white border border-white/25">
+                        {{ $anggota->total() }} data
+                    </span>
                 </div>
-                <h3 class="text-sm font-extrabold text-white tracking-tight">Daftar Rekening Simpanan Anggota</h3>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white border border-white/30 shadow-2xs backdrop-blur-xs">
-                    {{ $anggota->total() }} data
-                </span>
+                <span class="text-[11px] text-white/80 font-medium">Klik anggota untuk melihat mutasi &amp; transaksi</span>
             </div>
-            <div class="text-xs text-emerald-100 font-medium">
-                Pilih anggota untuk mengelola mutasi setoran & penarikan simpanan
-            </div>
-        </div>
 
-        <!-- Responsive Table Container with Max Width & No Wrapping -->
-        <div class="overflow-x-auto bg-emerald-900">
-            <table class="w-full text-left text-xs sm:text-sm border-0 border-collapse whitespace-nowrap">
-                <!-- Matching Solid Green Table Header -->
-                <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[11px] border-0 border-t-0 border-b border-emerald-950/80">
-                    <tr class="border-0 border-t-0">
-                        <th class="py-2.5 px-3 w-10 text-center text-emerald-100 border-0 border-t-0 whitespace-nowrap">No</th>
-                        <th class="py-2.5 px-3 text-emerald-100 border-0 border-t-0 whitespace-nowrap">No. Anggota</th>
-                        <th class="py-2.5 px-3 text-emerald-100 border-0 border-t-0 whitespace-nowrap">Nama Lengkap</th>
-                        <th class="py-2.5 px-3 text-emerald-100 border-0 border-t-0 whitespace-nowrap">NIK</th>
-                        <th class="py-2.5 px-3 text-emerald-100 border-0 border-t-0 whitespace-nowrap">Tempat, Tanggal Lahir</th>
-                        <th class="py-2.5 px-3 text-emerald-100 border-0 border-t-0 whitespace-nowrap">No. HP / WA</th>
-                        <th class="py-2.5 px-3 text-right text-emerald-100 border-0 border-t-0 whitespace-nowrap">Total Saldo Simpanan</th>
-                        <th class="py-2.5 px-3 text-center w-32 text-emerald-100 border-0 border-t-0 whitespace-nowrap">Aksi</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100 text-slate-700 font-medium bg-white text-xs">
-                    @forelse ($anggota as $d)
-                        <tr class="hover:bg-slate-50/80 transition-colors group">
-                            <!-- No Index (Compact) -->
-                            <td class="py-2 px-3 text-center text-slate-400 font-bold whitespace-nowrap">
-                                <span class="w-5.5 h-5.5 rounded-md bg-slate-100 group-hover:bg-emerald-50 group-hover:text-emerald-700 group-hover:border group-hover:border-emerald-200 inline-flex items-center justify-center font-bold text-slate-600 transition text-[11px]">
-                                    {{ $loop->iteration + $anggota->firstItem() - 1 }}
-                                </span>
-                            </td>
-
-                            <!-- No. Anggota (Single Line) -->
-                            <td class="py-2 px-3 whitespace-nowrap">
-                                <span class="px-2 py-0.5 rounded-md text-[11px] font-black font-mono tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs">
-                                    {{ $d->no_anggota }}
-                                </span>
-                            </td>
-
-                            <!-- Nama Lengkap (Single Line, Clickable) -->
-                            <td class="py-2 px-3 whitespace-nowrap">
-                                <a href="{{ route('simpanan.show', Crypt::encrypt($d->no_anggota)) }}" 
-                                   class="font-bold text-slate-900 uppercase hover:text-emerald-700 transition">
-                                    {{ $d->nama_lengkap }}
-                                </a>
-                            </td>
-
-                            <!-- NIK (Dedicated Column, Single Line) -->
-                            <td class="py-2 px-3 font-mono text-slate-600 whitespace-nowrap">
-                                {{ $d->nik ?: '-' }}
-                            </td>
-
-                            <!-- Tempat, Tanggal Lahir (Dedicated Column, Single Line) -->
-                            <td class="py-2 px-3 text-slate-700 whitespace-nowrap">
-                                {{ $d->tempat_lahir ? $d->tempat_lahir . ', ' : '' }}{{ $d->tanggal_lahir ? DateToIndo($d->tanggal_lahir) : '-' }}
-                            </td>
-
-                            <!-- No. HP / WA (Dedicated Column, Single Line) -->
-                            <td class="py-2 px-3 font-mono text-slate-700 whitespace-nowrap">
-                                @if($d->no_hp)
-                                    <span class="inline-flex items-center gap-1.5">
-                                        <i class="ti ti-brand-whatsapp text-emerald-600 text-sm"></i>
-                                        <span>{{ $d->no_hp }}</span>
-                                    </span>
-                                @else
-                                    <span class="text-slate-400">-</span>
-                                @endif
-                            </td>
-
-                            <!-- Total Saldo Simpanan (Single Line, Right Aligned) -->
-                            <td class="py-2 px-3 text-right whitespace-nowrap">
-                                @if($d->jml_saldo && $d->jml_saldo > 0)
-                                    <span class="font-black font-mono text-emerald-700 text-xs sm:text-sm">
-                                        Rp {{ formatRupiah($d->jml_saldo) }}
-                                    </span>
-                                @else
-                                    <span class="font-bold font-mono text-slate-400 text-xs">
-                                        Rp 0
-                                    </span>
-                                @endif
-                            </td>
-
-                            <!-- Aksi (Compact Button) -->
-                            <td class="py-2 px-3 text-center whitespace-nowrap">
-                                @can('simpanan.create')
-                                    <a href="{{ route('simpanan.show', Crypt::encrypt($d->no_anggota)) }}" 
-                                       class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200/90 font-bold rounded-lg text-xs shadow-2xs transition-all duration-150 active:scale-95 cursor-pointer group/btn"
-                                       title="Buka Buku Simpanan">
-                                        <i class="ti ti-book-2 text-sm text-emerald-600 group-hover/btn:text-white transition"></i>
-                                        <span>Buku Simpanan</span>
-                                    </a>
-                                @endcan
-                            </td>
-                        </tr>
-                    @empty
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse whitespace-nowrap">
+                    <thead class="text-white font-bold uppercase tracking-wider text-[10px] border-t border-white/15" style="background-color: {{ $themeColor1 }};">
                         <tr>
-                            <td colspan="8" class="p-10 text-center whitespace-nowrap">
-                                <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center mx-auto mb-2 text-xl shadow-2xs">
-                                    <i class="ti ti-wallet-off"></i>
-                                </div>
-                                <h4 class="text-xs font-bold text-slate-800 mb-0.5">Data Simpanan Tidak Ditemukan</h4>
-                                <p class="text-[11px] text-slate-400 max-w-sm mx-auto">
-                                    Tidak ada data anggota simpanan yang cocok dengan kriteria pencarian Anda.
-                                </p>
-                                @if(Request('nama_lengkap'))
-                                    <div class="mt-3">
-                                        <a href="{{ route('simpanan.index') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition cursor-pointer">
-                                            <i class="ti ti-refresh text-xs"></i>
-                                            <span>Reset Pencarian</span>
-                                        </a>
-                                    </div>
-                                @endif
-                            </td>
+                            <th class="py-2 px-3 w-10 text-center text-emerald-100">No</th>
+                            <th class="py-2 px-3 text-emerald-100">No. Anggota</th>
+                            <th class="py-2 px-3 text-emerald-100">Nama Anggota</th>
+                            <th class="py-2 px-3 text-emerald-100">NIK</th>
+                            <th class="py-2 px-3 text-emerald-100">Tempat, Tanggal Lahir</th>
+                            <th class="py-2 px-3 text-emerald-100">No. HP</th>
+                            <th class="py-2 px-3 text-end text-emerald-100">Saldo (Rp)</th>
+                            <th class="py-2 px-3 text-center w-20 text-emerald-100">Aksi</th>
                         </tr>
-                    @endforelse
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-700 font-medium bg-white">
+                        @foreach($anggota as $d)
+                            @php($url = route('simpanan.show', Crypt::encrypt($d->no_anggota)))
+                            <tr class="hover:bg-slate-50/80 transition-colors group">
+                                <td class="py-1.5 px-3 text-center text-slate-400 font-bold">
+                                    {{ $anggota->firstItem() + $loop->index }}
+                                </td>
+                                <td class="py-1.5 px-3">
+                                    <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200/80 tabular-nums">
+                                        {{ $d->no_anggota }}
+                                    </span>
+                                </td>
+                                <td class="py-1.5 px-3">
+                                    <a href="{{ $url }}" class="font-bold text-slate-900 uppercase hover:text-emerald-700 transition">
+                                        {{ $d->nama_lengkap }}
+                                    </a>
+                                </td>
+                                <td class="py-1.5 px-3 text-slate-600 tabular-nums">{{ $d->nik ?: '-' }}</td>
+                                <td class="py-1.5 px-3 text-slate-600">
+                                    {{ $d->tempat_lahir ? $d->tempat_lahir . ', ' : '' }}{{ $d->tanggal_lahir ? DateToIndo($d->tanggal_lahir) : '-' }}
+                                </td>
+                                <td class="py-1.5 px-3 text-slate-600 tabular-nums">{{ $d->no_hp ?: '-' }}</td>
+                                <td class="py-1.5 px-3 text-end font-extrabold text-emerald-700 tabular-nums">
+                                    {{ formatRupiah($d->jml_saldo ?? 0) }}
+                                </td>
+                                <td class="py-1.5 px-3 text-center">
+                                    <a href="{{ $url }}"
+                                        class="w-[26px] h-[26px] rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/80 inline-flex items-center justify-center transition active:scale-95"
+                                        title="Buka Buku Simpanan">
+                                        <i class="ti ti-book-2 text-xs"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+
+            @if($anggota->hasPages() || $anggota->total() > 0)
+                <div class="px-4 py-3 border-t border-slate-200/80 bg-slate-50/50 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                    <div>
+                        Menampilkan <span class="font-bold text-slate-700">{{ $anggota->firstItem() ?? 0 }}</span> - <span class="font-bold text-slate-700">{{ $anggota->lastItem() ?? 0 }}</span> dari <span class="font-bold text-slate-700">{{ $anggota->total() }}</span> anggota
+                    </div>
+                    <nav class="flex gap-1 flex-wrap" aria-label="Halaman anggota">
+                        @foreach(array_unique([1, ...range(max(1,$anggota->currentPage()-2), min($anggota->lastPage(),$anggota->currentPage()+2)), $anggota->lastPage()]) as $page)
+                            @if(!$loop->first && $page > $previous + 1)
+                                <span class="px-1.5 py-1 text-slate-400">…</span>
+                            @endif
+                            <a class="h-[28px] min-w-[28px] px-2 rounded-md text-xs font-bold inline-flex items-center justify-center transition {{ $anggota->currentPage() === $page ? 'text-white shadow-2xs' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100' }}"
+                                @if($anggota->currentPage() === $page) style="background-color: {{ $themeColor1 }};" @endif
+                                href="{{ $anggota->url($page) }}"
+                                @click.prevent="const url = new URL($el.href); url.searchParams.set('view', viewMode); window.location.assign(url)">{{ $page }}</a>
+                            @php($previous = $page)
+                        @endforeach
+                    </nav>
+                </div>
+            @endif
         </div>
 
-        <!-- Pagination Section -->
-        <div class="px-5 py-3 bg-slate-50 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <!-- Pagination for Card Mode -->
+        <div x-show="viewMode === 'card'" x-cloak class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 pt-1">
             <div>
-                Menampilkan <span class="font-bold text-slate-800">{{ $anggota->firstItem() ?? 0 }}</span> - <span class="font-bold text-slate-800">{{ $anggota->lastItem() ?? 0 }}</span> dari <span class="font-bold text-slate-800">{{ $anggota->total() }}</span> anggota
+                Menampilkan <span class="font-bold text-slate-700">{{ $anggota->firstItem() ?? 0 }}</span> - <span class="font-bold text-slate-700">{{ $anggota->lastItem() ?? 0 }}</span> dari <span class="font-bold text-slate-700">{{ $anggota->total() }}</span> anggota
             </div>
-            <div>
-                {{ $anggota->links() }}
-            </div>
+            <nav class="flex gap-1 flex-wrap" aria-label="Halaman anggota">
+                @foreach(array_unique([1, ...range(max(1,$anggota->currentPage()-2), min($anggota->lastPage(),$anggota->currentPage()+2)), $anggota->lastPage()]) as $page)
+                    @if(!$loop->first && $page > $previousCard + 1)
+                        <span class="px-1.5 py-1 text-slate-400">…</span>
+                    @endif
+                    <a class="h-[28px] min-w-[28px] px-2 rounded-md text-xs font-bold inline-flex items-center justify-center transition {{ $anggota->currentPage() === $page ? 'text-white shadow-2xs' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100' }}"
+                        @if($anggota->currentPage() === $page) style="background-color: {{ $themeColor1 }};" @endif
+                        href="{{ $anggota->url($page) }}"
+                        @click.prevent="const url = new URL($el.href); url.searchParams.set('view', viewMode); window.location.assign(url)">{{ $page }}</a>
+                    @php($previousCard = $page)
+                @endforeach
+            </nav>
         </div>
-    </div>
+    @endif
 
 </div>
 @endsection

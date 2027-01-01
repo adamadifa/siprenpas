@@ -2,58 +2,56 @@
 @section('titlepage', 'Program Kerja')
 
 @section('content')
-<div class="space-y-6">
+@php
+    $themeColor1 = $general_setting->theme_color_1 ?? '#0a5c41';
+@endphp
+<div class="space-y-4">
 
     <!-- ================= 1. PAGE HEADER & BREADCRUMB ================= -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <!-- Title & Subtitle -->
-        <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl shrink-0 font-bold border border-emerald-200 shadow-2xs">
-                <i class="ti ti-notebook"></i>
-            </div>
-            <div>
-                <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-                    Program Kerja
-                </h1>
-                <p class="text-xs text-slate-500 font-medium">
-                    Manajemen rencana dan target capaian program kerja tahun ajaran 
-                    <span class="inline-flex items-center gap-1 font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/80">
-                        <i class="ti ti-calendar text-xs"></i>
-                        {{ $ta_aktif->tahun_ajaran ?? 'Aktif' }}
-                    </span>
-                </p>
-            </div>
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-0.5">
+        <div>
+            <h1 class="text-lg sm:text-xl font-extrabold text-slate-800 tracking-tight flex items-center gap-2">
+                <i class="ti ti-notebook text-xl" style="color: {{ $themeColor1 }};"></i>
+                <span>Program Kerja</span>
+            </h1>
+            <p class="text-[11px] text-slate-500 mt-0.5">
+                Manajemen rencana dan target capaian program kerja tahun ajaran
+                <span class="inline-flex items-center gap-1 font-bold px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200/80 tabular-nums" style="color: {{ $themeColor1 }};">
+                    <i class="ti ti-calendar text-xs"></i>
+                    {{ $ta_aktif->tahun_ajaran ?? 'Aktif' }}
+                </span>
+            </p>
         </div>
 
-        <!-- Breadcrumb & Top Actions -->
-        <div class="flex flex-col md:items-end gap-2.5">
-            <nav class="flex items-center text-xs text-slate-400 font-medium">
+        <div class="flex flex-col md:items-end gap-2">
+            <nav class="flex items-center text-[11px] text-slate-400 font-medium">
                 <a href="{{ route('dashboard.index') }}" class="hover:text-slate-700 transition flex items-center gap-1">
-                    <i class="ti ti-home text-sm"></i>
+                    <i class="ti ti-home text-xs"></i>
                     <span>Dashboard</span>
                 </a>
-                <span class="mx-2 text-slate-300">/</span>
+                <span class="mx-1.5 text-slate-300">/</span>
                 <span class="text-slate-500">MSDM & Layanan</span>
-                <span class="mx-2 text-slate-300">/</span>
-                <span class="font-bold text-slate-800">Program Kerja</span>
+                <span class="mx-1.5 text-slate-300">/</span>
+                <span class="font-bold text-slate-700">Program Kerja</span>
             </nav>
 
             <div class="flex flex-wrap items-center gap-2">
                 @can('agendakegiatan.create')
-                    <button type="button" 
+                    <button type="button"
                             id="btncreateProgramKerja"
-                            class="inline-flex items-center gap-1.5 px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs shadow-xs transition active:scale-95 cursor-pointer">
+                            style="background-color: {{ $themeColor1 }};"
+                            class="inline-flex items-center gap-1.5 h-[34px] px-3.5 text-white font-semibold rounded-lg text-xs shadow-xs hover:opacity-90 transition active:scale-95 cursor-pointer">
                         <i class="ti ti-plus text-sm"></i>
                         <span>Tambah Program Kerja</span>
                     </button>
                 @endcan
 
                 @if(auth()->check() && auth()->user()->hasRole('super admin'))
-                    <form method="POST" action="{{ route('programkerja.reset') }}" class="inline-block m-0" id="formResetProgramKerja">
+                    <form method="POST" action="{{ route('programkerja.reset') }}" class="inline-flex m-0 p-0" id="formResetProgramKerja">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" 
-                                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white font-bold rounded-lg text-xs border border-rose-200 transition active:scale-95 cursor-pointer btn-reset-confirm"
+                        <button type="submit"
+                                class="inline-flex items-center gap-1.5 h-[34px] px-3 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded-lg text-xs border border-rose-200 transition active:scale-95 cursor-pointer btn-reset-confirm"
                                 title="Reset semua data program kerja">
                             <i class="ti ti-rotate text-sm"></i>
                             <span>Reset</span>
@@ -66,13 +64,13 @@
 
     <!-- ================= 2. FILTER & SEARCH TOOLBAR ================= -->
     <form action="{{ route('programkerja.index') }}" method="GET" id="myForm" class="w-full">
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 {{ $user->hasRole(['super admin', 'pimpinan pesantren', 'sekretaris']) ? 'lg:grid-cols-6' : 'lg:grid-cols-3' }} gap-2.5 sm:gap-3 w-full items-center">
-            
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 {{ $user->hasRole(['super admin', 'pimpinan pesantren', 'sekretaris']) ? 'lg:grid-cols-6' : 'lg:grid-cols-3' }} gap-2 w-full items-center">
+
             @if ($user->hasRole(['super admin', 'pimpinan pesantren', 'sekretaris']))
                 <!-- Unit Filter -->
                 <div class="relative">
-                    <i class="ti ti-building absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none"></i>
-                    <select name="kode_unit" id="kode_unit" class="w-full pl-9 pr-8 py-2.5 text-xs sm:text-sm bg-white border border-slate-300/90 rounded-lg text-slate-700 font-medium shadow-xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                    <i class="ti ti-building absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none z-10"></i>
+                    <select name="kode_unit" id="kode_unit" class="w-full h-[38px] pl-9 pr-8 text-xs bg-white border border-slate-200 rounded-lg text-slate-700 font-medium appearance-none shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-slate-200 focus:border-slate-400 transition cursor-pointer">
                         <option value="">Semua Unit</option>
                         @foreach ($unit as $u)
                             <option value="{{ $u->kode_unit }}" {{ request('kode_unit') == $u->kode_unit ? 'selected' : '' }}>
@@ -80,12 +78,13 @@
                             </option>
                         @endforeach
                     </select>
+                    <i class="ti ti-chevron-down text-xs text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                 </div>
 
                 <!-- Departemen Filter -->
                 <div class="relative">
-                    <i class="ti ti-sitemap absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none"></i>
-                    <select name="kode_dept" id="kode_dept" class="w-full pl-9 pr-8 py-2.5 text-xs sm:text-sm bg-white border border-slate-300/90 rounded-lg text-slate-700 font-medium shadow-xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                    <i class="ti ti-sitemap absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none z-10"></i>
+                    <select name="kode_dept" id="kode_dept" class="w-full h-[38px] pl-9 pr-8 text-xs bg-white border border-slate-200 rounded-lg text-slate-700 font-medium appearance-none shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-slate-200 focus:border-slate-400 transition cursor-pointer">
                         <option value="">Semua Departemen</option>
                         @if (!empty(request('kode_unit')))
                             @foreach ($departemen as $d)
@@ -95,12 +94,13 @@
                             @endforeach
                         @endif
                     </select>
+                    <i class="ti ti-chevron-down text-xs text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                 </div>
 
                 <!-- Jabatan Filter -->
                 <div class="relative">
-                    <i class="ti ti-briefcase absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none"></i>
-                    <select name="kode_jabatan" id="kode_jabatan" class="w-full pl-9 pr-8 py-2.5 text-xs sm:text-sm bg-white border border-slate-300/90 rounded-lg text-slate-700 font-medium shadow-xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                    <i class="ti ti-briefcase absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none z-10"></i>
+                    <select name="kode_jabatan" id="kode_jabatan" class="w-full h-[38px] pl-9 pr-8 text-xs bg-white border border-slate-200 rounded-lg text-slate-700 font-medium appearance-none shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-slate-200 focus:border-slate-400 transition cursor-pointer">
                         <option value="">Semua Jabatan</option>
                         @if (!empty(request('kode_unit')) && !empty(request('kode_dept')))
                             @foreach ($jabatan as $j)
@@ -110,93 +110,99 @@
                             @endforeach
                         @endif
                     </select>
+                    <i class="ti ti-chevron-down text-xs text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                 </div>
             @endif
 
             <!-- Tahun Ajaran Filter -->
             <div class="relative">
-                <i class="ti ti-calendar-event absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none"></i>
-                <select name="kode_ta" id="kode_ta" class="w-full pl-9 pr-8 py-2.5 text-xs sm:text-sm bg-white border border-slate-300/90 rounded-lg text-slate-700 font-medium shadow-xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                <i class="ti ti-calendar-event absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none z-10"></i>
+                <select name="kode_ta" id="kode_ta" class="w-full h-[38px] pl-9 pr-8 text-xs bg-white border border-slate-200 rounded-lg text-slate-700 font-medium appearance-none shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-slate-200 focus:border-slate-400 transition cursor-pointer">
                     @foreach ($tahunajaran as $d)
                         <option value="{{ $d->kode_ta }}" {{ (request('kode_ta') == $d->kode_ta || ($ta_aktif && $ta_aktif->kode_ta == $d->kode_ta && !request()->has('kode_ta'))) ? 'selected' : '' }}>
                             TA {{ $d->tahun_ajaran }}
                         </option>
                     @endforeach
                 </select>
+                <i class="ti ti-chevron-down text-xs text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
             </div>
 
             <!-- Search Input -->
             <div class="relative">
-                <i class="ti ti-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none"></i>
-                <input type="text" 
-                       name="programkerja_search" 
-                       value="{{ request('programkerja_search') }}" 
-                       placeholder="Cari program kerja..." 
-                       class="w-full pl-9 pr-3.5 py-2.5 text-xs sm:text-sm bg-white border border-slate-300/90 rounded-lg text-slate-700 font-medium shadow-xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition placeholder-slate-400">
+                <i class="ti ti-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none"></i>
+                <input type="text"
+                       name="programkerja_search"
+                       value="{{ request('programkerja_search') }}"
+                       placeholder="Cari program kerja..."
+                       class="w-full h-[38px] pl-9 pr-3 text-xs bg-white border border-slate-200 rounded-lg text-slate-700 font-medium shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-slate-200 focus:border-slate-400 transition placeholder-slate-400">
             </div>
 
             <!-- Action Buttons (Cari, Cetak, Reset) -->
-            <div class="flex items-center gap-2">
-                <button type="submit" 
-                        name="cari" 
-                        value="1" 
-                        class="flex-1 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-lg shadow-xs transition inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 whitespace-nowrap"
+            <div class="flex items-center gap-1.5">
+                <button type="submit"
+                        name="cari"
+                        value="1"
+                        style="background-color: {{ $themeColor1 }};"
+                        class="flex-1 h-[38px] px-4 text-white font-semibold text-xs rounded-lg shadow-2xs hover:opacity-90 transition inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 whitespace-nowrap"
                         title="Terapkan Filter">
-                    <i class="ti ti-search text-base"></i>
+                    <i class="ti ti-search text-sm"></i>
                     <span>Cari</span>
                 </button>
-                <button type="button" 
-                        id="cetakButton" 
-                        class="py-2.5 px-3 bg-white hover:bg-slate-50 text-slate-700 hover:text-emerald-700 border border-slate-300/90 font-bold rounded-lg text-xs sm:text-sm shadow-xs transition inline-flex items-center justify-center cursor-pointer active:scale-95 shrink-0"
+                <button type="button"
+                        id="cetakButton"
+                        class="h-[38px] w-[38px] bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-bold rounded-lg text-xs shadow-2xs transition inline-flex items-center justify-center cursor-pointer active:scale-95 shrink-0"
                         title="Cetak Laporan Program Kerja">
-                    <i class="ti ti-printer text-base"></i>
+                    <i class="ti ti-printer text-sm"></i>
                 </button>
                 @if(request('kode_unit') || request('kode_dept') || request('kode_jabatan') || request('programkerja_search') || (request('kode_ta') && request('kode_ta') != ($ta_aktif->kode_ta ?? '')))
-                    <a href="{{ route('programkerja.index') }}" class="py-2.5 px-3 bg-white hover:bg-slate-100 text-slate-600 border border-slate-300/90 rounded-lg font-semibold text-xs sm:text-sm transition inline-flex items-center justify-center shrink-0 shadow-xs" title="Reset Filter">
-                        <i class="ti ti-refresh text-base"></i>
+                    <a href="{{ route('programkerja.index') }}"
+                       class="h-[38px] w-[38px] bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 rounded-lg font-semibold text-xs transition inline-flex items-center justify-center shrink-0 shadow-2xs"
+                       title="Reset Filter">
+                        <i class="ti ti-refresh text-sm"></i>
                     </a>
                 @endif
             </div>
-
         </div>
     </form>
 
     <!-- ================= 3. DATA TABLE CONTAINER ================= -->
-    <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
+    <div class="bg-white border border-slate-200/90 rounded-xl shadow-xs overflow-hidden">
         <!-- Table Header Bar -->
-        <div class="px-4 py-2.5 bg-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white">
+        <div class="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white"
+             style="background-color: {{ $themeColor1 }};">
             <div class="flex items-center gap-2">
-                <div class="w-6 h-6 rounded-lg bg-white/20 text-white flex items-center justify-center text-xs font-bold border border-white/20 shadow-2xs">
+                <div class="w-6 h-6 rounded-md bg-white/15 text-white flex items-center justify-center text-xs border border-white/20">
                     <i class="ti ti-list"></i>
                 </div>
                 <h3 class="text-xs sm:text-sm font-bold text-white tracking-tight">Daftar Agenda & Target Program Kerja</h3>
             </div>
-            <div class="text-[11px] font-semibold text-emerald-100">
+            <div class="text-[11px] font-semibold text-white/85 tabular-nums">
                 Total: <span class="font-bold text-white">{{ count($programkerja) }}</span> Program Terdaftar
             </div>
         </div>
 
         <!-- Table -->
-        <div class="overflow-x-auto bg-emerald-900">
-            <table class="w-full text-left text-xs border-0 border-collapse">
-                <thead class="bg-emerald-900 text-white font-bold uppercase tracking-wider text-[10.5px] border-0 border-t border-b border-emerald-950/80">
-                    <tr class="border-0">
-                        <th class="py-2 px-3 w-12 text-center text-emerald-100 whitespace-nowrap">No.</th>
-                        <th class="py-2 px-3 text-emerald-100 min-w-[240px]">Program Kerja</th>
-                        <th class="py-2 px-3 text-emerald-100 min-w-[280px]">Target Pencapaian</th>
-                        <th class="py-2 px-3 text-center text-emerald-100 whitespace-nowrap">Unit Kerja</th>
-                        <th class="py-2 px-3 text-center text-emerald-100 whitespace-nowrap">Departemen</th>
-                        <th class="py-2 px-3 text-center text-emerald-100 whitespace-nowrap">Jabatan</th>
-                        <th class="py-2 px-3 text-center w-24 text-emerald-100 whitespace-nowrap">Aksi</th>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+                <thead class="text-white font-bold uppercase tracking-wider text-[10px] border-b border-black/15"
+                       style="background-color: {{ $themeColor1 }};">
+                    <tr>
+                        <th class="py-2 px-3 w-12 text-center text-white/85 whitespace-nowrap">No.</th>
+                        <th class="py-2 px-3 text-white/85 min-w-[240px]">Program Kerja</th>
+                        <th class="py-2 px-3 text-white/85 min-w-[280px]">Target Pencapaian</th>
+                        <th class="py-2 px-3 text-center text-white/85 whitespace-nowrap">Unit Kerja</th>
+                        <th class="py-2 px-3 text-center text-white/85 whitespace-nowrap">Departemen</th>
+                        <th class="py-2 px-3 text-center text-white/85 whitespace-nowrap">Jabatan</th>
+                        <th class="py-2 px-3 text-center w-24 text-white/85 whitespace-nowrap">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 text-slate-700 font-medium bg-white text-xs">
                     @forelse ($programkerja as $d)
                         <tr class="hover:bg-slate-50/80 transition-colors">
-                            <td class="py-2 px-3 text-center whitespace-nowrap font-mono text-slate-500 font-bold">
+                            <td class="py-1.5 px-3 text-center whitespace-nowrap text-slate-400 font-semibold text-[11px] tabular-nums">
                                 {{ $loop->iteration }}
                             </td>
-                            <td class="py-2 px-3">
+                            <td class="py-1.5 px-3">
                                 <div class="font-bold text-slate-900 leading-snug">
                                     {{ $d->program_kerja }}
                                 </div>
@@ -207,44 +213,45 @@
                                     </div>
                                 @endif
                             </td>
-                            <td class="py-2 px-3 leading-snug text-slate-800 font-medium whitespace-pre-line">
-                                <div class="bg-slate-50/70 p-2 rounded-lg border border-slate-100 text-xs">
+                            <td class="py-1.5 px-3 leading-snug text-slate-800 font-medium whitespace-pre-line">
+                                <div class="bg-slate-50/80 p-2 rounded-lg border border-slate-100 text-xs">
                                     {!! $d->target_pencapaian !!}
                                 </div>
                             </td>
-                            <td class="py-2 px-3 text-center whitespace-nowrap">
-                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                            <td class="py-1.5 px-3 text-center whitespace-nowrap">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
                                     {{ $d->nama_unit ?? 'UMUM' }}
                                 </span>
                             </td>
-                            <td class="py-2 px-3 text-center whitespace-nowrap">
-                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                            <td class="py-1.5 px-3 text-center whitespace-nowrap">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums">
                                     {{ $d->kode_dept }}
                                 </span>
                             </td>
-                            <td class="py-2 px-3 text-center whitespace-nowrap">
-                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 text-teal-800 border border-teal-200">
+                            <td class="py-1.5 px-3 text-center whitespace-nowrap">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
                                     {{ $d->nama_jabatan }}
                                 </span>
                             </td>
-                            <td class="py-2 px-3 text-center whitespace-nowrap">
+                            <td class="py-1.5 px-3 text-center whitespace-nowrap">
                                 <div class="inline-flex items-center gap-1">
                                     @can('programkerja.edit')
-                                        <button type="button" 
-                                                class="btnEdit inline-flex items-center justify-center w-6.5 h-6.5 rounded-md bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-200 font-bold transition-all duration-150 active:scale-95 cursor-pointer shadow-2xs"
-                                                id="{{ Crypt::encrypt($d->kode_program_kerja) }}" 
+                                        <button type="button"
+                                                class="btnEdit inline-flex items-center justify-center w-[26px] h-[26px] rounded-md bg-amber-50 hover:bg-amber-100 text-amber-600 border border-amber-200/70 transition active:scale-95 cursor-pointer"
+                                                id="{{ Crypt::encrypt($d->kode_program_kerja) }}"
                                                 title="Edit Program Kerja">
                                             <i class="ti ti-edit text-xs"></i>
                                         </button>
                                     @endcan
                                     @can('agendakegiatan.delete')
-                                        <form method="POST" 
-                                              action="{{ route('programkerja.delete', Crypt::encrypt($d->kode_program_kerja)) }}" 
-                                              class="inline-block m-0 deleteform">
+                                        <form method="POST"
+                                              action="{{ route('programkerja.delete', Crypt::encrypt($d->kode_program_kerja)) }}"
+                                              class="inline-flex m-0 p-0 deleteform">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" 
-                                                    class="delete-confirm inline-flex items-center justify-center w-6.5 h-6.5 rounded-md bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 font-bold transition-all duration-150 active:scale-95 cursor-pointer shadow-2xs"
+                                            <button type="button"
+                                                    class="delete-confirm inline-flex items-center justify-center w-[26px] h-[26px] rounded-md bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/70 transition active:scale-95 cursor-pointer"
+                                                    data-nama="{{ $d->program_kerja }}"
                                                     title="Hapus Program Kerja">
                                                 <i class="ti ti-trash text-xs"></i>
                                             </button>
@@ -257,7 +264,7 @@
                         <tr>
                             <td colspan="7" class="py-10 px-4 text-center bg-white">
                                 <div class="flex flex-col items-center justify-center max-w-sm mx-auto">
-                                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-2 border border-emerald-100 shadow-2xs">
+                                    <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-400 flex items-center justify-center text-xl mb-2 border border-slate-200">
                                         <i class="ti ti-notebook-off"></i>
                                     </div>
                                     @if ($user->hasRole(['super admin', 'pimpinan pesantren', 'sekretaris']) && empty(request('kode_dept')))
@@ -271,8 +278,9 @@
                                             Tidak ada program kerja yang sesuai dengan kriteria filter yang dipilih.
                                         </p>
                                         @can('agendakegiatan.create')
-                                            <button type="button" 
-                                                    class="btncreateProgramKerjaDirect inline-flex items-center gap-1 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs shadow-xs transition active:scale-95 cursor-pointer">
+                                            <button type="button"
+                                                    style="background-color: {{ $themeColor1 }};"
+                                                    class="btncreateProgramKerjaDirect inline-flex items-center gap-1 h-[32px] px-3 text-white font-bold rounded-lg text-xs shadow-xs hover:opacity-90 transition active:scale-95 cursor-pointer">
                                                 <i class="ti ti-plus text-xs"></i>
                                                 <span>Tambah Program Kerja</span>
                                             </button>
@@ -290,7 +298,7 @@
 </div>
 
 <!-- Modal Container -->
-<x-modal-form id="mdlProgramkerja" size="" show="loadProgramkerja" title="" />
+<x-modal-form id="mdlProgramkerja" size="modal-lg" show="loadProgramkerja" title="" icon="ti ti-notebook" />
 
 @endsection
 
@@ -298,8 +306,9 @@
 <script>
     $(function() {
         const loadingSpinner = `
-            <div class="flex items-center justify-center p-8">
-                <div class="w-8 h-8 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin"></div>
+            <div class="p-10 text-center bg-white">
+                <div class="w-8 h-8 border-2 border-t-transparent rounded-full animate-spin mx-auto mb-2" style="border-color: {{ $themeColor1 }}; border-top-color: transparent;"></div>
+                <div class="text-xs font-semibold text-slate-600">Memuat Form...</div>
             </div>
         `;
 
@@ -391,23 +400,30 @@
             $("#loadProgramkerja").load('/programkerja/' + id + '/edit');
         });
 
-        // Reset Confirmation
-        $(document).on('click', '.btn-reset-confirm', function(event) {
-            var form = $(this).closest("form");
-            event.preventDefault();
-            Swal.fire({
-                title: `Reset Semua Program Kerja?`,
-                text: "Seluruh data program kerja akan dihapus secara permanen dari sistem!",
-                icon: "warning",
-                showCancelButton: true,
-                confirmButtonColor: "#e11d48",
-                cancelButtonColor: "#64748b",
-                confirmButtonText: "Ya, Reset Semua!",
-                cancelButtonText: "Batal"
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    form.submit();
-                }
+        // Delete Single Confirmation (V2)
+        $(document).on('click', '.delete-confirm', function(e) {
+            e.preventDefault();
+            const form = $(this).closest("form");
+            const nama = $(this).data("nama") || "program kerja ini";
+            window.showDeleteConfirm({
+                title: 'Hapus Program Kerja?',
+                message: 'Data program kerja ini akan dihapus secara permanen.',
+                itemName: nama,
+                confirmText: 'Ya, Hapus',
+                onConfirm: () => form.get(0).submit()
+            });
+        });
+
+        // Reset Confirmation (V2)
+        $(document).on('click', '.btn-reset-confirm', function(e) {
+            e.preventDefault();
+            const form = $(this).closest("form");
+            window.showDeleteConfirm({
+                title: 'Reset Semua Program Kerja?',
+                message: 'Seluruh data program kerja akan dihapus secara permanen dari sistem.',
+                itemName: 'Semua Data Program Kerja',
+                confirmText: 'Ya, Reset Semua',
+                onConfirm: () => form.get(0).submit()
             });
         });
     });

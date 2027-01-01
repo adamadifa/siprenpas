@@ -8,7 +8,7 @@
         font-family: Verdana, Geneva, Tahoma, sans-serif;
         font-size: 20px;
         text-align: center;
-        color: #005e2f
+        color: {{ $general_setting->theme_color_1 ?? $pengaturan->theme_color_1 ?? '#0a5c41' }}
     }
 
     .judul2 {
@@ -51,7 +51,7 @@
         padding: 4px;
         text-align: center;
         font-size: 12px;
-        background-color: green;
+        background-color: {{ $general_setting->theme_color_1 ?? $pengaturan->theme_color_1 ?? '#0a5c41' }};
         color: white;
     }
 

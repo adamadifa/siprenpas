@@ -1,161 +1,148 @@
-<form action="{{ route('agenda.update', ['id' => Crypt::encrypt($agenda->id)]) }}" id="formEditAgenda" method="POST" class="space-y-4" novalidate>
+@php
+    $themeColor1 = $general_setting->theme_color_1 ?? '#0a5c41';
+@endphp
+
+<form action="{{ route('agenda.update', ['id' => Crypt::encrypt($agenda->id)]) }}" id="formEditAgenda" method="POST" class="space-y-3 v2-validate" novalidate>
     @csrf
     @method('PUT')
 
-    <!-- Nama Agenda -->
-    <div class="space-y-1.5">
-        <label for="nama_agenda" class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-            <i class="ti ti-bookmark text-sm text-slate-400"></i>
-            <span>Nama Agenda <span class="text-rose-500 font-bold">*</span></span>
+    {{-- Nama Agenda --}}
+    <div class="field-group">
+        <label for="nama_agenda" class="block text-[11px] font-bold text-slate-700 mb-1">
+            Nama Agenda <span class="text-rose-500">*</span>
         </label>
         <div class="relative">
-            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-                <i class="ti ti-calendar-event text-base"></i>
-            </div>
-            <input type="text" 
-                   name="nama_agenda" 
-                   id="nama_agenda" 
+            <i class="ti ti-calendar-event text-sm text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input type="text"
+                   name="nama_agenda"
+                   id="nama_agenda"
+                   data-label="Nama Agenda"
                    value="{{ $agenda->nama_agenda }}"
                    placeholder="Contoh: Rapat Pleno Dewan Guru & Pengasuhan"
-                   class="w-full pl-9 pr-3.5 py-2.5 text-sm font-semibold text-slate-800 bg-white border border-slate-300 rounded-xl shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition"
+                   class="w-full h-[36px] pl-9 pr-3 text-xs font-semibold text-slate-800 bg-slate-50/70 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition"
                    required>
         </div>
     </div>
 
-    <!-- Tanggal Mulai & Tanggal Selesai -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-        <!-- Tanggal Mulai -->
-        <div class="space-y-1.5">
-            <label for="tanggal" class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                <i class="ti ti-calendar text-sm text-slate-400"></i>
-                <span>Tanggal Mulai <span class="text-rose-500 font-bold">*</span></span>
+    {{-- Tanggal Mulai & Tanggal Selesai --}}
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="field-group">
+            <label for="tanggal" class="block text-[11px] font-bold text-slate-700 mb-1">
+                Tanggal Mulai <span class="text-rose-500">*</span>
             </label>
             <div class="relative">
-                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-                    <i class="ti ti-calendar text-base"></i>
-                </div>
-                <input type="text" 
-                       name="tanggal" 
-                       id="tanggal" 
+                <i class="ti ti-calendar text-sm text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none z-10"></i>
+                <input type="text"
+                       name="tanggal"
+                       id="tanggal"
+                       data-label="Tanggal Mulai"
                        value="{{ $agenda->tanggal }}"
                        placeholder="YYYY-MM-DD"
-                       class="w-full pl-9 pr-3.5 py-2.5 text-sm font-semibold text-slate-800 bg-white border border-slate-300 rounded-xl shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition flatpickr-date"
+                       class="flatpickr-date w-full h-[36px] pl-9 pr-3 text-xs font-semibold text-slate-800 bg-slate-50/70 border border-slate-200 rounded-lg tabular-nums cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition"
                        required>
             </div>
         </div>
 
-        <!-- Tanggal Selesai -->
-        <div class="space-y-1.5">
-            <label for="tanggal_selesai" class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                <i class="ti ti-calendar-due text-sm text-slate-400"></i>
-                <span>Tanggal Selesai <span class="text-slate-400 font-normal text-[11px]">(Opsional)</span></span>
+        <div class="field-group">
+            <label for="tanggal_selesai" class="block text-[11px] font-bold text-slate-700 mb-1">
+                Tanggal Selesai <span class="text-slate-400 font-normal">(Opsional)</span>
             </label>
             <div class="relative">
-                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-                    <i class="ti ti-calendar-due text-base"></i>
-                </div>
-                <input type="text" 
-                       name="tanggal_selesai" 
-                       id="tanggal_selesai" 
+                <i class="ti ti-calendar-due text-sm text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none z-10"></i>
+                <input type="text"
+                       name="tanggal_selesai"
+                       id="tanggal_selesai"
                        value="{{ $agenda->tanggal_selesai ?? $agenda->tanggal }}"
                        placeholder="YYYY-MM-DD"
-                       class="w-full pl-9 pr-3.5 py-2.5 text-sm font-semibold text-slate-800 bg-white border border-slate-300 rounded-xl shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition flatpickr-date">
+                       class="flatpickr-date w-full h-[36px] pl-9 pr-3 text-xs font-semibold text-slate-800 bg-slate-50/70 border border-slate-200 rounded-lg tabular-nums cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition">
             </div>
         </div>
     </div>
 
-    <!-- Jam Mulai & Jam Selesai -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-        <!-- Jam Mulai -->
-        <div class="space-y-1.5">
-            <label for="jam_mulai" class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                <i class="ti ti-clock text-sm text-slate-400"></i>
-                <span>Jam Mulai <span class="text-slate-400 font-normal text-[11px]">(Opsional)</span></span>
+    {{-- Jam Mulai & Jam Selesai --}}
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="field-group">
+            <label for="jam_mulai" class="block text-[11px] font-bold text-slate-700 mb-1">
+                Jam Mulai <span class="text-slate-400 font-normal">(Opsional)</span>
             </label>
             <div class="relative">
-                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-                    <i class="ti ti-clock text-base"></i>
-                </div>
-                <input type="text" 
-                       name="jam_mulai" 
-                       id="jam_mulai" 
+                <i class="ti ti-clock text-sm text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input type="text"
+                       name="jam_mulai"
+                       id="jam_mulai"
                        value="{{ $agenda->jam_mulai }}"
                        placeholder="Contoh: 08:00"
-                       class="w-full pl-9 pr-3.5 py-2.5 text-sm font-semibold text-slate-800 bg-white border border-slate-300 rounded-xl shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                       class="w-full h-[36px] pl-9 pr-3 text-xs font-semibold text-slate-800 bg-slate-50/70 border border-slate-200 rounded-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition">
             </div>
         </div>
 
-        <!-- Jam Selesai -->
-        <div class="space-y-1.5">
-            <label for="jam_selesai" class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                <i class="ti ti-clock-stop text-sm text-slate-400"></i>
-                <span>Jam Selesai <span class="text-slate-400 font-normal text-[11px]">(Opsional)</span></span>
+        <div class="field-group">
+            <label for="jam_selesai" class="block text-[11px] font-bold text-slate-700 mb-1">
+                Jam Selesai <span class="text-slate-400 font-normal">(Opsional)</span>
             </label>
             <div class="relative">
-                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-                    <i class="ti ti-clock-stop text-base"></i>
-                </div>
-                <input type="text" 
-                       name="jam_selesai" 
-                       id="jam_selesai" 
+                <i class="ti ti-clock-stop text-sm text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input type="text"
+                       name="jam_selesai"
+                       id="jam_selesai"
                        value="{{ $agenda->jam_selesai }}"
                        placeholder="Contoh: 11:30"
-                       class="w-full pl-9 pr-3.5 py-2.5 text-sm font-semibold text-slate-800 bg-white border border-slate-300 rounded-xl shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                       class="w-full h-[36px] pl-9 pr-3 text-xs font-semibold text-slate-800 bg-slate-50/70 border border-slate-200 rounded-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition">
             </div>
         </div>
     </div>
 
-    <!-- Tempat / Lokasi -->
-    <div class="space-y-1.5">
-        <label for="tempat" class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-            <i class="ti ti-map-pin text-sm text-slate-400"></i>
-            <span>Tempat / Lokasi <span class="text-slate-400 font-normal text-[11px]">(Opsional)</span></span>
+    {{-- Tempat / Lokasi --}}
+    <div class="field-group">
+        <label for="tempat" class="block text-[11px] font-bold text-slate-700 mb-1">
+            Tempat / Lokasi <span class="text-slate-400 font-normal">(Opsional)</span>
         </label>
         <div class="relative">
-            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-                <i class="ti ti-map-pin text-base"></i>
-            </div>
-            <input type="text" 
-                   name="tempat" 
-                   id="tempat" 
+            <i class="ti ti-map-pin text-sm text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input type="text"
+                   name="tempat"
+                   id="tempat"
                    value="{{ $agenda->tempat }}"
                    placeholder="Contoh: Aula Utama Pesantren Al Amin"
-                   class="w-full pl-9 pr-3.5 py-2.5 text-sm font-semibold text-slate-800 bg-white border border-slate-300 rounded-xl shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                   class="w-full h-[36px] pl-9 pr-3 text-xs font-semibold text-slate-800 bg-slate-50/70 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition">
         </div>
     </div>
 
-    <!-- Keterangan / Catatan -->
-    <div class="space-y-1.5">
-        <label for="keterangan" class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-            <i class="ti ti-notes text-sm text-slate-400"></i>
-            <span>Keterangan & Detail Agenda <span class="text-slate-400 font-normal text-[11px]">(Opsional)</span></span>
+    {{-- Keterangan / Catatan --}}
+    <div class="field-group">
+        <label for="keterangan" class="block text-[11px] font-bold text-slate-700 mb-1">
+            Keterangan &amp; Detail Agenda <span class="text-slate-400 font-normal">(Opsional)</span>
         </label>
-        <div class="relative">
-            <textarea name="keterangan" 
-                      id="keterangan" 
-                      rows="4" 
-                      placeholder="Tuliskan catatan tambahan, susunan acara ringkas, atau instruksi agenda..." 
-                      class="w-full p-3 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-xl placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition resize-y">{{ $agenda->keterangan }}</textarea>
-        </div>
+        <textarea name="keterangan"
+                  id="keterangan"
+                  rows="3"
+                  placeholder="Tuliskan catatan tambahan, susunan acara ringkas, atau instruksi agenda..."
+                  class="w-full p-2.5 text-xs font-medium text-slate-800 bg-slate-50/70 border border-slate-200 rounded-lg placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition resize-y">{{ $agenda->keterangan }}</textarea>
     </div>
 
-    <!-- Modal Footer Actions -->
-    <div class="pt-4 mt-6 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2.5">
+    {{-- Modal Footer Actions --}}
+    <div class="pt-3 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2">
         <div>
             @can('agenda.delete')
-                <button type="button" id="btnHapus" class="w-full sm:w-auto px-4 py-2.5 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white font-bold text-xs rounded-xl border border-rose-200 transition flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
-                    <i class="ti ti-trash text-base"></i>
-                    <span>Hapus Agenda</span>
+                <button type="button" id="btnHapus"
+                        class="w-full sm:w-auto h-[36px] px-3.5 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white font-bold text-xs rounded-lg border border-rose-200 transition inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                    <i class="ti ti-trash text-sm"></i>
+                    <span>Hapus</span>
                 </button>
             @endcan
         </div>
 
-        <div class="flex flex-col-reverse sm:flex-row sm:items-center gap-2.5">
-            <button type="button" class="w-full sm:w-auto px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition cursor-pointer active:scale-95" data-bs-dismiss="modal">
+        <div class="flex flex-col-reverse sm:flex-row sm:items-center gap-2">
+            <button type="button"
+                    class="w-full sm:w-auto h-[36px] px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-lg transition cursor-pointer"
+                    data-bs-dismiss="modal">
                 Batal
             </button>
-            <button type="submit" id="btnSimpan" class="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-2 cursor-pointer active:scale-95">
-                <i class="ti ti-device-floppy text-base"></i>
+            <button type="submit"
+                    id="btnSimpan"
+                    class="w-full sm:w-auto h-[36px] px-5 text-white font-bold text-xs rounded-lg shadow-xs hover:opacity-90 transition inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    style="background-color: {{ $themeColor1 }};">
+                <i class="ti ti-device-floppy text-sm"></i>
                 <span>Simpan Perubahan</span>
             </button>
         </div>
@@ -163,7 +150,7 @@
 </form>
 
 @can('agenda.delete')
-    <form id="formDeleteAgenda" action="{{ route('agenda.delete', ['id' => Crypt::encrypt($agenda->id)]) }}" method="POST" class="d-none">
+    <form id="formDeleteAgenda" action="{{ route('agenda.delete', ['id' => Crypt::encrypt($agenda->id)]) }}" method="POST" class="hidden">
         @csrf
         @method('DELETE')
     </form>
@@ -173,24 +160,24 @@
     $(function() {
         const form = $("#formEditAgenda");
 
-        // Init flatpickr for dates
         form.find(".flatpickr-date").flatpickr({
             dateFormat: "Y-m-d",
-            allowInput: true
+            allowInput: false
         });
 
         @can('agenda.delete')
             $("#btnHapus").click(function(e) {
                 e.preventDefault();
                 Swal.fire({
-                    title: 'Apakah Anda yakin?',
+                    title: 'Hapus Agenda?',
                     text: "Agenda ini akan dihapus secara permanen dari jadwal!",
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#e11d48',
                     cancelButtonColor: '#64748b',
                     confirmButtonText: 'Ya, Hapus!',
-                    cancelButtonText: 'Batal'
+                    cancelButtonText: 'Batal',
+                    reverseButtons: true
                 }).then((result) => {
                     if (result.isConfirmed) {
                         $("#formDeleteAgenda").submit();
@@ -199,116 +186,64 @@
             });
         @endcan
 
-        // Validation Rules Map
-        const validationRules = {
-            'nama_agenda': {
-                required: true,
-                message: 'Nama agenda wajib diisi'
-            },
-            'tanggal': {
-                required: true,
-                message: 'Tanggal mulai wajib diisi'
+        function setErr(el, msg) {
+            const group = el.closest('.field-group');
+            if (!group) return;
+            el.classList.add('border-rose-400', 'focus:border-rose-500', 'focus:ring-rose-500/20');
+            el.classList.remove('border-slate-200', 'focus:border-emerald-500', 'focus:ring-emerald-500/20');
+            let err = group.querySelector('.field-error-msg');
+            if (!err) {
+                err = document.createElement('p');
+                err.className = 'field-error-msg text-[11px] font-medium text-rose-500 mt-1 flex items-center gap-1';
+                group.appendChild(err);
             }
-        };
-
-        function showError(element, message) {
-            const $el = $(element);
-            const $container = $el.closest('.space-y-1\\.5').length ? $el.closest('.space-y-1\\.5') : ($el.closest('.space-y-1').length ? $el.closest('.space-y-1') : $el.parent());
-            
-            $el.addClass('border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/20')
-               .removeClass('border-slate-300 focus:ring-emerald-500/20 focus:border-emerald-600');
-            
-            // Left icon highlight
-            $el.siblings('.pointer-events-none').find('i').addClass('text-rose-500').removeClass('text-slate-400');
-            
-            // Remove existing error msg
-            $container.find('.error-msg').remove();
-            
-            // Append error message
-            $container.append(`
-                <p class="error-msg text-[11px] font-semibold text-rose-500 mt-1 flex items-center gap-1 animate-in fade-in duration-200">
-                    <i class="ti ti-alert-circle text-xs shrink-0"></i>
-                    <span>${message}</span>
-                </p>
-            `);
+            err.innerHTML = '<i class="ti ti-alert-circle text-xs shrink-0"></i><span>' + msg + '</span>';
         }
 
-        function clearError(element) {
-            const $el = $(element);
-            const $container = $el.closest('.space-y-1\\.5').length ? $el.closest('.space-y-1\\.5') : ($el.closest('.space-y-1').length ? $el.closest('.space-y-1') : $el.parent());
-            
-            $el.removeClass('border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/20')
-               .addClass('border-slate-300 focus:ring-emerald-500/20 focus:border-emerald-600');
-            
-            $el.siblings('.pointer-events-none').find('i').removeClass('text-rose-500').addClass('text-slate-400');
-            
-            $container.find('.error-msg').remove();
+        function clearErr(el) {
+            const group = el.closest('.field-group');
+            if (!group) return;
+            el.classList.remove('border-rose-400', 'focus:border-rose-500', 'focus:ring-rose-500/20');
+            el.classList.add('border-slate-200', 'focus:border-emerald-500', 'focus:ring-emerald-500/20');
+            const err = group.querySelector('.field-error-msg');
+            if (err) err.remove();
         }
 
-        function validateSingleField(el) {
-            const $el = $(el);
-            const name = $el.attr('name') || $el.attr('id');
-            const val = ($el.val() || '').toString().trim();
-
-            const rule = validationRules[name];
-            if (!rule) {
-                clearError($el);
-                return true;
-            }
-
-            if (rule.required && !val) {
-                showError($el, rule.message);
-                return false;
-            }
-
-            clearError($el);
-            return true;
-        }
-
-        // Realtime validation trigger
-        form.on('input change blur', 'input, select, textarea', function(e) {
-            const $this = $(this);
-            const hasError = $this.hasClass('border-rose-500');
-            const val = ($this.val() || '').toString().trim();
-            
-            if (e.type === 'blur' || val !== '' || hasError) {
-                validateSingleField(this);
-            }
-        });
-
-        // Form Submit Validation
-        form.on('submit', function(e) {
-            let isValid = true;
-            let firstInvalidEl = null;
-
-            Object.keys(validationRules).forEach(function(fieldName) {
-                const $el = form.find(`[name="${fieldName}"]`);
-                if ($el.length > 0 && $el.is(':visible')) {
-                    const valid = validateSingleField($el);
-                    if (!valid) {
-                        isValid = false;
-                        if (!firstInvalidEl) {
-                            firstInvalidEl = $el;
-                        }
-                    }
-                }
+        const formEl = form[0];
+        if (formEl) {
+            formEl.querySelectorAll('[required]').forEach(el => {
+                el.addEventListener('input', () => {
+                    if (el.value.trim()) clearErr(el);
+                });
+                el.addEventListener('change', () => {
+                    if (el.value.trim()) clearErr(el);
+                });
             });
 
-            if (!isValid) {
-                e.preventDefault();
-                if (firstInvalidEl) {
-                    firstInvalidEl.focus();
-                }
-                return false;
-            }
+            formEl.addEventListener('submit', function(e) {
+                let firstInvalid = null;
+                formEl.querySelectorAll('[required]').forEach(el => {
+                    if (!el.value.trim()) {
+                        const label = el.dataset.label || 'Field';
+                        setErr(el, label + ' wajib diisi.');
+                        if (!firstInvalid) firstInvalid = el;
+                    } else {
+                        clearErr(el);
+                    }
+                });
 
-            // Disable button & show spinner
-            const submitBtn = form.find('#btnSimpan');
-            submitBtn.html('<div class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></div> <span>Menyimpan...</span>');
-            setTimeout(function() {
-                submitBtn.prop('disabled', true);
-            }, 50);
-            return true;
-        });
+                if (firstInvalid) {
+                    e.preventDefault();
+                    firstInvalid.focus();
+                    return;
+                }
+
+                const submitBtn = form.find('#btnSimpan');
+                submitBtn.html('<div class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></div> <span>Menyimpan...</span>');
+                setTimeout(function() {
+                    submitBtn.prop('disabled', true);
+                }, 50);
+            });
+        }
     });
 </script>

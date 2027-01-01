@@ -26,7 +26,7 @@ class SimpananController extends Controller
         if (!empty($request->nama_lengkap)) {
             $query->where(function ($q) use ($request) {
                 $q->where('nama_lengkap', 'like', "%" . $request->nama_lengkap . "%")
-                    ->orWhere('no_anggota', 'like', "%" . $request->nama_lengkap . "%")
+                    ->orWhere('koperasi_anggota.no_anggota', 'like', "%" . $request->nama_lengkap . "%")
                     ->orWhere('nik', 'like', "%" . $request->nama_lengkap . "%")
                     ->orWhere('no_hp', 'like', "%" . $request->nama_lengkap . "%");
             });
@@ -79,7 +79,7 @@ class SimpananController extends Controller
         $query->join('koperasi_jenis_simpanan', 'koperasi_simpanan.kode_simpanan', '=', 'koperasi_jenis_simpanan.kode_simpanan');
         $query->leftJoin('users', 'koperasi_simpanan.id_petugas', '=', 'users.id');
         $query->where('no_anggota', $no_anggota);
-        $query->orderBy('created_at', 'asc')->get();
+        $query->orderBy('koperasi_simpanan.created_at', 'asc');
         if (isset($request->dari) and isset($request->sampai)) {
             $query->whereBetween('tanggal', [$request->dari, $request->sampai]);
         } else {
@@ -283,7 +283,9 @@ class SimpananController extends Controller
     public function cetakkwitansi($no_transaksi)
     {
         $no_transaksi = Crypt::decrypt($no_transaksi);
-        $data['transaksi'] = Simpanan::where('no_transaksi', $no_transaksi)
+        $data['transaksi'] = Simpanan::where('koperasi_simpanan.no_transaksi', $no_transaksi)
+            ->select('koperasi_simpanan.*', 'koperasi_anggota.nama_lengkap', 'koperasi_jenis_simpanan.jenis_simpanan as nama_simpanan')
+            ->leftJoin('koperasi_jenis_simpanan', 'koperasi_simpanan.kode_simpanan', '=', 'koperasi_jenis_simpanan.kode_simpanan')
             ->join('koperasi_anggota', 'koperasi_simpanan.no_anggota', '=', 'koperasi_anggota.no_anggota')
             ->first();
         return view('koperasi.simpanan.cetakkwitansi', $data);

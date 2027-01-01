@@ -1,126 +1,137 @@
-<form action="{{ route('programkerja.store') }}" id="formCreateProgramKerja" method="POST" class="space-y-4" novalidate>
+@php
+    $themeColor1 = $general_setting->theme_color_1 ?? '#0a5c41';
+@endphp
+<form action="{{ route('programkerja.store') }}" id="formCreateProgramKerja" method="POST" class="space-y-3 v2-validate" novalidate>
     @csrf
 
     <!-- Program Kerja -->
-    <div class="space-y-1.5">
-        <label for="program_kerja" class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-            <i class="ti ti-notebook text-sm text-slate-400"></i>
-            <span>Nama / Judul Program Kerja <span class="text-rose-500 font-bold">*</span></span>
+    <div class="field-group">
+        <label for="program_kerja_create" class="block text-[11px] font-bold text-slate-700 mb-1">
+            Nama / Judul Program Kerja <span class="text-rose-500">*</span>
         </label>
         <div class="relative">
-            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-                <i class="ti ti-file-text text-base"></i>
+            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10 transition-colors">
+                <i class="ti ti-notebook text-sm"></i>
             </div>
-            <input type="text" 
-                   name="program_kerja" 
-                   id="program_kerja" 
+            <input type="text"
+                   name="program_kerja"
+                   id="program_kerja_create"
                    placeholder="Contoh: Optimalisasi Kurikulum Bahasa Arab dan Tahfidz"
-                   class="w-full pl-9 pr-3.5 py-2.5 text-sm font-semibold text-slate-800 bg-white border border-slate-300 rounded-xl shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition"
-                   required>
+                   class="w-full h-[36px] pl-9 pr-3 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg placeholder:text-slate-400 placeholder:font-normal focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition">
         </div>
     </div>
 
     @if ($user->hasRole(['super admin', 'pimpinan pesantren', 'sekretaris']))
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <!-- Unit Kerja -->
-            <div class="space-y-1.5">
-                <label for="kode_unit" class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                    <i class="ti ti-building text-sm text-slate-400"></i>
-                    <span>Unit Kerja <span class="text-slate-400 font-normal text-[11px]">(Opsional)</span></span>
+            <div class="field-group">
+                <label for="kode_unit_pk_create" class="block text-[11px] font-bold text-slate-700 mb-1">
+                    Unit Kerja <span class="text-slate-400 font-normal">(Opsional)</span>
                 </label>
                 <div class="relative">
-                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-                        <i class="ti ti-building text-base"></i>
+                    <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10 transition-colors">
+                        <i class="ti ti-building text-sm"></i>
                     </div>
-                    <select name="kode_unit" id="kode_unit" class="w-full pl-9 pr-8 py-2.5 text-xs font-semibold text-slate-800 bg-white border border-slate-300 rounded-xl shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition">
+                    <select name="kode_unit" id="kode_unit_pk_create"
+                            class="w-full h-[36px] pl-9 pr-8 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg appearance-none focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition cursor-pointer">
                         <option value="">Semua / Umum</option>
                         @foreach ($unit as $u)
                             <option value="{{ $u->kode_unit }}">{{ strtoupper($u->nama_unit) }}</option>
                         @endforeach
                     </select>
+                    <i class="ti ti-chevron-down text-xs text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                 </div>
             </div>
 
             <!-- Departemen -->
-            <div class="space-y-1.5">
-                <label for="kode_dept" class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                    <i class="ti ti-sitemap text-sm text-slate-400"></i>
-                    <span>Departemen <span class="text-rose-500 font-bold">*</span></span>
+            <div class="field-group">
+                <label for="kode_dept_pk_create" class="block text-[11px] font-bold text-slate-700 mb-1">
+                    Departemen <span class="text-rose-500">*</span>
                 </label>
                 <div class="relative">
-                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-                        <i class="ti ti-sitemap text-base"></i>
+                    <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10 transition-colors">
+                        <i class="ti ti-sitemap text-sm"></i>
                     </div>
-                    <select name="kode_dept" id="kode_dept" class="w-full pl-9 pr-8 py-2.5 text-xs font-semibold text-slate-800 bg-white border border-slate-300 rounded-xl shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" required>
+                    <select name="kode_dept" id="kode_dept_pk_create"
+                            class="w-full h-[36px] pl-9 pr-8 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg appearance-none focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition cursor-pointer">
                         <option value="">-- Pilih Departemen --</option>
                         @foreach ($departemen as $d)
                             <option value="{{ $d->kode_dept }}">{{ strtoupper($d->nama_dept) }}</option>
                         @endforeach
                     </select>
+                    <i class="ti ti-chevron-down text-xs text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                 </div>
             </div>
 
             <!-- Jabatan -->
-            <div class="space-y-1.5">
-                <label for="kode_jabatan" class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                    <i class="ti ti-briefcase text-sm text-slate-400"></i>
-                    <span>Jabatan <span class="text-rose-500 font-bold">*</span></span>
+            <div class="field-group">
+                <label for="kode_jabatan_pk_create" class="block text-[11px] font-bold text-slate-700 mb-1">
+                    Jabatan <span class="text-rose-500">*</span>
                 </label>
                 <div class="relative">
-                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-                        <i class="ti ti-briefcase text-base"></i>
+                    <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10 transition-colors">
+                        <i class="ti ti-briefcase text-sm"></i>
                     </div>
-                    <select name="kode_jabatan" id="kode_jabatan" class="w-full pl-9 pr-8 py-2.5 text-xs font-semibold text-slate-800 bg-white border border-slate-300 rounded-xl shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition" required>
+                    <select name="kode_jabatan" id="kode_jabatan_pk_create"
+                            class="w-full h-[36px] pl-9 pr-8 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg appearance-none focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition cursor-pointer">
                         <option value="">-- Pilih Jabatan --</option>
                         @foreach ($jabatan as $j)
                             <option value="{{ $j->kode_jabatan }}">{{ strtoupper($j->nama_jabatan) }}</option>
                         @endforeach
                     </select>
+                    <i class="ti ti-chevron-down text-xs text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                 </div>
             </div>
         </div>
     @endif
 
     <!-- Target Pencapaian -->
-    <div class="space-y-1.5">
-        <label for="target_pencapaian" class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-            <i class="ti ti-target text-sm text-slate-400"></i>
-            <span>Target Pencapaian / Output <span class="text-rose-500 font-bold">*</span></span>
+    <div class="field-group">
+        <label for="target_pencapaian_create" class="block text-[11px] font-bold text-slate-700 mb-1">
+            Target Pencapaian / Output <span class="text-rose-500">*</span>
         </label>
         <div class="relative">
-            <textarea name="target_pencapaian" 
-                      id="target_pencapaian" 
-                      rows="4" 
-                      placeholder="Jelaskan target kuantitatif/kualitatif yang diharapkan (misal: 100% santri hafal juz 30, tersusunnya modul pembelajaran standar)..." 
-                      class="w-full p-3 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-xl placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition resize-y"
-                      required></textarea>
+            <div class="absolute top-2.5 left-0 pl-2.5 flex items-start pointer-events-none text-slate-400 z-10 transition-colors">
+                <i class="ti ti-target text-sm"></i>
+            </div>
+            <textarea name="target_pencapaian"
+                      id="target_pencapaian_create"
+                      rows="3"
+                      placeholder="Jelaskan target kuantitatif/kualitatif yang diharapkan..."
+                      class="w-full pl-9 pr-3 py-2 text-xs font-medium text-slate-800 bg-white border border-slate-200 rounded-lg placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition resize-y"></textarea>
         </div>
-        <p class="text-[11px] text-slate-400 font-medium">Uraikan sasaran capaian dan tolak ukur keberhasilan program ini.</p>
+        <p class="text-[10.5px] text-slate-400 mt-1 mb-0">Uraikan sasaran capaian dan tolok ukur keberhasilan program ini.</p>
     </div>
 
     <!-- Keterangan -->
-    <div class="space-y-1.5">
-        <label for="keterangan" class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-            <i class="ti ti-notes text-sm text-slate-400"></i>
-            <span>Keterangan & Catatan Tambahan <span class="text-rose-500 font-bold">*</span></span>
+    <div class="field-group">
+        <label for="keterangan_pk_create" class="block text-[11px] font-bold text-slate-700 mb-1">
+            Keterangan & Catatan Tambahan <span class="text-rose-500">*</span>
         </label>
         <div class="relative">
-            <textarea name="keterangan" 
-                      id="keterangan" 
-                      rows="3" 
-                      placeholder="Catatan pelaksanaan, periode waktu, strategi, atau informasi penunjang lainnya..." 
-                      class="w-full p-3 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-xl placeholder-slate-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition resize-y"
-                      required></textarea>
+            <div class="absolute top-2.5 left-0 pl-2.5 flex items-start pointer-events-none text-slate-400 z-10 transition-colors">
+                <i class="ti ti-notes text-sm"></i>
+            </div>
+            <textarea name="keterangan"
+                      id="keterangan_pk_create"
+                      rows="2"
+                      placeholder="Catatan pelaksanaan, periode waktu, atau informasi penunjang..."
+                      class="w-full pl-9 pr-3 py-2 text-xs font-medium text-slate-800 bg-white border border-slate-200 rounded-lg placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition resize-y"></textarea>
         </div>
     </div>
 
     <!-- Modal Footer Actions -->
-    <div class="pt-4 mt-6 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2.5">
-        <button type="button" class="w-full sm:w-auto px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition cursor-pointer active:scale-95" data-bs-dismiss="modal">
+    <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+        <button type="button"
+                data-bs-dismiss="modal"
+                class="h-[34px] px-4 rounded-lg border border-slate-200 bg-white text-xs font-bold text-slate-600 hover:bg-slate-50 transition cursor-pointer active:scale-95">
             Batal
         </button>
-        <button type="submit" id="btnSimpan" class="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-2 cursor-pointer active:scale-95">
-            <i class="ti ti-device-floppy text-base"></i>
+        <button type="submit"
+                id="btnSimpanPK"
+                style="background-color: {{ $themeColor1 }};"
+                class="h-[34px] px-4 rounded-lg text-white font-bold text-xs shadow-xs hover:opacity-90 transition inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
+            <i class="ti ti-device-floppy text-sm"></i>
             <span>Simpan Program Kerja</span>
         </button>
     </div>
@@ -128,197 +139,125 @@
 
 <script>
     $(function() {
-        const form = $("#formCreateProgramKerja");
+        const $form = $("#formCreateProgramKerja");
+        const $unit = $form.find('#kode_unit_pk_create');
+        const $dept = $form.find('#kode_dept_pk_create');
+        const $jabatan = $form.find('#kode_jabatan_pk_create');
 
-        // Validation Rules Map
-        const validationRules = {
-            'program_kerja': {
-                required: true,
-                message: 'Nama / Judul program kerja wajib diisi'
-            },
-            'target_pencapaian': {
-                required: true,
-                message: 'Target pencapaian program kerja wajib diisi'
-            },
-            'keterangan': {
-                required: true,
-                message: 'Keterangan program kerja wajib diisi'
-            },
-            'kode_dept': {
-                required: true,
-                message: 'Departemen wajib dipilih'
-            },
-            'kode_jabatan': {
-                required: true,
-                message: 'Jabatan wajib dipilih'
-            }
-        };
+        function clearErr(el) {
+            $(el).removeClass('border-rose-500 ring-1 ring-rose-500 focus:border-rose-500 focus:ring-rose-500/20');
+            $(el).closest('.relative').find('div').first().removeClass('text-rose-500').addClass('text-slate-400');
+            $(el).closest('.field-group').find('.field-error-msg').remove();
+        }
 
-        function showError(element, message) {
-            const $el = $(element);
-            const $container = $el.closest('.space-y-1\\.5').length ? $el.closest('.space-y-1\\.5') : ($el.closest('.space-y-1').length ? $el.closest('.space-y-1') : $el.parent());
-            
-            $el.addClass('border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/20')
-               .removeClass('border-slate-300 focus:ring-emerald-500/20 focus:border-emerald-600');
-            
-            // Left icon highlight
-            $el.siblings('.pointer-events-none').find('i').addClass('text-rose-500').removeClass('text-slate-400');
-            
-            // Remove existing error msg
-            $container.find('.error-msg').remove();
-            
-            // Append error message
-            $container.append(`
-                <p class="error-msg text-[11px] font-semibold text-rose-500 mt-1 flex items-center gap-1 animate-in fade-in duration-200">
-                    <i class="ti ti-alert-circle text-xs shrink-0"></i>
-                    <span>${message}</span>
+        function setErr(el, msg) {
+            $(el).addClass('border-rose-500 ring-1 ring-rose-500 focus:border-rose-500 focus:ring-rose-500/20');
+            $(el).closest('.relative').find('div').first().removeClass('text-slate-400').addClass('text-rose-500');
+            const $g = $(el).closest('.field-group');
+            $g.find('.field-error-msg').remove();
+            $g.append(`
+                <p class="field-error-msg text-[11px] font-semibold text-rose-600 mt-1 pl-1 flex items-center gap-1 mb-0">
+                    <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    <span>${msg}</span>
                 </p>
             `);
         }
 
-        function clearError(element) {
-            const $el = $(element);
-            const $container = $el.closest('.space-y-1\\.5').length ? $el.closest('.space-y-1\\.5') : ($el.closest('.space-y-1').length ? $el.closest('.space-y-1') : $el.parent());
-            
-            $el.removeClass('border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/20')
-               .addClass('border-slate-300 focus:ring-emerald-500/20 focus:border-emerald-600');
-            
-            $el.siblings('.pointer-events-none').find('i').removeClass('text-rose-500').addClass('text-slate-400');
-            
-            $container.find('.error-msg').remove();
-        }
-
-        function validateSingleField(el) {
-            const $el = $(el);
-            const name = $el.attr('name') || $el.attr('id');
-            const val = ($el.val() || '').toString().trim();
-
-            const rule = validationRules[name];
-            if (!rule) {
-                clearError($el);
-                return true;
-            }
-
-            if (rule.required && !val) {
-                showError($el, rule.message);
-                return false;
-            }
-
-            clearError($el);
-            return true;
-        }
-
-        // Realtime validation trigger
-        form.on('input change blur', 'input, select, textarea', function(e) {
-            const $this = $(this);
-            const hasError = $this.hasClass('border-rose-500');
-            const val = ($this.val() || '').toString().trim();
-            
-            if (e.type === 'blur' || val !== '' || hasError) {
-                validateSingleField(this);
-            }
-        });
-
-        // Dynamic Department & Jabatan Cascade
         function updateCascades() {
-            let kode_unit = form.find('#kode_unit').val();
-            let kode_dept = form.find('#kode_dept').val();
-
-            if (kode_unit === "" || kode_unit === null) {
-                return;
-            }
+            let kode_unit = $unit.val();
+            let kode_dept = $dept.val();
+            if (!kode_unit) return;
 
             $.ajax({
                 url: "{{ route('programkerja.get-karyawan-filter-options') }}",
                 type: "GET",
-                data: {
-                    kode_unit: kode_unit,
-                    kode_dept: kode_dept
-                },
+                data: { kode_unit: kode_unit, kode_dept: kode_dept },
                 success: function(response) {
-                    let deptSelect = form.find('#kode_dept');
-                    let activeDept = deptSelect.val();
-                    deptSelect.empty().append('<option value="">-- Pilih Departemen --</option>');
+                    let activeDept = $dept.val();
+                    $dept.empty().append('<option value="">-- Pilih Departemen --</option>');
                     response.departments.forEach(function(dept) {
                         let selected = activeDept === dept.kode_dept ? 'selected' : '';
-                        deptSelect.append(`<option value="${dept.kode_dept}" ${selected}>${dept.nama_dept.toUpperCase()}</option>`);
+                        $dept.append(`<option value="${dept.kode_dept}" ${selected}>${dept.nama_dept.toUpperCase()}</option>`);
                     });
 
-                    let jabSelect = form.find('#kode_jabatan');
-                    let activeJab = jabSelect.val();
-                    jabSelect.empty().append('<option value="">-- Pilih Jabatan --</option>');
-                    if (kode_dept !== "" && kode_dept !== null) {
+                    let activeJab = $jabatan.val();
+                    $jabatan.empty().append('<option value="">-- Pilih Jabatan --</option>');
+                    if (kode_dept) {
                         response.jabatans.forEach(function(jab) {
                             let selected = activeJab === jab.kode_jabatan ? 'selected' : '';
-                            jabSelect.append(`<option value="${jab.kode_jabatan}" ${selected}>${jab.nama_jabatan.toUpperCase()}</option>`);
+                            $jabatan.append(`<option value="${jab.kode_jabatan}" ${selected}>${jab.nama_jabatan.toUpperCase()}</option>`);
                         });
                     }
                 }
             });
         }
 
-        form.find('#kode_unit').on('change', function() {
-            form.find('#kode_dept').val('');
-            form.find('#kode_jabatan').val('');
+        $unit.on('change', function() {
+            $dept.val('');
+            $jabatan.val('');
             updateCascades();
         });
 
-        form.find('#kode_dept').on('change', function() {
-            let kode_unit = form.find('#kode_unit').val();
+        $dept.on('change', function() {
+            let kode_unit = $unit.val();
             let kode_dept = $(this).val();
-
+            clearErr(this);
             $.ajax({
                 url: "{{ route('programkerja.get-karyawan-filter-options') }}",
                 type: "GET",
-                data: {
-                    kode_unit: kode_unit,
-                    kode_dept: kode_dept
-                },
+                data: { kode_unit: kode_unit, kode_dept: kode_dept },
                 success: function(response) {
-                    let jabSelect = form.find('#kode_jabatan');
-                    let activeJab = jabSelect.val();
-                    jabSelect.empty().append('<option value="">-- Pilih Jabatan --</option>');
+                    let activeJab = $jabatan.val();
+                    $jabatan.empty().append('<option value="">-- Pilih Jabatan --</option>');
                     response.jabatans.forEach(function(jab) {
                         let selected = activeJab === jab.kode_jabatan ? 'selected' : '';
-                        jabSelect.append(`<option value="${jab.kode_jabatan}" ${selected}>${jab.nama_jabatan.toUpperCase()}</option>`);
+                        $jabatan.append(`<option value="${jab.kode_jabatan}" ${selected}>${jab.nama_jabatan.toUpperCase()}</option>`);
                     });
                 }
             });
         });
 
-        // Form Submit Validation
-        form.on('submit', function(e) {
-            let isValid = true;
-            let firstInvalidEl = null;
+        $form.on('input change', 'input, select, textarea', function() {
+            clearErr(this);
+        });
 
-            Object.keys(validationRules).forEach(function(fieldName) {
-                const $el = form.find(`[name="${fieldName}"]`);
-                if ($el.length > 0 && $el.is(':visible')) {
-                    const valid = validateSingleField($el);
-                    if (!valid) {
-                        isValid = false;
-                        if (!firstInvalidEl) {
-                            firstInvalidEl = $el;
-                        }
+        $form.on('submit', function(e) {
+            let $firstErr = null;
+            const checks = [
+                { sel: '#program_kerja_create', msg: 'Nama / Judul program kerja wajib diisi.' },
+                { sel: '#kode_dept_pk_create', msg: 'Departemen wajib dipilih.' },
+                { sel: '#kode_jabatan_pk_create', msg: 'Jabatan wajib dipilih.' },
+                { sel: '#target_pencapaian_create', msg: 'Target pencapaian wajib diisi.' },
+                { sel: '#keterangan_pk_create', msg: 'Keterangan program kerja wajib diisi.' }
+            ];
+
+            checks.forEach(function(item) {
+                const $el = $form.find(item.sel);
+                if ($el.length && $el.is(':visible')) {
+                    clearErr($el);
+                    if (!($el.val() || '').trim()) {
+                        setErr($el, item.msg);
+                        if (!$firstErr) $firstErr = $el;
                     }
                 }
             });
 
-            if (!isValid) {
+            if ($firstErr) {
                 e.preventDefault();
-                if (firstInvalidEl) {
-                    firstInvalidEl.focus();
-                }
+                $firstErr.focus();
                 return false;
             }
 
-            // Disable button & show spinner
-            const submitBtn = form.find('#btnSimpan');
-            submitBtn.html('<div class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></div> <span>Menyimpan...</span>');
-            setTimeout(function() {
-                submitBtn.prop('disabled', true);
-            }, 50);
-            return true;
+            const $btn = $form.find('#btnSimpanPK');
+            $btn.prop('disabled', true).addClass('opacity-75 cursor-not-allowed pointer-events-none').html(`
+                <svg class="animate-spin h-3.5 w-3.5 text-white shrink-0 inline-block" viewBox="0 0 24 24" fill="none">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                </svg>
+                <span>Menyimpan...</span>
+            `);
         });
     });
 </script>

@@ -1,244 +1,316 @@
 @extends('layouts.app')
 @section('titlepage', 'Laporan Koperasi')
 
+@php
+    $themeColor1 = $general_setting->theme_color_1 ?? '#0a5c41';
+@endphp
+
 @section('content')
+<div class="space-y-4">
 
-@section('navigasi')
-    <div class="card shadow-none bg-transparent border-0 mb-3">
-        <div class="card-body p-0">
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="avatar avatar-md bg-label-success rounded-circle d-flex align-items-center justify-content-center">
-                        <i class="ti ti-printer fs-3"></i>
-                    </div>
-                    <div>
-                        <h4 class="mb-0 fw-bold" style="color: #064e3b">Laporan Koperasi</h4>
-                        <p class="text-muted mb-0 small">Cetak dan export data simpanan, tabungan, dan pembiayaan</p>
-                    </div>
-                </div>
-                <div class="d-flex flex-column align-items-end">
-                    <nav aria-label="breadcrumb">
-                        <ol class="breadcrumb breadcrumb-style1 mb-0">
-                            <li class="breadcrumb-item">
-                                <a href="javascript:void(0);" class="text-muted">
-                                    <i class="ti ti-building-bank me-1"></i> Koperasi
-                                </a>
-                            </li>
-                            <li class="breadcrumb-item active">
-                                <i class="ti ti-report me-1"></i> Laporan
-                            </li>
-                        </ol>
-                    </nav>
-                </div>
-            </div>
+    {{-- Page Header --}}
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+            <h1 class="text-lg sm:text-xl font-extrabold text-slate-800 tracking-tight flex items-center gap-2">
+                <i class="ti ti-printer text-xl" style="color: {{ $themeColor1 }};"></i>
+                <span>Laporan Koperasi</span>
+            </h1>
+            <p class="text-[11px] text-slate-500 mt-0.5">
+                Cetak dan ekspor data laporan simpanan, tabungan, dan pembiayaan anggota koperasi
+            </p>
         </div>
+        <nav class="flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
+            <a href="{{ route('dashboard.index') }}" class="hover:text-slate-800 transition-colors inline-flex items-center gap-1">
+                <i class="ti ti-smart-home text-xs"></i> Dashboard
+            </a>
+            <i class="ti ti-chevron-right text-[10px] text-slate-400"></i>
+            <span>Koperasi</span>
+            <i class="ti ti-chevron-right text-[10px] text-slate-400"></i>
+            <span class="font-bold text-slate-800">Laporan</span>
+        </nav>
     </div>
-@endsection
 
-<div class="row">
-    <div class="col-xl-9 col-md-11 col-sm-12">
-        <div class="nav-align-left card border-0 shadow-none bg-transparent">
-            <!-- Minimalist Sidebar -->
-            <ul class="nav nav-tabs border-0 pe-4" role="tablist" style="min-width: 220px; background: transparent;">
+    {{-- Main Content Grid --}}
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        {{-- Left Column: Tab Navigation & Tips --}}
+        <div class="lg:col-span-4 space-y-3">
+            <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-2 space-y-1.5" id="koperasi-tab-nav">
                 @can('simpanan.index')
-                    <li class="nav-item w-100 mb-0" role="presentation">
-                        <button type="button" class="nav-link active py-2 px-3 rounded-3 d-flex align-items-center gap-3 border-0 w-100"
-                            role="tab" data-bs-toggle="tab" data-bs-target="#simpanan" aria-controls="simpanan"
-                            aria-selected="true" style="background: transparent;">
-                            <i class="ti ti-database fs-4"></i>
-                            <span class="fw-medium">Simpanan</span>
-                        </button>
-                    </li>
+                    <button type="button"
+                            class="tab-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-all cursor-pointer bg-slate-50/70 hover:bg-slate-100 text-slate-700"
+                            data-target="#tab-simpanan">
+                        <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-slate-200/70 text-slate-500 shrink-0 tab-icon-box">
+                            <i class="ti ti-database text-base tab-icon"></i>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <div class="text-xs font-bold leading-tight">Laporan Simpanan</div>
+                            <div class="text-[10px] text-slate-500 truncate tab-sub">Mutasi &amp; rekap simpanan anggota</div>
+                        </div>
+                        <i class="ti ti-chevron-right text-xs text-slate-400 tab-arrow"></i>
+                    </button>
                 @endcan
-                @can('tabungan.index')
-                    <li class="nav-item w-100 mb-0" role="presentation">
-                        <button type="button" class="nav-link py-2 px-3 rounded-3 d-flex align-items-center gap-3 border-0 w-100"
-                            role="tab" data-bs-toggle="tab" data-bs-target="#tabungan" aria-controls="tabungan"
-                            aria-selected="false" style="background: transparent;">
-                            <i class="ti ti-wallet fs-4"></i>
-                            <span class="fw-medium">Tabungan</span>
-                        </button>
-                    </li>
-                @endcan
-                @can('pembiayaan.index')
-                    <li class="nav-item w-100 mb-0" role="presentation">
-                        <button type="button" class="nav-link py-2 px-3 rounded-3 d-flex align-items-center gap-3 border-0 w-100"
-                            role="tab" data-bs-toggle="tab" data-bs-target="#pembiayaan" aria-controls="pembiayaan"
-                            aria-selected="false" style="background: transparent;">
-                            <i class="ti ti-credit-card fs-4"></i>
-                            <span class="fw-medium">Pembiayaan</span>
-                        </button>
-                    </li>
-                @endcan
-            </ul>
 
-            <!-- Report Card with Dark Header -->
-            <div class="tab-content ms-4 p-0 border-0 shadow-sm rounded-3 overflow-hidden" style="flex-grow: 1; background: #fff;">
-                @can('simpanan.index')
-                    <div class="tab-pane fade active show" id="simpanan" role="tabpanel">
-                        <div class="card-header border-0 d-flex align-items-center gap-2 py-3 px-4" style="background: #064e3b">
-                            <i class="ti ti-database text-white fs-4"></i>
-                            <h6 class="mb-0 fw-bold text-white">Laporan Simpanan</h6>
-                        </div>
-                        <div class="card-body p-4">
-                            @include('koperasi.laporan.simpanan')
-                        </div>
-                    </div>
-                @endcan
                 @can('tabungan.index')
-                    <div class="tab-pane fade" id="tabungan" role="tabpanel">
-                        <div class="card-header border-0 d-flex align-items-center gap-2 py-3 px-4" style="background: #064e3b">
-                            <i class="ti ti-wallet text-white fs-4"></i>
-                            <h6 class="mb-0 fw-bold text-white">Laporan Tabungan</h6>
+                    <button type="button"
+                            class="tab-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-all cursor-pointer bg-slate-50/70 hover:bg-slate-100 text-slate-700"
+                            data-target="#tab-tabungan">
+                        <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-slate-200/70 text-slate-500 shrink-0 tab-icon-box">
+                            <i class="ti ti-wallet text-base tab-icon"></i>
                         </div>
-                        <div class="card-body p-4">
-                            @include('koperasi.laporan.tabungan')
+                        <div class="min-w-0 flex-1">
+                            <div class="text-xs font-bold leading-tight">Laporan Tabungan</div>
+                            <div class="text-[10px] text-slate-500 truncate tab-sub">Transaksi setoran &amp; penarikan</div>
                         </div>
-                    </div>
+                        <i class="ti ti-chevron-right text-xs text-slate-400 tab-arrow"></i>
+                    </button>
                 @endcan
+
                 @can('pembiayaan.index')
-                    <div class="tab-pane fade" id="pembiayaan" role="tabpanel">
-                        <div class="card-header border-0 d-flex align-items-center gap-2 py-3 px-4" style="background: #064e3b">
-                            <i class="ti ti-credit-card text-white fs-4"></i>
-                            <h6 class="mb-0 fw-bold text-white">Laporan Pembiayaan</h6>
+                    <button type="button"
+                            class="tab-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-all cursor-pointer bg-slate-50/70 hover:bg-slate-100 text-slate-700"
+                            data-target="#tab-pembiayaan">
+                        <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-slate-200/70 text-slate-500 shrink-0 tab-icon-box">
+                            <i class="ti ti-credit-card text-base tab-icon"></i>
                         </div>
-                        <div class="card-body p-4">
-                            @include('koperasi.laporan.pembiayaan')
+                        <div class="min-w-0 flex-1">
+                            <div class="text-xs font-bold leading-tight">Laporan Pembiayaan</div>
+                            <div class="text-[10px] text-slate-500 truncate tab-sub">Akad &amp; angsuran pembiayaan</div>
                         </div>
-                    </div>
+                        <i class="ti ti-chevron-right text-xs text-slate-400 tab-arrow"></i>
+                    </button>
                 @endcan
             </div>
+
+            {{-- Info Card --}}
+            <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-3.5 space-y-2">
+                <div class="flex items-center gap-2 text-xs font-bold text-slate-800">
+                    <i class="ti ti-bulb text-sm" style="color: {{ $themeColor1 }};"></i>
+                    <span>Petunjuk Cetak &amp; Ekspor</span>
+                </div>
+                <ul class="space-y-1.5 text-[11px] text-slate-600 leading-relaxed">
+                    <li class="flex items-start gap-2">
+                        <i class="ti ti-point-filled text-[10px] mt-1 shrink-0" style="color: {{ $themeColor1 }};"></i>
+                        <span>Tentukan rentang tanggal <strong class="text-slate-800">Dari</strong> dan <strong class="text-slate-800">Sampai</strong> sebelum mencetak laporan.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="ti ti-point-filled text-[10px] mt-1 shrink-0" style="color: {{ $themeColor1 }};"></i>
+                        <span>Gunakan tombol <strong class="text-slate-800">Export Excel</strong> untuk mengunduh format spreadsheet (<span class="tabular-nums">.xls</span>).</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        {{-- Right Column: Tab Panes --}}
+        <div class="lg:col-span-8">
+            @can('simpanan.index')
+                <div id="tab-simpanan" class="tab-pane-content hidden bg-white rounded-xl border border-slate-200/90 shadow-xs overflow-hidden">
+                    <div class="h-1 w-full" style="background-color: {{ $themeColor1 }};"></div>
+                    <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
+                                 style="background-color: {{ $themeColor1 }}15; color: {{ $themeColor1 }};">
+                                <i class="ti ti-database text-lg"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-sm font-bold text-slate-800 tracking-tight">Laporan Simpanan</h2>
+                                <p class="text-[11px] text-slate-500">Filter jenis simpanan, anggota, dan periode tanggal</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0"
+                              style="background-color: {{ $themeColor1 }}12; color: {{ $themeColor1 }};">Simpanan</span>
+                    </div>
+                    <div class="p-5">
+                        @include('koperasi.laporan.simpanan')
+                    </div>
+                </div>
+            @endcan
+
+            @can('tabungan.index')
+                <div id="tab-tabungan" class="tab-pane-content hidden bg-white rounded-xl border border-slate-200/90 shadow-xs overflow-hidden">
+                    <div class="h-1 w-full" style="background-color: {{ $themeColor1 }};"></div>
+                    <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
+                                 style="background-color: {{ $themeColor1 }}15; color: {{ $themeColor1 }};">
+                                <i class="ti ti-wallet text-lg"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-sm font-bold text-slate-800 tracking-tight">Laporan Tabungan</h2>
+                                <p class="text-[11px] text-slate-500">Filter jenis tabungan dan periode tanggal transaksi</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0"
+                              style="background-color: {{ $themeColor1 }}12; color: {{ $themeColor1 }};">Tabungan</span>
+                    </div>
+                    <div class="p-5">
+                        @include('koperasi.laporan.tabungan')
+                    </div>
+                </div>
+            @endcan
+
+            @can('pembiayaan.index')
+                <div id="tab-pembiayaan" class="tab-pane-content hidden bg-white rounded-xl border border-slate-200/90 shadow-xs overflow-hidden">
+                    <div class="h-1 w-full" style="background-color: {{ $themeColor1 }};"></div>
+                    <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
+                                 style="background-color: {{ $themeColor1 }}15; color: {{ $themeColor1 }};">
+                                <i class="ti ti-credit-card text-lg"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-sm font-bold text-slate-800 tracking-tight">Laporan Pembiayaan</h2>
+                                <p class="text-[11px] text-slate-500">Filter periode tanggal pencairan &amp; angsuran pembiayaan</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0"
+                              style="background-color: {{ $themeColor1 }}12; color: {{ $themeColor1 }};">Pembiayaan</span>
+                    </div>
+                    <div class="p-5">
+                        @include('koperasi.laporan.pembiayaan')
+                    </div>
+                </div>
+            @endcan
         </div>
     </div>
+
 </div>
-
-<style>
-    .nav-tabs .nav-link {
-        color: #8e959d;
-        transition: all 0.2s ease;
-    }
-
-    .nav-tabs .nav-link.active {
-        color: #064e3b !important;
-    }
-
-    .nav-tabs .nav-link:hover:not(.active) {
-        color: #064e3b;
-    }
-
-    .nav-tabs .nav-link i {
-        font-size: 1.25rem;
-    }
-
-    /* Layout Ajustments */
-    .nav-align-left.card {
-        flex-direction: row;
-        align-items: flex-start;
-    }
-    
-    .nav-align-left .nav-tabs {
-        border-right: none !important;
-    }
-</style>
-
 @endsection
 
 @push('myscript')
 <script>
     $(function() {
-        const formLaporanSimpanan = $("#formLaporanSimpanan");
-        const formLaporanTabungan = $("#formLaporanTabungan");
-        const formLaporanPembiayaan = $("#formLaporanPembiayaan");
+        const themeColor1 = @json($themeColor1);
 
-        // Initialization
-        const select2Options = (placeholder) => ({
-            placeholder: placeholder,
-            allowClear: true,
-            dropdownParent: null // will be set in each init
+        function activateTab($btn) {
+            if (!$btn.length) return;
+            const target = $btn.data('target');
+
+            $('.tab-btn').each(function() {
+                $(this)
+                    .removeClass('active text-white shadow-xs')
+                    .addClass('bg-slate-50/70 hover:bg-slate-100 text-slate-700')
+                    .css('background-color', '');
+                $(this).find('.tab-icon-box').removeClass('bg-white/15').addClass('bg-slate-200/70 text-slate-500');
+                $(this).find('.tab-sub').removeClass('opacity-80').addClass('text-slate-500');
+                $(this).find('.tab-arrow').removeClass('opacity-80').addClass('text-slate-400');
+            });
+
+            $btn
+                .addClass('active text-white shadow-xs')
+                .removeClass('bg-slate-50/70 hover:bg-slate-100 text-slate-700')
+                .css('background-color', themeColor1);
+            $btn.find('.tab-icon-box').addClass('bg-white/15').removeClass('bg-slate-200/70 text-slate-500');
+            $btn.find('.tab-sub').addClass('opacity-80').removeClass('text-slate-500');
+            $btn.find('.tab-arrow').addClass('opacity-80').removeClass('text-slate-400');
+
+            $('.tab-pane-content').addClass('hidden');
+            $(target).removeClass('hidden');
+        }
+
+        // Activate first available tab
+        activateTab($('.tab-btn').first());
+
+        $('.tab-btn').on('click', function() {
+            activateTab($(this));
         });
 
-        const initSelect2 = (selector, placeholder) => {
-            const $el = $(selector);
-            if ($el.length) {
-                $el.each(function() {
-                    const $this = $(this);
-                    $this.wrap('<div class="position-relative"></div>').select2({
-                        placeholder: placeholder,
-                        allowClear: true,
-                        dropdownParent: $this.parent()
-                    });
-                });
-            }
-        };
-
-        initSelect2(".select2Noanggotasimpanan", "Semua Anggota");
-        initSelect2(".select2Kodejenissimpanan", "Semua Jenis Simpanan");
-        initSelect2(".select2Kodejenistabungan", "Semua Jenis Tabungan");
-
-        const validateDateRange = (form) => {
-            const dari = form.find('input[name="dari"]').val();
-            const sampai = form.find('input[name="sampai"]').val();
-            const start = new Date(dari);
-            const end = new Date(sampai);
-
-            if (dari == "") {
-                Swal.fire({
-                    title: "Oops!",
-                    text: "Dari Tanggal Harus Diisi !",
-                    icon: "warning",
-                    showConfirmButton: true,
-                    didClose: () => {
-                        form.find('input[name="dari"]').focus();
-                    },
-                });
-                return false;
-            } else if (sampai == "") {
-                Swal.fire({
-                    title: "Oops!",
-                    text: "Sampai Tanggal Harus Diisi !",
-                    icon: "warning",
-                    showConfirmButton: true,
-                    didClose: () => {
-                        form.find('input[name="sampai"]').focus();
-                    },
-                });
-                return false;
-            } else if (start.getTime() > end.getTime()) {
-                Swal.fire({
-                    title: "Oops!",
-                    text: "Periode Tidak Valid !, Periode Sampai Harus Lebih Akhir dari Periode Dari",
-                    icon: "warning",
-                    showConfirmButton: true,
-                    didClose: () => {
-                        form.find('input[name="sampai"]').focus();
-                    },
-                });
-                return false;
-            }
-            return true;
-        };
-
-        formLaporanSimpanan.submit(function(e) {
-            if (!validateDateRange($(this))) {
-                e.preventDefault();
-                return false;
-            }
+        // Init flatpickr
+        $(".flatpickr-date").flatpickr({
+            dateFormat: "Y-m-d",
+            allowInput: false
         });
 
-        formLaporanTabungan.submit(function(e) {
-            if (!validateDateRange($(this))) {
-                e.preventDefault();
-                return false;
+        // V2 inline validation helpers
+        function setErr(el, msg) {
+            const group = el.closest('.field-group');
+            if (!group) return;
+            el.classList.add('border-rose-400', 'focus:border-rose-500', 'focus:ring-rose-500/20');
+            el.classList.remove('border-slate-200', 'focus:border-emerald-500', 'focus:ring-emerald-500/20');
+            let err = group.querySelector('.field-error-msg');
+            if (!err) {
+                err = document.createElement('p');
+                err.className = 'field-error-msg text-[11px] font-medium text-rose-500 mt-1 flex items-center gap-1';
+                group.appendChild(err);
             }
+            err.innerHTML = '<i class="ti ti-alert-circle text-xs shrink-0"></i><span>' + msg + '</span>';
+        }
+
+        function clearErr(el) {
+            const group = el.closest('.field-group');
+            if (!group) return;
+            el.classList.remove('border-rose-400', 'focus:border-rose-500', 'focus:ring-rose-500/20');
+            el.classList.add('border-slate-200', 'focus:border-emerald-500', 'focus:ring-emerald-500/20');
+            const err = group.querySelector('.field-error-msg');
+            if (err) err.remove();
+        }
+
+        // Toggle Transaksi (Tanggal) vs Rekap Tahunan
+        $('.radio-tipe-koperasi').on('change', function() {
+            const $show = $($(this).data('show'));
+            const $hide = $($(this).data('hide'));
+
+            $hide.addClass('hidden').find('input, select').each(function() {
+                clearErr(this);
+                $(this).prop('disabled', true);
+            });
+            $show.removeClass('hidden').find('input, select').prop('disabled', false);
         });
 
-        formLaporanPembiayaan.submit(function(e) {
-            if (!validateDateRange($(this))) {
-                e.preventDefault();
-                return false;
-            }
+        document.querySelectorAll('form.v2-validate').forEach(form => {
+            const dariEl = form.querySelector('input[name="dari"]');
+            const sampaiEl = form.querySelector('input[name="sampai"]');
+            const tahunEl = form.querySelector('select[name="tahun"]');
+
+            [dariEl, sampaiEl, tahunEl].forEach(el => {
+                if (!el) return;
+                el.addEventListener('change', () => {
+                    if (!el.disabled && el.value.trim()) clearErr(el);
+                });
+            });
+
+            form.addEventListener('submit', function(e) {
+                let firstInvalid = null;
+
+                if (dariEl && !dariEl.disabled) {
+                    if (!dariEl.value.trim()) {
+                        setErr(dariEl, 'Dari Tanggal wajib diisi.');
+                        if (!firstInvalid) firstInvalid = dariEl;
+                    } else {
+                        clearErr(dariEl);
+                    }
+                }
+
+                if (sampaiEl && !sampaiEl.disabled) {
+                    if (!sampaiEl.value.trim()) {
+                        setErr(sampaiEl, 'Sampai Tanggal wajib diisi.');
+                        if (!firstInvalid) firstInvalid = sampaiEl;
+                    } else if (dariEl && dariEl.value.trim()) {
+                        const start = new Date(dariEl.value);
+                        const end = new Date(sampaiEl.value);
+                        if (start.getTime() > end.getTime()) {
+                            setErr(sampaiEl, 'Sampai Tanggal harus lebih akhir atau sama dengan Dari Tanggal.');
+                            if (!firstInvalid) firstInvalid = sampaiEl;
+                        } else {
+                            clearErr(sampaiEl);
+                        }
+                    }
+                }
+
+                if (tahunEl && !tahunEl.disabled) {
+                    if (!tahunEl.value.trim()) {
+                        setErr(tahunEl, 'Tahun wajib dipilih.');
+                        if (!firstInvalid) firstInvalid = tahunEl;
+                    } else {
+                        clearErr(tahunEl);
+                    }
+                }
+
+                if (firstInvalid) {
+                    e.preventDefault();
+                    firstInvalid.focus();
+                }
+            });
         });
     });
 </script>
 @endpush
-
